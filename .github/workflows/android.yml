@@ -120,6 +120,21 @@ jobs:
           SIGNING_PROPERTIES_FILE: /tmp/signing.properties
         continue-on-error: false
 
+      # Regression guard for the v0.0.1 crash: R8 stripped the reflectively
+      # called JNI methods from PiuTermNative.
+      - name: Verify JNI bridge survives shrinking
+        run: |
+          set -euo pipefail
+          DEXDUMP="$(find "${ANDROID_HOME}/build-tools" -type f -name dexdump | sort -V | tail -1)"
+          test -n "$DEXDUMP"
+          for apk in $(find app/build/outputs/apk -name '*-release.apk'); do
+            dex="$(mktemp)"
+            unzip -p "$apk" classes.dex > "$dex"
+            "$DEXDUMP" -d "$dex" | awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' | grep -q 'createSession'
+            rm -f "$dex"
+          done
+          echo "JNI bridge methods present in all release dex files"
+
       - name: Extract version
         id: version
         run: |

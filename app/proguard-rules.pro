@@ -132,6 +132,10 @@
 # slf4j missing static binders
 -dontwarn org.slf4j.impl.**
 
+# The JNI bridge is reached reflectively by :features:terminal's compatibility
+# shim, so R8 cannot see the method uses and strips them otherwise.
+-keep class com.piuterm.bridge.PiuTermNative { *; }
+
 -dontobfuscate
 
 # Fix for AbstractMethodError: abstract method "double androidx.compose.ui.graphics.colorspace.DoubleFunction.invoke(double)"
