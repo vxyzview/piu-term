@@ -630,10 +630,38 @@ dependencies = [
 ]
 
 [[package]]
+name = "terminal-font"
+version = "0.1.0"
+
+[[package]]
+name = "terminal-gpu"
+version = "0.1.0"
+dependencies = [
+ "terminal-font",
+ "terminal-render-data",
+ "terminal-renderer",
+]
+
+[[package]]
 name = "terminal-pty"
 version = "0.1.0"
 dependencies = [
  "libc",
+]
+
+[[package]]
+name = "terminal-render-data"
+version = "0.1.0"
+dependencies = [
+ "terminal-engine",
+ "unicode-width",
+]
+
+[[package]]
+name = "terminal-renderer"
+version = "0.1.0"
+dependencies = [
+ "terminal-render-data",
 ]
 
 [[package]]
