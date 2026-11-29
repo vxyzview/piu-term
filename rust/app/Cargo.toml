@@ -19,5 +19,9 @@ rootfs-manager = { path = "../crates/rootfs-manager" }
 backup-engine = { path = "../crates/backup-engine" }
 proot-runtime = { path = "../crates/proot-runtime" }
 proot-ptrace = { path = "../crates/proot-ptrace" }
+terminal-render-data = { path = "../crates/terminal-render-data" }
+terminal-renderer = { path = "../crates/terminal-renderer" }
+terminal-font = { path = "../crates/terminal-font" }
+terminal-gpu = { path = "../crates/terminal-gpu" }
 serde_json = "=1.0.154"
 libc = "=0.2.191"

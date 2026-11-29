@@ -2,8 +2,9 @@
 //! The build still downloads and SHA-256-verifies the tarball; this crate only
 //! handles the packaged zip + TSV manifest on the device.
 
-use std::fs;
-use std::io::{Read, Write};
+use std::collections::HashMap;
+use std::fs::{self, File};
+use std::io::{Read, Seek, SeekFrom, Write};
 use std::os::unix::fs::{PermissionsExt, symlink};
 use std::path::{Component, Path, PathBuf};
 
@@ -114,65 +115,114 @@ fn u32le(bytes: &[u8]) -> Option<u32> {
     Some(u32::from_le_bytes(bytes.get(..4)?.try_into().ok()?))
 }
 
-fn find_eocd(data: &[u8]) -> Option<usize> {
-    let start = data.len().saturating_sub(65_557);
-    (start..data.len().saturating_sub(21))
-        .rev()
-        .find(|&i| data[i..].starts_with(&[0x50, 0x4b, 0x05, 0x06]))
+#[derive(Clone, Copy)]
+struct ZipEntryInfo {
+    local_offset: u64,
+    method: u16,
+    compressed_size: u64,
 }
 
-/// Reads one file from a zip archive by its central-directory entry.
-fn read_zip_entry(data: &[u8], name: &str) -> Result<Vec<u8>, RootfsError> {
-    let eocd = find_eocd(data).ok_or(RootfsError::BadArchive)?;
-    let count = u16le(&data[eocd + 10..]).ok_or(RootfsError::BadArchive)? as usize;
-    let mut offset = u32le(&data[eocd + 16..]).ok_or(RootfsError::BadArchive)? as usize;
+/// Indexes the central directory without loading the archive into memory.
+/// The rootfs zip is hundreds of megabytes, so only the tail and directory
+/// headers are buffered here.
+fn zip_index(file: &mut File) -> Result<HashMap<String, ZipEntryInfo>, RootfsError> {
+    let len = file
+        .seek(SeekFrom::End(0))
+        .map_err(|_| RootfsError::IoFailed)?;
+    let tail_len = len.min(65_557) as usize;
+    file.seek(SeekFrom::End(-(tail_len as i64)))
+        .map_err(|_| RootfsError::IoFailed)?;
+    let mut tail = vec![0u8; tail_len];
+    file.read_exact(&mut tail)
+        .map_err(|_| RootfsError::IoFailed)?;
+    let eocd = (0..tail.len().saturating_sub(21))
+        .rev()
+        .find(|&i| tail[i..].starts_with(&[0x50, 0x4b, 0x05, 0x06]))
+        .ok_or(RootfsError::BadArchive)?;
+    let count = u16le(&tail[eocd + 10..]).ok_or(RootfsError::BadArchive)? as usize;
+    let mut offset = u32le(&tail[eocd + 16..]).ok_or(RootfsError::BadArchive)? as usize;
+    let mut entries = HashMap::with_capacity(count);
     for _ in 0..count {
-        if !data[offset..].starts_with(&[0x50, 0x4b, 0x01, 0x02]) {
+        let mut header = [0u8; 46];
+        file.seek(SeekFrom::Start(offset as u64))
+            .map_err(|_| RootfsError::BadArchive)?;
+        file.read_exact(&mut header)
+            .map_err(|_| RootfsError::BadArchive)?;
+        if !header.starts_with(&[0x50, 0x4b, 0x01, 0x02]) {
             return Err(RootfsError::BadArchive);
         }
-        let method = u16le(&data[offset + 10..]).ok_or(RootfsError::BadArchive)?;
-        let compressed_size = u32le(&data[offset + 20..]).ok_or(RootfsError::BadArchive)? as usize;
-        let name_len = u16le(&data[offset + 28..]).ok_or(RootfsError::BadArchive)? as usize;
-        let extra_len = u16le(&data[offset + 30..]).ok_or(RootfsError::BadArchive)? as usize;
-        let comment_len = u16le(&data[offset + 32..]).ok_or(RootfsError::BadArchive)? as usize;
-        let local_offset = u32le(&data[offset + 42..]).ok_or(RootfsError::BadArchive)? as usize;
-        let entry_name = data
-            .get(offset + 46..offset + 46 + name_len)
+        let method = u16le(&header[10..]).ok_or(RootfsError::BadArchive)?;
+        let compressed_size = u32le(&header[20..]).ok_or(RootfsError::BadArchive)? as u64;
+        let name_len = u16le(&header[28..]).ok_or(RootfsError::BadArchive)? as usize;
+        let extra_len = u16le(&header[30..]).ok_or(RootfsError::BadArchive)? as usize;
+        let comment_len = u16le(&header[32..]).ok_or(RootfsError::BadArchive)? as usize;
+        let local_offset = u32le(&header[42..]).ok_or(RootfsError::BadArchive)? as usize;
+        let mut name = vec![0u8; name_len];
+        file.read_exact(&mut name)
+            .map_err(|_| RootfsError::BadArchive)?;
+        entries.insert(
+            String::from_utf8(name).map_err(|_| RootfsError::BadArchive)?,
+            ZipEntryInfo {
+                local_offset: local_offset as u64,
+                method,
+                compressed_size,
+            },
+        );
+        offset = offset
+            .checked_add(46)
+            .and_then(|v| v.checked_add(name_len))
+            .and_then(|v| v.checked_add(extra_len))
+            .and_then(|v| v.checked_add(comment_len))
             .ok_or(RootfsError::BadArchive)?;
-        if entry_name == name.as_bytes() {
-            if !data[local_offset..].starts_with(&[0x50, 0x4b, 0x03, 0x04]) {
-                return Err(RootfsError::BadArchive);
-            }
-            let local_name =
-                u16le(&data[local_offset + 26..]).ok_or(RootfsError::BadArchive)? as usize;
-            let local_extra =
-                u16le(&data[local_offset + 28..]).ok_or(RootfsError::BadArchive)? as usize;
-            let start = local_offset + 30 + local_name + local_extra;
-            let compressed = data
-                .get(start..start + compressed_size)
-                .ok_or(RootfsError::BadArchive)?;
-            return match method {
-                0 => Ok(compressed.to_vec()),
-                8 => {
-                    let mut decoder = flate2::read::DeflateDecoder::new(compressed);
-                    let mut output = Vec::new();
-                    decoder
-                        .read_to_end(&mut output)
-                        .map_err(|_| RootfsError::BadArchive)?;
-                    Ok(output)
-                }
-                _ => Err(RootfsError::UnsupportedCompression),
-            };
-        }
-        offset += 46 + name_len + extra_len + comment_len;
     }
-    Err(RootfsError::BadArchive)
+    Ok(entries)
+}
+
+/// Streams one entry straight into `out`, so neither the archive nor a single
+/// guest file is ever held in memory in full.
+fn extract_zip_entry(
+    file: &mut File,
+    info: ZipEntryInfo,
+    out: &mut impl Write,
+) -> Result<(), RootfsError> {
+    let mut local = [0u8; 30];
+    file.seek(SeekFrom::Start(info.local_offset))
+        .map_err(|_| RootfsError::BadArchive)?;
+    file.read_exact(&mut local)
+        .map_err(|_| RootfsError::BadArchive)?;
+    if !local.starts_with(&[0x50, 0x4b, 0x03, 0x04]) {
+        return Err(RootfsError::BadArchive);
+    }
+    let name_len = u16le(&local[26..]).ok_or(RootfsError::BadArchive)? as u64;
+    let extra_len = u16le(&local[28..]).ok_or(RootfsError::BadArchive)? as u64;
+    let start = info
+        .local_offset
+        .checked_add(30)
+        .and_then(|v| v.checked_add(name_len))
+        .and_then(|v| v.checked_add(extra_len))
+        .ok_or(RootfsError::BadArchive)?;
+    file.seek(SeekFrom::Start(start))
+        .map_err(|_| RootfsError::BadArchive)?;
+    let limited = (&mut *file).take(info.compressed_size);
+    match info.method {
+        0 => {
+            let mut source = limited;
+            std::io::copy(&mut source, out).map_err(|_| RootfsError::BadArchive)?;
+        }
+        8 => {
+            let mut decoder = flate2::read::DeflateDecoder::new(limited);
+            std::io::copy(&mut decoder, out).map_err(|_| RootfsError::BadArchive)?;
+        }
+        _ => return Err(RootfsError::UnsupportedCompression),
+    }
+    Ok(())
 }
 
 /// Extracts the packaged tree under `root`, creating directories, symlinks and
 /// file modes from the manifest. Existing complete installs are left alone.
 pub fn install(zip_path: &Path, manifest: &Manifest, root: &Path) -> Result<usize, RootfsError> {
-    let archive = fs::read(zip_path).map_err(|_| RootfsError::IoFailed)?;
+    let mut archive = File::open(zip_path).map_err(|_| RootfsError::IoFailed)?;
+    let index = zip_index(&mut archive)?;
     fs::create_dir_all(root).map_err(|_| RootfsError::IoFailed)?;
     for entry in &manifest.entries {
         let destination = root.join(&entry.path);
@@ -194,9 +244,10 @@ pub fn install(zip_path: &Path, manifest: &Manifest, root: &Path) -> Result<usiz
                 if let Some(parent) = destination.parent() {
                     fs::create_dir_all(parent).map_err(|_| RootfsError::IoFailed)?;
                 }
-                let bytes = read_zip_entry(&archive, &entry.path)?;
+                let info = index.get(&entry.path).ok_or(RootfsError::BadArchive)?;
                 let mut file = fs::File::create(&destination).map_err(|_| RootfsError::IoFailed)?;
-                file.write_all(&bytes).map_err(|_| RootfsError::IoFailed)?;
+                extract_zip_entry(&mut archive, *info, &mut file)?;
+                file.flush().map_err(|_| RootfsError::IoFailed)?;
                 fs::set_permissions(&destination, fs::Permissions::from_mode(entry.mode))
                     .map_err(|_| RootfsError::IoFailed)?;
             }
@@ -289,6 +340,21 @@ mod tests {
         assert!(parse_manifest("B\t1\nF\t/etc/passwd\t420\t1\n").is_err());
     }
 
+    fn read_zip_bytes(zip: &[u8], name: &str) -> Result<Vec<u8>, RootfsError> {
+        let path = std::env::temp_dir().join(format!(
+            "piuterm-zip-test-{}-{name}.zip",
+            std::process::id()
+        ));
+        fs::write(&path, zip).map_err(|_| RootfsError::IoFailed)?;
+        let mut file = File::open(&path).map_err(|_| RootfsError::IoFailed)?;
+        let index = zip_index(&mut file)?;
+        let info = index.get(name).ok_or(RootfsError::BadArchive)?;
+        let mut out = Vec::new();
+        extract_zip_entry(&mut file, *info, &mut out)?;
+        let _ = fs::remove_file(&path);
+        Ok(out)
+    }
+
     #[test]
     fn deflate_roundtrip_is_readable() {
         let mut encoder =
@@ -337,7 +403,7 @@ mod tests {
         zip.extend_from_slice(&(central_size as u32).to_le_bytes());
         zip.extend_from_slice(&(central as u32).to_le_bytes());
         zip.extend_from_slice(&0u16.to_le_bytes());
-        assert_eq!(read_zip_entry(&zip, "data").expect("entry"), b"compressed");
+        assert_eq!(read_zip_bytes(&zip, "data").expect("entry"), b"compressed");
     }
 
     #[test]

@@ -386,7 +386,11 @@ dependencies = [
  "serde_json",
  "sha2",
  "terminal-engine",
+ "terminal-font",
+ "terminal-gpu",
  "terminal-pty",
+ "terminal-render-data",
+ "terminal-renderer",
 ]
 
 [[package]]

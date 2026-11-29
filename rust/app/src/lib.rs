@@ -6,6 +6,7 @@
 
 pub mod grid_registry;
 pub mod proot_registry;
+pub mod render_bridge;
 pub mod session_manager;
 
 use std::fs::File;
@@ -13,8 +14,8 @@ use std::io::Read;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 use jni::JNIEnv;
-use jni::objects::{JClass, JString};
-use jni::sys::{jboolean, jint, jlong, jstring};
+use jni::objects::{JClass, JObject, JString};
+use jni::sys::{jboolean, jfloat, jint, jlong, jstring};
 use piuterm_path::{link_compat, port};
 use sha2::{Digest, Sha256};
 
@@ -807,6 +808,142 @@ pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_importSessions(
         Ok(mut registry) => registry.import_json(&json) as jint,
         Err(_) => 0,
     }
+}
+
+// ---- Render surface JNI surface -------------------------------------------
+//
+// These entry points live in `com.piuterm.render.RenderNative` (the adapter in
+// `app/src/main/java/com/piuterm/render`). They manage one active surface, its
+// dedicated Rust render thread and the measured software frame path. No GPU
+// backend is claimed: `getRenderBackend` reports the real `DeviceCaps` backend.
+
+fn jbool(value: bool) -> jboolean {
+    if value {
+        jni::sys::JNI_TRUE
+    } else {
+        jni::sys::JNI_FALSE
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_createRenderSurface(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    surface: JObject<'_>,
+) -> jboolean {
+    match render_bridge::create_surface(&mut env, &surface) {
+        Ok(()) => jni::sys::JNI_TRUE,
+        Err(error) => {
+            let _ = env.throw_new("java/lang/IllegalStateException", error);
+            jni::sys::JNI_FALSE
+        }
+    }
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_destroyRenderSurface(
+    _env: JNIEnv<'_>,
+    _class: JClass<'_>,
+) -> jboolean {
+    jbool(render_bridge::destroy_surface())
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_resizeRenderSurface(
+    _env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    width: jint,
+    height: jint,
+    density: jfloat,
+) -> jboolean {
+    if width <= 0 || height <= 0 {
+        return jni::sys::JNI_FALSE;
+    }
+    jbool(render_bridge::resize_surface(
+        width as u32,
+        height as u32,
+        density,
+    ))
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_setRenderConfiguration(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    config: JString<'_>,
+) -> jboolean {
+    let Some(config) = jstring_value(&mut env, &config) else {
+        throw_bad_argument(&mut env, "setRenderConfiguration: null config");
+        return jni::sys::JNI_FALSE;
+    };
+    jbool(render_bridge::set_render_configuration(&config))
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_getRenderBackend(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+) -> jstring {
+    render_bridge::get_backend()
+        .map(|backend| return_string(&mut env, backend))
+        .unwrap_or(std::ptr::null_mut())
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_requestRender(
+    _env: JNIEnv<'_>,
+    _class: JClass<'_>,
+) -> jboolean {
+    jbool(render_bridge::request_render())
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_getRenderStatistics(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+) -> jstring {
+    render_bridge::get_statistics()
+        .map(|stats| return_string(&mut env, stats))
+        .unwrap_or(std::ptr::null_mut())
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_setFontConfiguration(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    config: JString<'_>,
+) -> jboolean {
+    let Some(config) = jstring_value(&mut env, &config) else {
+        throw_bad_argument(&mut env, "setFontConfiguration: null config");
+        return jni::sys::JNI_FALSE;
+    };
+    jbool(render_bridge::set_font_configuration(&config))
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_setTerminalTheme(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    config: JString<'_>,
+) -> jboolean {
+    let Some(config) = jstring_value(&mut env, &config) else {
+        throw_bad_argument(&mut env, "setTerminalTheme: null config");
+        return jni::sys::JNI_FALSE;
+    };
+    jbool(render_bridge::set_terminal_theme(&config))
+}
+
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_piuterm_render_RenderNative_onRenderLifecycleChanged(
+    mut env: JNIEnv<'_>,
+    _class: JClass<'_>,
+    state: JString<'_>,
+) -> jboolean {
+    let Some(state) = jstring_value(&mut env, &state) else {
+        throw_bad_argument(&mut env, "onRenderLifecycleChanged: null state");
+        return jni::sys::JNI_FALSE;
+    };
+    jbool(render_bridge::on_lifecycle_changed(&state))
 }
 
 #[cfg(test)]

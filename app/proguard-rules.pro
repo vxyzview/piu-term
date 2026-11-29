@@ -135,6 +135,9 @@
 # The JNI bridge is reached reflectively by :features:terminal's compatibility
 # shim, so R8 cannot see the method uses and strips them otherwise.
 -keep class com.piuterm.bridge.PiuTermNative { *; }
+# Native render entry points are invoked from JNI/SurfaceView callbacks; keep
+# them even when the opt-in Rust terminal flag is off in the shipped build.
+-keep class com.piuterm.render.RenderNative { *; }
 
 -dontobfuscate
 
