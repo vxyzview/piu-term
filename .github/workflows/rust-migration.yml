@@ -106,7 +106,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Download native libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: libpiuterm
           path: native
@@ -173,7 +173,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Download staged JNI libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: jni-libs
           path: app/src
