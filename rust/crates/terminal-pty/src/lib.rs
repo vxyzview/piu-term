@@ -304,10 +304,10 @@ mod tests {
     #[test]
     fn runs_a_shell_and_reaps_it() {
         let mut pty = Pty::open(80, 24).expect("open pty");
-        pty.spawn("/bin/sh", &["-c", "printf hello-xyzterm"])
+        pty.spawn("/bin/sh", &["-c", "printf hello-piuterm"])
             .expect("spawn");
         let output = read_until_eof(&mut pty);
-        assert!(output.contains("hello-xyzterm"), "output: {output:?}");
+        assert!(output.contains("hello-piuterm"), "output: {output:?}");
         assert_eq!(pty.wait().expect("wait"), 0);
     }
 

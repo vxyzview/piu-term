@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Final XYZTerm cutover: Rust-native runtime becomes the shipped implementation.
+# Final PiuTerm cutover: Rust-native runtime becomes the shipped implementation.
 # This is an operator script, not application runtime code.
 #
 # Dry run by default. Pass --apply only AFTER a physical ARM/ARM64 device has
@@ -14,7 +14,7 @@ if [[ "${1:-}" == "--apply" ]]; then
   APPLY=true
 fi
 
-FLAG_FILE="features/terminal/src/main/java/com/xyzterm/terminal/RustTerminalRenderer.kt"
+FLAG_FILE="features/terminal/src/main/java/com/piuterm/terminal/RustTerminalRenderer.kt"
 LEGACY=(
   "features/terminal/proot/src/main/cpp"
   "features/terminal/link2symlink/src/main/cpp"

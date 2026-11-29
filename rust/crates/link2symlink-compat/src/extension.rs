@@ -16,9 +16,9 @@
 
 use crate::{AT_REMOVEDIR, AT_SYMLINK_FOLLOW, Failure, errno, truncate_path};
 use proot_syscall::Abi;
-use xyzterm_path::link_compat::{PATH_MAX, is_l2s_name};
+use piuterm_path::link_compat::{PATH_MAX, is_l2s_name};
 
-pub const PREFIX: &[u8] = xyzterm_path::link_compat::PREFIX;
+pub const PREFIX: &[u8] = piuterm_path::link_compat::PREFIX;
 pub const DELETED_SUFFIX: &[u8] = b" (deleted)";
 /// Last suffix the `do { ... } while (taken && suffix < 1000)` loop can format
 /// (`EXT:132-136`): the increment happens before the condition, so `1000` is

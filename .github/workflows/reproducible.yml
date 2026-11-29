@@ -196,12 +196,12 @@ jobs:
           # Both builds must sign identically so apkdiff compares content only.
           PASS=$(openssl rand -hex 16)
           keytool -genkeypair -v \
-            -keystore /tmp/xyzterm.keystore \
-            -alias xyzterm \
+            -keystore /tmp/piuterm.keystore \
+            -alias piuterm \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass "$PASS" -keypass "$PASS" \
-            -dname "CN=xyzterm, OU=xyzterm, O=xyzterm, L=, ST=, C=US"
-          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=xyzterm\nstoreFile=/tmp/xyzterm.keystore\n' "$PASS" "$PASS" > /tmp/signing.properties
+            -dname "CN=piuterm, OU=piuterm, O=piuterm, L=, ST=, C=US"
+          printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=piuterm\nstoreFile=/tmp/piuterm.keystore\n' "$PASS" "$PASS" > /tmp/signing.properties
 
       - name: Build First APK
         run: |

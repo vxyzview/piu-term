@@ -1,6 +1,6 @@
 name: Rust native core
 
-# Verifies the Rust workspace on the host and cross-compiles libxyzterm.so for
+# Verifies the Rust workspace on the host and cross-compiles libpiuterm.so for
 # both supported ABIs. Reusable so Android builds can produce the artifact in
 # their own run instead of looking up another run's artifact.
 on:
@@ -53,7 +53,7 @@ jobs:
         run: |
           CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER="$BIN/aarch64-linux-android26-clang" \
           CC_aarch64_linux_android="$BIN/aarch64-linux-android26-clang" \
-          cargo build --manifest-path rust/Cargo.toml -p xyzterm-app --release --target aarch64-linux-android
+          cargo build --manifest-path rust/Cargo.toml -p piuterm-app --release --target aarch64-linux-android
 
       - name: Build ARM library
         env:
@@ -61,7 +61,7 @@ jobs:
         run: |
           CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER="$BIN/armv7a-linux-androideabi26-clang" \
           CC_armv7_linux_androideabi="$BIN/armv7a-linux-androideabi26-clang" \
-          cargo build --manifest-path rust/Cargo.toml -p xyzterm-app --release --target armv7-linux-androideabi
+          cargo build --manifest-path rust/Cargo.toml -p piuterm-app --release --target armv7-linux-androideabi
 
       # Test-only: emulator CI runs the same JNI symbols under x86_64.
       - name: Build x86_64 library
@@ -70,13 +70,13 @@ jobs:
         run: |
           CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER="$BIN/x86_64-linux-android26-clang" \
           CC_x86_64_linux_android="$BIN/x86_64-linux-android26-clang" \
-          cargo build --manifest-path rust/Cargo.toml -p xyzterm-app --release --target x86_64-linux-android
+          cargo build --manifest-path rust/Cargo.toml -p piuterm-app --release --target x86_64-linux-android
 
       - name: Verify ABI and 16 KB page alignment
         run: |
           set -x
           for abi in aarch64-linux-android armv7-linux-androideabi x86_64-linux-android; do
-            so="rust/target/$abi/release/libxyzterm.so"
+            so="rust/target/$abi/release/libpiuterm.so"
             test -f "$so" || { echo "MISSING: $so"; exit 1; }
             case "$abi" in
               aarch64-linux-android) readelf -h "$so" | grep -q AArch64 ;;
@@ -88,17 +88,17 @@ jobs:
               echo "LOAD alignment: $align"
               [ "$align" = "0x4000 " ] || { echo "NOT 16KB ALIGNED: $so"; exit 1; }
             fi
-            nm -D "$so" | grep -q Java_com_xyzterm_bridge_XyztermNative_initialize || { echo "NO JNI SYMBOL: $so"; exit 1; }
+            nm -D "$so" | grep -q Java_com_piuterm_bridge_PiuTermNative_initialize || { echo "NO JNI SYMBOL: $so"; exit 1; }
           done
 
       - name: Upload native libraries
         uses: actions/upload-artifact@v7
         with:
-          name: libxyzterm
+          name: libpiuterm
           path: |
-            rust/target/aarch64-linux-android/release/libxyzterm.so
-            rust/target/armv7-linux-androideabi/release/libxyzterm.so
-            rust/target/x86_64-linux-android/release/libxyzterm.so
+            rust/target/aarch64-linux-android/release/libpiuterm.so
+            rust/target/armv7-linux-androideabi/release/libpiuterm.so
+            rust/target/x86_64-linux-android/release/libpiuterm.so
 
   stage-jni-libs:
     name: Stage JNI libraries
@@ -108,16 +108,16 @@ jobs:
       - name: Download native libraries
         uses: actions/download-artifact@v7
         with:
-          name: libxyzterm
+          name: libpiuterm
           path: native
 
       - name: Map ABIs to flavor jniLibs
         run: |
           set -euo pipefail
           mkdir -p app/src/arm64/jniLibs/arm64-v8a app/src/arm/jniLibs/armeabi-v7a app/src/x86_64/jniLibs/x86_64
-          cp native/aarch64-linux-android/release/libxyzterm.so app/src/arm64/jniLibs/arm64-v8a/libxyzterm.so
-          cp native/armv7-linux-androideabi/release/libxyzterm.so app/src/arm/jniLibs/armeabi-v7a/libxyzterm.so
-          cp native/x86_64-linux-android/release/libxyzterm.so app/src/x86_64/jniLibs/x86_64/libxyzterm.so
+          cp native/aarch64-linux-android/release/libpiuterm.so app/src/arm64/jniLibs/arm64-v8a/libpiuterm.so
+          cp native/armv7-linux-androideabi/release/libpiuterm.so app/src/arm/jniLibs/armeabi-v7a/libpiuterm.so
+          cp native/x86_64-linux-android/release/libpiuterm.so app/src/x86_64/jniLibs/x86_64/libpiuterm.so
 
       # Artifact root is app/src, so the caller can download straight into it.
       - name: Upload staged jniLibs
@@ -125,9 +125,9 @@ jobs:
         with:
           name: jni-libs
           path: |
-            app/src/arm/jniLibs/armeabi-v7a/libxyzterm.so
-            app/src/arm64/jniLibs/arm64-v8a/libxyzterm.so
-            app/src/x86_64/jniLibs/x86_64/libxyzterm.so
+            app/src/arm/jniLibs/armeabi-v7a/libpiuterm.so
+            app/src/arm64/jniLibs/arm64-v8a/libpiuterm.so
+            app/src/x86_64/jniLibs/x86_64/libpiuterm.so
           if-no-files-found: error
 
   # Device-like smoke test for the JNI entry points. continue-on-error keeps a
@@ -151,6 +151,14 @@ jobs:
           java-version: "21"
           distribution: temurin
           cache: gradle
+
+      # app/testkey.keystore is gitignored; the debug signing config needs it.
+      - name: Generate debug keystore
+        run: |
+          keytool -genkeypair -v -keystore app/testkey.keystore \
+            -alias testkey -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass testkey -keypass testkey -noprompt \
+            -dname "CN=piuterm, OU=piuterm, O=piuterm, L=, ST=, C=US"
 
       - name: Enable KVM
         run: |
@@ -180,5 +188,5 @@ jobs:
           cmake: 3.22.1
           script: >-
             ./gradlew :app:connectedX86_64DebugAndroidTest -PemulatorSmoke=true
-            -Pandroid.testInstrumentationRunnerArguments.class=com.xyzterm.bridge.XyztermNativeSmokeTest
+            -Pandroid.testInstrumentationRunnerArguments.class=com.piuterm.bridge.PiuTermNativeSmokeTest
             --no-daemon --warning-mode all

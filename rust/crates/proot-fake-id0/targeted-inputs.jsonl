@@ -56,154 +56,154 @@
 {"fn": "ra_fid0_get_meta_path", "args": ["foo", 64]}
 {"fn": "ra_fid0_get_meta_path", "args": ["/a/b/", 64]}
 {"fn": "ra_fid0_get_meta_path", "args": ["/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", 64]}
-{"fn": "ra_fid0_path_exists", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a"]}
-{"fn": "ra_fid0_path_exists", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing"]}
+{"fn": "ra_fid0_path_exists", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a"]}
+{"fn": "ra_fid0_path_exists", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing"]}
 {"fn": "ra_fid0_path_exists", "args": ["/"]}
 {"fn": "ra_fid0_path_exists", "args": [""]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
-{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
-{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.xyzterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_a", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_b", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_c", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/meta_d", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_read_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 12]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 0]}
+{"fn": "ra_fid0_get_permissions", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/missing", 42, 42, 42, 42, 100, 100, 100, 100, 18, 0, 0, 1]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 0, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 493, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 420, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 256, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4095, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 2541, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 0, 0, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, 1000, 1000, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 0, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0, 64]}
+{"fn": "ra_fid0_write_meta_file", "args": ["/data/user/0/com.piuterm.app/tmp/opencode/fakeid0-min/fixtures/written", 4294967295, -1, -1, 1, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 0, 0, 0, 64]}
 {"fn": "ra_fid0_check_dir_perms", "args": [114, "/a/b/c", "/", 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 18, 0, 0]}
 {"fn": "ra_fid0_check_dir_perms", "args": [114, "/a/b/c", "/", 0, 0, 0, 0, 0, 0, 0, 0, 18, 1, 0]}
 {"fn": "ra_fid0_check_dir_perms", "args": [114, "/a/b/c", "/", 1000, 1000, 1000, 1000, 100, 100, 100, 100, 18, 0, 0]}

@@ -217,20 +217,20 @@ mod tests {
             registry
                 .get_mut(handle)
                 .expect("session")
-                .write_input(b"printf hi-xyzterm\n")
+                .write_input(b"printf hi-piuterm\n")
                 .expect("write");
         }
-        let output = pump_until(handle, "hi-xyzterm");
+        let output = pump_until(handle, "hi-piuterm");
         assert!(
-            String::from_utf8_lossy(&output).contains("hi-xyzterm"),
+            String::from_utf8_lossy(&output).contains("hi-piuterm"),
             "output: {output:?}"
         );
         let mut registry = sessions().lock().expect("lock");
         let session = registry.get_mut(handle).expect("session");
-        assert!(session.snapshot().screen.contains("hi-xyzterm"));
+        assert!(session.snapshot().screen.contains("hi-piuterm"));
         assert!(session.resize(132, 43));
         assert!(session.snapshot().cursor_row < 43);
-        assert!(session.snapshot().screen.contains("hi-xyzterm"));
+        assert!(session.snapshot().screen.contains("hi-piuterm"));
         assert!(registry.close(handle));
     }
 

@@ -19,7 +19,7 @@
     <string name="open">Ouvrir</string>
     <string name="permission_denied">Permission refusée</string>
     <string name="manage_storage">Gérer le stockage</string>
-    <string name="manage_storage_reason">xyzterm a besoin de droits pour modifier les fichiers. Autorisez l’accès à votre stockage dans le paramètre système suivant.</string>
+    <string name="manage_storage_reason">piuterm a besoin de droits pour modifier les fichiers. Autorisez l’accès à votre stockage dans le paramètre système suivant.</string>
     <string name="ok">OK</string>
 <string name="error">Erreur</string>
     <string name="unsupported_cpu">Processeur non pris en charge</string>
@@ -34,7 +34,7 @@
 <string name="light_mode">Clair</string>
     <string name="dark_mode">Sombre</string>
     <string name="theme_mode">Mode de l\'apparence</string>
-    <string name="about_desc">À propos de xyzterm</string>
+    <string name="about_desc">À propos de piuterm</string>
     <string name="version">Version</string>
     <string name="version_code">Code de version</string>
     <string name="git_commit">Condensat du commit git</string>
@@ -101,7 +101,7 @@
     <string name="strict_mode">Mode strict</string>
     <string name="strict_mode_desc">Détecter l\'accès au disque ou au réseau sur le thread principal</string>
     <string name="anr_watchdog">Surveillance ANR</string>
-    <string name="anr_watchdog_desc">Fermer xyzterm s\'il ne répond pas pendant plus de 5 secondes</string>
+    <string name="anr_watchdog_desc">Fermer piuterm s\'il ne répond pas pendant plus de 5 secondes</string>
     <string name="verbose_errors">Erreurs détaillées</string>
     <string name="verbose_errors_desc">Inclure la trace de pile dans les boîtes de dialogue d\'erreur</string>
 <string name="developer">Développeur</string>
@@ -131,7 +131,7 @@
 <string name="permissions">Permissions</string>
 <string name="theme_flipper">Basculement d\'apparence</string>
     <string name="theme_flipper_desc">Change constamment le type d\'apparence toutes les 7 s</string>
-<string name="incompatible_theme_warning">Cette apparence n\'est pas compatible avec votre version actuelle de xyzterm. Voulez-vous tout de même continuer ?</string>
+<string name="incompatible_theme_warning">Cette apparence n\'est pas compatible avec votre version actuelle de piuterm. Voulez-vous tout de même continuer ?</string>
     <string name="theme_install_failed">Échec d\'installation de l\'apparence</string>
 <string name="disclaimer_heading">Conditions d\'utilisation &amp; avertissements</string>
     <string name="disclaimer_read_carefully">À lire attentivement avant d\'utiliser le logiciel, s\'il vous plaît.</string>
@@ -153,7 +153,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Majuscule</string>
-    <string name="keybinds_info">xyzterm gère des raccourcis clavier matériel pour vous aider à travailler plus vite et plus efficacement. Une large gamme de raccourcis clavier sont déjà disponibles par défaut et vous pouvez les configurer ci-dessous à votre convenance.</string>
+    <string name="keybinds_info">piuterm gère des raccourcis clavier matériel pour vous aider à travailler plus vite et plus efficacement. Une large gamme de raccourcis clavier sont déjà disponibles par défaut et vous pouvez les configurer ci-dessous à votre convenance.</string>
     <string name="reset_all">Tout réinitialiser</string>
     <string name="search_keybinds">Commandes de recherche ou raccourcis clavier</string>
 <string name="keybindings_conflict_error">Le raccourci clavier que vous tentez de configurer est en conflit avec un autre raccourci clavier.</string>
@@ -280,11 +280,11 @@
     <string name="setup_tagline">terminal uniquement · pas de root · pas de télémétrie</string>
     <string name="permission_allowed_count">%1$d sur %2$d autorisées</string>
     <string name="setup_complete_title">Configuration terminée !</string>
-    <string name="setup_complete_desc">xyzterm est maintenant prêt à être utilisé sur votre appareil.</string>
-    <string name="setup_complete_info">Commencez à utiliser xyzterm et découvrez la puissance du terminal sur votre appareil.</string>
-    <string name="setup_complete_open">Ouvrir xyzterm</string>
+    <string name="setup_complete_desc">piuterm est maintenant prêt à être utilisé sur votre appareil.</string>
+    <string name="setup_complete_info">Commencez à utiliser piuterm et découvrez la puissance du terminal sur votre appareil.</string>
+    <string name="setup_complete_open">Ouvrir piuterm</string>
     <string name="install_patience">Cela peut prendre quelques minutes…</string>
     <string name="install_failed_no_space">Espace libre insuffisant. Libérez de la place et réessayez.</string>
-    <string name="install_failed_missing_asset">Cet APK ne contient pas l\'environnement Linux. Réinstallez xyzterm.</string>
+    <string name="install_failed_missing_asset">Cet APK ne contient pas l\'environnement Linux. Réinstallez piuterm.</string>
     <string name="install_failed_other">L\'environnement Linux n\'a pas pu être installé. Réessayez.</string>
 </resources>

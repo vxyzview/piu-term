@@ -34,7 +34,7 @@
 <string name="error">错误</string>
     <string name="unsupported_cpu">不支持的CPU</string>
     <string name="unsupported_cpu_desc">此架构没有archm。应用无法在此设备上运行。</string>
-    <string name="manage_storage_reason">xyzterm 需要存储空间权限以访问和读写文件。请稍后在系统设置中允许访问此权限。</string>
+    <string name="manage_storage_reason">piuterm 需要存储空间权限以访问和读写文件。请稍后在系统设置中允许访问此权限。</string>
 <string name="text_size">字体大小</string>
     <string name="unknown_error">未知错误</string>
 <string name="theme_mode">主题模式</string>
@@ -43,7 +43,7 @@
     <string name="auto_mode">自动</string>
     <string name="theme_mode_desc">修改应用主题颜色</string>
 <string name="about">关于</string>
-    <string name="about_desc">关于 xyzterm</string>
+    <string name="about_desc">关于 piuterm</string>
     <string name="version">版本</string>
     <string name="version_code">版本代号</string>
     <string name="github">GitHub</string>
@@ -98,7 +98,7 @@
     <string name="force_crash_desc">抛出一个 Runtime Exception 错误</string>
 <string name="force_crash_confirm">确定要触发应用崩溃吗？可能会导致应用无响应。</string>
     <string name="memory_usage">获取已用内存</string>
-    <string name="anr_watchdog_desc">如果发现 xyzterm‐Editor 处在未响应状态并持续 5 秒钟，就终止其运行</string>
+    <string name="anr_watchdog_desc">如果发现 piuterm‐Editor 处在未响应状态并持续 5 秒钟，就终止其运行</string>
     <string name="anr_watchdog">监听应用是否 ANR</string>
 <string name="strict_mode">严格模式</string>
     <string name="strict_mode_desc">检测主线程的磁盘或网络访问</string>
@@ -131,7 +131,7 @@
 <string name="permissions">权限</string>
 <string name="theme_flipper">主题翻转器</string>
     <string name="theme_flipper_desc">每 7 秒种切换一次主题模式</string>
-<string name="incompatible_theme_warning">此主题与当前版本的 xyzterm 不兼容。是否仍要继续？</string>
+<string name="incompatible_theme_warning">此主题与当前版本的 piuterm 不兼容。是否仍要继续？</string>
     <string name="theme_install_failed">主题安装失败</string>
 <string name="disclaimer_heading">使用条款及免责声明</string>
     <string name="disclaimer_read_carefully">请在使用本应用程序前仔细阅读。</string>
@@ -152,7 +152,7 @@
     <string name="press_key">按下组合键（必须包含 Ctrl 或 Alt）</string>
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
-    <string name="keybinds_info">xyzterm 支持实体键盘快捷键，能帮助您更快更高效地工作。我们已提供丰富的默认快捷键，您也可以在下方根据个人喜好进行配置。</string>
+    <string name="keybinds_info">piuterm 支持实体键盘快捷键，能帮助您更快更高效地工作。我们已提供丰富的默认快捷键，您也可以在下方根据个人喜好进行配置。</string>
     <string name="reset_all">全部重置</string>
     <string name="search_keybinds">搜索命令或快捷键</string>
 <string name="keybindings_conflict_error">您尝试设置的快捷键与其他快捷键冲突。</string>
@@ -334,11 +334,11 @@
     <string name="setup_tagline">仅终端 · 无需 root · 无遥测</string>
     <string name="permission_allowed_count">已允许 %1$d / %2$d</string>
     <string name="setup_complete_title">设置完成！</string>
-    <string name="setup_complete_desc">xyzterm 现已在此设备上可用。</string>
-    <string name="setup_complete_info">开始使用 xyzterm，在你的设备上体验终端的强大功能。</string>
-    <string name="setup_complete_open">打开 xyzterm</string>
+    <string name="setup_complete_desc">piuterm 现已在此设备上可用。</string>
+    <string name="setup_complete_info">开始使用 piuterm，在你的设备上体验终端的强大功能。</string>
+    <string name="setup_complete_open">打开 piuterm</string>
     <string name="install_patience">这可能需要几分钟…</string>
     <string name="install_failed_no_space">可用空间不足。请释放存储空间后重试。</string>
-    <string name="install_failed_missing_asset">此 APK 缺少内置的 Linux 环境。请重新安装 xyzterm。</string>
+    <string name="install_failed_missing_asset">此 APK 缺少内置的 Linux 环境。请重新安装 piuterm。</string>
     <string name="install_failed_other">无法安装 Linux 环境，请重试。</string>
 </resources>

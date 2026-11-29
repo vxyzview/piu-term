@@ -29,7 +29,7 @@
     <string name="theme_mode">Tryb motywu</string>
     <string name="theme_mode_desc">Zmień kolor motywu aplikacji</string>
 <string name="about">O aplikacji</string>
-    <string name="about_desc">O xyzterm</string>
+    <string name="about_desc">O piuterm</string>
     <string name="version">Wersja</string>
     <string name="version_code">Wersja kodu</string>
     <string name="github">GitHub</string>

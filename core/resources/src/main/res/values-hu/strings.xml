@@ -20,7 +20,7 @@
     <string name="oled">Éjfekete téma</string>
     <string name="terminal">Terminál</string>
 <string name="manage_storage">Tárhely kezelése</string>
-    <string name="manage_storage_reason">A xyzterm -nak hozzáférésre van szüksége, hogy a tárhelyeden lévő fájlokat írni tudja. Kérlek engedélyezd ezt a következő felugró rendszerbeállítás-ablakban.</string>
+    <string name="manage_storage_reason">A piuterm -nak hozzáférésre van szüksége, hogy a tárhelyeden lévő fájlokat írni tudja. Kérlek engedélyezd ezt a következő felugró rendszerbeállítás-ablakban.</string>
 <string name="oled_desc">Teljesen fekete téma használata AMOLED eszközökhöz</string>
 <string name="app">Applikáció</string>
     <string name="themes">Témák</string>

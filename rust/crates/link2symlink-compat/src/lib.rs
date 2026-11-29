@@ -1,4 +1,4 @@
-//! Host-testable semantics of XYZTerm's two link2symlink implementations.
+//! Host-testable semantics of PiuTerm's two link2symlink implementations.
 //!
 //! There are two different behaviors and this crate keeps them separate:
 //!
@@ -24,11 +24,11 @@
 pub mod extension;
 pub mod shim;
 
-use xyzterm_path::link_compat::PATH_MAX;
+use piuterm_path::link_compat::PATH_MAX;
 
 pub const AT_FDCWD: i32 = -100;
 pub const AT_SYMLINK_NOFOLLOW: i32 = 0x100;
-/// `CPP:23-25` fallback and Linux value. `xyzterm-path`'s link_compat constant
+/// `CPP:23-25` fallback and Linux value. `piuterm-path`'s link_compat constant
 /// is 0x2000; it is not used here because this bit is observable in flag logic.
 pub const AT_SYMLINK_FOLLOW: i32 = 0x400;
 pub const AT_EMPTY_PATH: i32 = 0x1000;
@@ -95,7 +95,7 @@ pub fn truncate_path(path: &[u8]) -> Vec<u8> {
 /// absolute paths are copied verbatim and relative paths are simply joined.
 pub fn resolve_to_absolute(base: &[u8], path: Option<&[u8]>, flags: i32) -> Result<Vec<u8>, i32> {
     let path = path.ok_or(errno::EINVAL)?;
-    Ok(xyzterm_path::link_compat::resolve_to_absolute(
+    Ok(piuterm_path::link_compat::resolve_to_absolute(
         base, path, flags,
     ))
 }

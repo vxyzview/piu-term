@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the xyzterm pixel-art launcher icon set.
+"""Generate the piuterm pixel-art launcher icon set.
 
 A precision CRT terminal window: 2px bezel, 1px frame, 18x18 screen,
 glowing green prompt (blink block + chevron + underscore) and an amber

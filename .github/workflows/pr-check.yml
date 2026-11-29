@@ -51,15 +51,15 @@ jobs:
           REQUIRE_NATIVE_LIBS: ${{ vars.REQUIRE_NATIVE_LIBS }}
         run: |
           set -euo pipefail
-          arm="app/src/arm/jniLibs/armeabi-v7a/libxyzterm.so"
-          arm64="app/src/arm64/jniLibs/arm64-v8a/libxyzterm.so"
+          arm="app/src/arm/jniLibs/armeabi-v7a/libpiuterm.so"
+          arm64="app/src/arm64/jniLibs/arm64-v8a/libpiuterm.so"
           if [ -f "$arm" ] && [ -f "$arm64" ]; then
-            echo "libxyzterm.so staged for both ABIs."
+            echo "libpiuterm.so staged for both ABIs."
           elif [ "${REQUIRE_NATIVE_LIBS:-false}" = "true" ]; then
-            echo "::error::libxyzterm.so is missing while REQUIRE_NATIVE_LIBS=true"
+            echo "::error::libpiuterm.so is missing while REQUIRE_NATIVE_LIBS=true"
             exit 1
           else
-            echo "::warning::libxyzterm.so missing - building as before without native libraries."
+            echo "::warning::libpiuterm.so missing - building as before without native libraries."
           fi
 
       - name: Build debug and run unit tests

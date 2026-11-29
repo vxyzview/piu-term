@@ -1,4 +1,4 @@
-xyzterm 1.0.8
+piuterm 1.0.8
 
 - Restore keeps a rollback copy and recovers from interrupted restores
 - Encrypted backups never silently become plaintext; auto-backup now recurs

@@ -24,7 +24,7 @@
     <string name="open">Відкрити</string>
     <string name="permission_denied">Відмовлено у доступі</string>
     <string name="manage_storage">Керування сховищем</string>
-    <string name="manage_storage_reason">xyzterm потребує доступу для редагування файлів у вашому сховищі. Будь ласка, надайте доступ у наступному вікні налаштувань.</string>
+    <string name="manage_storage_reason">piuterm потребує доступу для редагування файлів у вашому сховищі. Будь ласка, надайте доступ у наступному вікні налаштувань.</string>
     <string name="ok">Добре</string>
 <string name="error">Помилка</string>
     <string name="unsupported_cpu">Непідтримуваний процесор</string>
@@ -43,7 +43,7 @@
     <string name="theme_mode">Вибір теми</string>
     <string name="theme_mode_desc">Змінити тему застосунку</string>
 <string name="about">Про застосунок</string>
-    <string name="about_desc">Про xyzterm</string>
+    <string name="about_desc">Про piuterm</string>
     <string name="version">Версія</string>
     <string name="version_code">Код версії</string>
     <string name="github">GitHub</string>
@@ -139,7 +139,7 @@
     <string name="wrapper_type">Тип обгортки</string>
     <string name="force_crash_desc">Викинути програмний виняток</string>
     <string name="anr_watchdog">Моніторинг зависань</string>
-    <string name="anr_watchdog_desc">Завершити роботу xyzterm, якщо він не відповідає понад 5 секунд</string>
+    <string name="anr_watchdog_desc">Завершити роботу piuterm, якщо він не відповідає понад 5 секунд</string>
     <string name="verbose_errors">Детальні повідомлення про помилки</string>
     <string name="verbose_errors_desc">Додавати стек викликів у діалоги помилок</string>
     <string name="user_data">Дані користувача</string>
@@ -150,7 +150,7 @@
 <string name="keybindings">Гарячі клавіші</string>
     <string name="keybindings_desc">Налаштувати гарячі клавіші</string>
     <string name="press_key">Натисніть сполучення клавіш (повинне містити Ctrl чи Alt)</string>
-    <string name="keybinds_info">xyzterm підтримує гарячі клавіші фізичної клавіатури, щоб допомогти вам працювати швидше й ефективніше. Широкий набір гарячих клавіш доступний за замовчуванням. Нижче ви можете налаштувати їх на свій смак.</string>
+    <string name="keybinds_info">piuterm підтримує гарячі клавіші фізичної клавіатури, щоб допомогти вам працювати швидше й ефективніше. Широкий набір гарячих клавіш доступний за замовчуванням. Нижче ви можете налаштувати їх на свій смак.</string>
 <string name="clipboard_keybindings">Гарячі клавіші буфера обміну</string>
 <string name="decline">Відхилити</string>
     <string name="no_warranty_content">Це програмне забезпечення розповсюджується під ліцензією GNU General Public License v3.0 і надається ЯК Є, БЕЗ БУДЬ-ЯКОЇ ГАРАНТІЇ, явної або неявної, включаючи, але не обмежуючись гарантіями придатности для продажу, придатности для конкретної мети та непорушення прав.</string>
@@ -171,7 +171,7 @@
 <string name="permissions">Дозволи</string>
 <string name="theme_flipper">Перемикач тем</string>
     <string name="theme_flipper_desc">Постійно змінювати режим теми кожні 7 секунд</string>
-    <string name="incompatible_theme_warning">Ця тема не сумісна з вашою версією xyzterm. Чи ви бажаєте все одно продовжити?</string>
+    <string name="incompatible_theme_warning">Ця тема не сумісна з вашою версією piuterm. Чи ви бажаєте все одно продовжити?</string>
     <string name="theme_install_failed">Не вдалося встановити тему</string>
 <string name="disclaimer_heading">Умови використання та відмова від відповідальности</string>
     <string name="disclaimer_read_carefully">Будь ласка, уважно це прочитайте перед використанням застосунка.</string>

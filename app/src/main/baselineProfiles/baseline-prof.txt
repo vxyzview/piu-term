@@ -1,4 +1,4 @@
-# Hand-written starter baseline profile for xyzterm.
+# Hand-written starter baseline profile for piuterm.
 # Covers the cold-start path: Application.onCreate -> Terminal activity ->
 # session service/spawn -> first terminal frame.
 # Regenerate with a macrobenchmark run for exact coverage; these wildcard

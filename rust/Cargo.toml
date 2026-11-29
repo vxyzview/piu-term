@@ -1,6 +1,6 @@
 [workspace]
 members = [
-    "crates/xyzterm-path",
+    "crates/piuterm-path",
     "crates/terminal-engine",
     "crates/terminal-pty",
     "crates/rootfs-manager",

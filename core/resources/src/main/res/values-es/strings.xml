@@ -35,7 +35,7 @@
     <string name="auto_mode">Tema automático</string>
     <string name="theme_mode">Modo de tema</string>
 <string name="about">Acerca de</string>
-    <string name="about_desc">Acerca de xyzterm</string>
+    <string name="about_desc">Acerca de piuterm</string>
     <string name="version">Versión</string>
     <string name="version_code">Código de versión</string>
     <string name="light_mode">Claro</string>
@@ -48,7 +48,7 @@
 <string name="warning">Advertencia</string>
 <string name="ignore">Ignorar</string>
 <string name="app">Aplicación</string>
-<string name="manage_storage_reason">xyzterm necesita permisos para poder editar archivos en tu almacenamiento. Por favor, otorga acceso a la aplicación en el diálogo siguiente.</string>
+<string name="manage_storage_reason">piuterm necesita permisos para poder editar archivos en tu almacenamiento. Por favor, otorga acceso a la aplicación en el diálogo siguiente.</string>
 <string name="error">Error</string>
     <string name="unsupported_cpu">CPU no compatible</string>
     <string name="unsupported_cpu_desc">No hay archm para esta arquitectura. La app no puede ejecutarse en este dispositivo.</string>
@@ -113,7 +113,7 @@
     <string name="force_crash_confirm">¿Desea forzar el cierre inesperado de la aplicación? Es posible que la aplicación se bloquee.</string>
     <string name="strict_mode_desc">Detectar acceso a disco o red en el hilo principal</string>
     <string name="anr_watchdog">Vigía ANR</string>
-    <string name="anr_watchdog_desc">Termina xyzterm si se vuelve insensible por más de 5 segundos</string>
+    <string name="anr_watchdog_desc">Termina piuterm si se vuelve insensible por más de 5 segundos</string>
     <string name="verbose_errors">Errores de verborrea</string>
     <string name="verbose_errors_desc">Incluye traza de pila en diálogos de error</string>
 <string name="failsafe_mode">Modo a prueba de fallos</string>
@@ -131,7 +131,7 @@
 <string name="permissions">Permisos</string>
 <string name="theme_flipper">Tema aleta</string>
     <string name="theme_flipper_desc">Cambiar constantemente el modo de tema cada 7s</string>
-<string name="incompatible_theme_warning">Este tema no es compatible con tu versión actual de xyzterm. ¿Te gustaría proceder a pesar de todo?</string>
+<string name="incompatible_theme_warning">Este tema no es compatible con tu versión actual de piuterm. ¿Te gustaría proceder a pesar de todo?</string>
     <string name="theme_install_failed">Instalación incorrecta del tema</string>
 <string name="disclaimer_heading">Términos de Uso &amp; Exención de Responsabilidad</string>
     <string name="disclaimer_read_carefully">Por favor, lee cuidadosamente antes de usar esta aplicación.</string>
@@ -156,7 +156,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Mayús</string>
-    <string name="keybinds_info">xyzterm admite atajos de teclado de hardware para que trabajes más rápido y eficientemente. Dispones de una amplia gama de combinaciones de teclas predeterminadas, que puedes configurar a continuación a tu gusto.</string>
+    <string name="keybinds_info">piuterm admite atajos de teclado de hardware para que trabajes más rápido y eficientemente. Dispones de una amplia gama de combinaciones de teclas predeterminadas, que puedes configurar a continuación a tu gusto.</string>
 <string name="restore_terminal">Restaurar respaldo del terminal</string>
     <string name="terminal_backup">Respaldo del terminal</string>
 <string name="none_set">Ningún conjunto</string>
@@ -274,11 +274,11 @@
     <string name="setup_tagline">solo terminal · sin root · sin telemetría</string>
     <string name="permission_allowed_count">%1$d de %2$d permitidos</string>
     <string name="setup_complete_title">¡Configuración completada!</string>
-    <string name="setup_complete_desc">xyzterm ya está listo para usar en tu dispositivo.</string>
-    <string name="setup_complete_info">Empieza a usar xyzterm y explora la potencia del terminal en tu dispositivo.</string>
-    <string name="setup_complete_open">Abrir xyzterm</string>
+    <string name="setup_complete_desc">piuterm ya está listo para usar en tu dispositivo.</string>
+    <string name="setup_complete_info">Empieza a usar piuterm y explora la potencia del terminal en tu dispositivo.</string>
+    <string name="setup_complete_open">Abrir piuterm</string>
     <string name="install_patience">Esto puede tardar unos minutos…</string>
     <string name="install_failed_no_space">No hay suficiente espacio libre. Libera almacenamiento e inténtalo de nuevo.</string>
-    <string name="install_failed_missing_asset">Este APK no incluye el entorno Linux. Reinstala xyzterm.</string>
+    <string name="install_failed_missing_asset">Este APK no incluye el entorno Linux. Reinstala piuterm.</string>
     <string name="install_failed_other">No se pudo instalar el entorno Linux. Inténtalo de nuevo.</string>
 </resources>

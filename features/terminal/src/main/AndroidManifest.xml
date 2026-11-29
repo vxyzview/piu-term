@@ -4,16 +4,16 @@
 
     <application>
         <service
-            android:name="com.xyzterm.terminal.SessionService"
+            android:name="com.piuterm.terminal.SessionService"
             android:foregroundServiceType="specialUse" />
 
         <service
-            android:name="com.xyzterm.terminal.AutoBackupJobService"
+            android:name="com.piuterm.terminal.AutoBackupJobService"
             android:exported="true"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <receiver
-            android:name="com.xyzterm.terminal.AutoBackupBootReceiver"
+            android:name="com.piuterm.terminal.AutoBackupBootReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -21,7 +21,7 @@
         </receiver>
 
         <service
-            android:name="com.xyzterm.terminal.TerminalTileService"
+            android:name="com.piuterm.terminal.TerminalTileService"
             android:exported="true"
             android:icon="@drawable/terminal"
             android:label="@string/app_name"
@@ -32,7 +32,7 @@
         </service>
 
         <activity
-            android:name="com.xyzterm.activities.terminal.Terminal"
+            android:name="com.piuterm.activities.terminal.Terminal"
             android:exported="true"
             android:label="@string/app_name"
             android:launchMode="singleTask"
@@ -48,7 +48,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="xyzterm" />
+                <data android:scheme="piuterm" />
             </intent-filter>
         </activity>
     </application>

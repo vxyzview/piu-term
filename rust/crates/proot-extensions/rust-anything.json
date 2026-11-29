@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/data/user/0/com.xyzterm.app/tmp/opencode/proot-min",
+  "root": "/data/user/0/com.piuterm.app/tmp/opencode/proot-min",
   "unit": "extension/proot_ext_harness/",
   "language": "c",
   "kind": "c-abi",

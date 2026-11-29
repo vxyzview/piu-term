@@ -43,10 +43,10 @@
     <string name="uninstall">حذف نصب</string>
     <string name="install">نصب</string>
 <string name="path">مسیر</string>
-    <string name="manage_storage_reason">xyzterm نیاز به دسترسی به ویرایش فایل‌های موجود در فضای ذخیره‌سازی شما دارد. لطفا اجازه دسترسی را در تنظیمات سیستم بدهید.</string>
+    <string name="manage_storage_reason">piuterm نیاز به دسترسی به ویرایش فایل‌های موجود در فضای ذخیره‌سازی شما دارد. لطفا اجازه دسترسی را در تنظیمات سیستم بدهید.</string>
 <string name="app_desc">تنظیمات کلی برنامه</string>
 <string name="terminal_desc">تنظیمات عمومی ترمینال</string>
-    <string name="about_desc">درباره xyzterm</string>
+    <string name="about_desc">درباره piuterm</string>
     <string name="check_for_updates">برسی برای به‌روزرسانی ها</string>
     <string name="check_for_updates_desc">برسی دوره ای برای به‌روزرسانی ها</string>
 <string name="input">ورودی</string>

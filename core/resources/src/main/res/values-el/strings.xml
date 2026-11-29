@@ -24,7 +24,7 @@
     <string name="open">Άνοιγμα</string>
     <string name="permission_denied">Η άδεια απορρίφθηκε</string>
     <string name="manage_storage">Διαχείριση αποθηκευτικού χώρου</string>
-    <string name="manage_storage_reason">Το xyzterm χρειάζεται πρόσβαση για να επεξεργαστεί αρχεία στον αποθηκευτικό σας χώρο. Επιτρέψτε την πρόσβαση στις επερχόμενες ρυθμίσεις συστήματος.</string>
+    <string name="manage_storage_reason">Το piuterm χρειάζεται πρόσβαση για να επεξεργαστεί αρχεία στον αποθηκευτικό σας χώρο. Επιτρέψτε την πρόσβαση στις επερχόμενες ρυθμίσεις συστήματος.</string>
     <string name="ok">OK</string>
 <string name="error">Σφάλμα</string>
     <string name="unsupported_cpu">Μη υποστηριζόμενος επεξεργαστής</string>
@@ -43,7 +43,7 @@
     <string name="theme_mode">Λειτουργία θέματος</string>
     <string name="theme_mode_desc">Αλλαγή θέματος χρώματος εφαρμογής</string>
 <string name="about">Σχετικά</string>
-    <string name="about_desc">Σχετικά με το xyzterm</string>
+    <string name="about_desc">Σχετικά με το piuterm</string>
     <string name="version">Έκδοση</string>
     <string name="version_code">Κωδικός έκδοσης</string>
     <string name="github">GitHub</string>
@@ -61,7 +61,7 @@
     <string name="support_desc">Υποστήριξη ανάπτυξης</string>
     <string name="feature_toggles">Εναλλαγές λειτουργιών</string>
     <string name="backup">Αντίγραφο ασφαλείας</string>
-<string name="anr_watchdog_desc">Τερματισμός του xyzterm εάν δεν ανταποκρίνεται για περισσότερο από 5 δευτερόλεπτα</string>
+<string name="anr_watchdog_desc">Τερματισμός του piuterm εάν δεν ανταποκρίνεται για περισσότερο από 5 δευτερόλεπτα</string>
 <string name="input">Είσοδος</string>
 <string name="content">Περιεχόμενο</string>
 <string name="warning">Προειδοποίηση</string>

@@ -1,18 +1,18 @@
 [package]
-name = "xyzterm-app"
+name = "piuterm-app"
 version.workspace = true
 edition.workspace = true
 publish = false
-description = "JNI front door for the XYZTerm Rust runtime"
+description = "JNI front door for the PiuTerm Rust runtime"
 
 [lib]
-name = "xyzterm"
+name = "piuterm"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 jni = "0.21.1"
 sha2 = "0.10"
-xyzterm-path = { path = "../crates/xyzterm-path" }
+piuterm-path = { path = "../crates/piuterm-path" }
 terminal-engine = { path = "../crates/terminal-engine" }
 terminal-pty = { path = "../crates/terminal-pty" }
 rootfs-manager = { path = "../crates/rootfs-manager" }

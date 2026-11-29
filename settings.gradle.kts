@@ -1,4 +1,4 @@
-rootProject.name = "xyzterm"
+rootProject.name = "piuterm"
 
 pluginManagement {
     repositories {

@@ -342,7 +342,7 @@ mod tests {
 
     #[test]
     fn installs_and_verifies_a_tree() {
-        let dir = std::env::temp_dir().join(format!("xyzterm-rootfs-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("piuterm-rootfs-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         let zip = dir.with_extension("zip");
         let content = b"hello";

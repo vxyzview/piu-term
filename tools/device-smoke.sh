@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Device smoke check for the Rust-native XYZTerm build.
+# Device smoke check for the Rust-native PiuTerm build.
 # This is a verification tool, not application runtime code. It needs a real
 # ARM/ARM64 device connected via adb; it cannot run in a CI runner without one.
 set -euo pipefail
@@ -25,7 +25,7 @@ echo "using device: $DEVICE"
 echo "installing $APK"
 "$ADB" -s "$DEVICE" install -r "$APK"
 
-PKG="com.xyzterm.app"
+PKG="com.piuterm.app"
 "$ADB" -s "$DEVICE" shell pm path "$PKG" >/dev/null
 
 echo "launching app and watching for crashes"

@@ -23,7 +23,7 @@
     </queries>
 
     <application
-        android:name="com.xyzterm.app.XyzTermApplication"
+        android:name="com.piuterm.app.PiuTermApplication"
         android:allowBackup="false"
         android:appCategory="productivity"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -53,10 +53,10 @@
         </provider>
 
         <activity
-            android:name="com.xyzterm.crashhandler.CrashActivity"
+            android:name="com.piuterm.crashhandler.CrashActivity"
             android:exported="false" />
         <activity
-            android:name="com.xyzterm.activities.settings.SettingsActivity"
+            android:name="com.piuterm.activities.settings.SettingsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

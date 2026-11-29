@@ -1,9 +1,9 @@
-xyzterm 是一款极简的纯终端 Android 应用，运行真实的 proot Arch Linux 环境，内置完整的终端模拟器。点开图标即进入 shell——没有代码编辑器，没有文件管理器，没有 git 界面，没有扩展。
+piuterm 是一款极简的纯终端 Android 应用，运行真实的 proot Arch Linux 环境，内置完整的终端模拟器。点开图标即进入 shell——没有代码编辑器，没有文件管理器，没有 git 界面，没有扩展。
 
 Arch Linux 的 rootfs 已打包在 APK 内，首次启动时在本地完成校验与解压：无需运行时下载、无需 root、无需额外设置。支持 arm64 与 armv7 设备，不支持 x86_64。
 
 入门步骤
-1. 安装并打开 xyzterm。
+1. 安装并打开 piuterm。
 2. 首次启动时自动校验并解压内置的 rootfs。
 3. 开始输入。您已进入真实的 Arch Linux shell。
 
@@ -17,4 +17,4 @@ Arch Linux 的 rootfs 已打包在 APK 内，首次启动时在本地完成校�
 - 可选的 SAF 文档提供者，让文件管理器访问你的文件
 
 隐私
-xyzterm 是自由软件（GPL-3.0-or-later），不含任何遥测和第三方分析。您的 shell 只属于您。
+piuterm 是自由软件（GPL-3.0-or-later），不含任何遥测和第三方分析。您的 shell 只属于您。

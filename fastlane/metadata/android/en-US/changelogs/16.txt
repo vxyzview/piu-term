@@ -1,4 +1,4 @@
-xyzterm 1.0.9
+piuterm 1.0.9
 
 - Restore accepts real Arch symlinks; crafted metadata links can no longer escape staging
 - Pacman hook masks are installed instead of being dropped

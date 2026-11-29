@@ -1,4 +1,4 @@
-//! Terminal character grid and VT parser for XYZTerm.
+//! Terminal character grid and VT parser for PiuTerm.
 //!
 //! The state model is owned by Rust; Kotlin only renders snapshots and sends
 //! input bytes. `append` is incremental: a split UTF-8 sequence is buffered

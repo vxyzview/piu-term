@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">xyzterm</string>
+    <string name="app_name" translatable="false">piuterm</string>
     <string name="developed_by" translatable="false">developed by vxyzview</string>
 <string name="restart_required">Restart required</string>
     <string name="save">Save</string>
@@ -30,7 +30,7 @@
     <string name="open_url_msg">Open this URL in the browser?</string>
     <string name="permission_denied">Permission denied</string>
     <string name="manage_storage">Manage storage</string>
-    <string name="manage_storage_reason">xyzterm needs access to your storage so the terminal can read and write files. Please allow the access in the upcoming system setting.</string>
+    <string name="manage_storage_reason">piuterm needs access to your storage so the terminal can read and write files. Please allow the access in the upcoming system setting.</string>
     <string name="ok">OK</string>
 <string name="error">Error</string>
     <string name="unsupported_cpu">Unsupported CPU</string>
@@ -71,7 +71,7 @@
     <string name="theme_mode">Theme mode</string>
     <string name="theme_mode_desc">Change app color theme</string>
 <string name="about">About</string>
-    <string name="about_desc">About xyzterm</string>
+    <string name="about_desc">About piuterm</string>
     <string name="version">Version</string>
     <string name="version_code">Version code</string>
     <string name="github" translatable="false">GitHub</string>
@@ -155,7 +155,7 @@
     <string name="strict_mode">Strict mode</string>
     <string name="strict_mode_desc">Detect disk or network access on the main thread</string>
     <string name="anr_watchdog">ANR Watchdog</string>
-    <string name="anr_watchdog_desc">Terminate xyzterm if it becomes unresponsive for more than 5 seconds</string>
+    <string name="anr_watchdog_desc">Terminate piuterm if it becomes unresponsive for more than 5 seconds</string>
     <string name="verbose_errors">Verbose errors</string>
     <string name="verbose_errors_desc">Include stacktrace in error dialogs</string>
     <string name="enable_logcat">Enable Logcat</string>
@@ -190,10 +190,10 @@
 <string name="permissions">Permissions</string>
 <string name="theme_flipper">Theme flipper</string>
     <string name="theme_flipper_desc">Constantly change the theme mode every 7s</string>
-<string name="incompatible_theme_warning">This theme is not compatible with your current version of xyzterm. Would you like to proceed anyway?</string>
+<string name="incompatible_theme_warning">This theme is not compatible with your current version of piuterm. Would you like to proceed anyway?</string>
     <string name="theme_install_failed">Theme installation failed</string>
 <string name="disclaimer_heading">Terms of Use &amp; Disclaimer</string>
-    <string name="disclaimer_read_carefully">Please read these terms before using xyzterm.</string>
+    <string name="disclaimer_read_carefully">Please read these terms before using piuterm.</string>
     <string name="data_loss_risk">Data Loss Risk</string>
     <string name="data_loss_risk_content">Data loss can happen through software faults, system failures, crashes, or storage problems. Keep regular, independent backups of anything important.</string>
     <string name="terminal_risks">Terminal Risks</string>
@@ -212,7 +212,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm supports hardware keyboard shortcuts to help you work faster and more efficiently. A wide set of default keybindings is already available and you can configure them below to your liking.</string>
+    <string name="keybinds_info">piuterm supports hardware keyboard shortcuts to help you work faster and more efficiently. A wide set of default keybindings is already available and you can configure them below to your liking.</string>
     <string name="reset_all">Reset all</string>
     <string name="search_keybinds">Search commands or keybindings</string>
 <string name="keybindings_conflict_error">The keybinding you are trying to set conflicts with another keybinding.</string>
@@ -377,13 +377,13 @@
     <string name="install_ubuntu_optional_desc">Install archm for a full Linux environment, now or later in terminal settings.</string>
     <string name="not_now">Not now</string>
     <string name="setup_complete_title">Setup Complete!</string>
-    <string name="setup_complete_desc">Your xyzterm is now ready to use on your device.</string>
-    <string name="setup_complete_info">Start using xyzterm now and explore the power of terminal on your device.</string>
-    <string name="setup_complete_open">Open xyzterm</string>
+    <string name="setup_complete_desc">Your piuterm is now ready to use on your device.</string>
+    <string name="setup_complete_info">Start using piuterm now and explore the power of terminal on your device.</string>
+    <string name="setup_complete_open">Open piuterm</string>
     <string name="back_to_home">Back to Home</string>
     <string name="install_patience">This may take a few minutes…</string>
     <string name="install_failed_no_space">Not enough free space. Free up storage and try again.</string>
-    <string name="install_failed_missing_asset">This APK is missing its bundled Linux environment. Reinstall xyzterm.</string>
+    <string name="install_failed_missing_asset">This APK is missing its bundled Linux environment. Reinstall piuterm.</string>
     <string name="install_failed_other">The Linux environment could not be installed. Try again.</string>
     <string name="deep_link_command_title">Command from another app</string>
     <string name="deep_link_command_msg">Another app wants to type this into your terminal:\n\n%s\n\nOnly accept if you trust the source. Nothing runs until you press Enter.</string>

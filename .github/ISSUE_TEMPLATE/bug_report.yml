@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a crash or broken behavior in xyzterm
+description: Report a crash or broken behavior in piuterm
 labels: ["bug"]
 body:
   - type: markdown

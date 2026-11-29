@@ -41,7 +41,7 @@
     <string name="theme_mode">Mode tema</string>
     <string name="theme_mode_desc">Ubah warna tema aplikasi</string>
 <string name="about">Tentang</string>
-    <string name="about_desc">Tentang xyzterm</string>
+    <string name="about_desc">Tentang piuterm</string>
     <string name="version">Versi</string>
     <string name="version_code">Kode versi</string>
     <string name="github_desc">Beri bintang di GitHub🤩</string>
@@ -51,7 +51,7 @@
 <string name="input">Input</string>
 <string name="content">Isi</string>
 <string name="warning">Peringatan</string>
-<string name="manage_storage_reason">xyzterm memerlukan akses untuk mengedit file di penyimpanan Anda. Silakan izinkan akses di pengaturan sistem yang akan muncul.</string>
+<string name="manage_storage_reason">piuterm memerlukan akses untuk mengedit file di penyimpanan Anda. Silakan izinkan akses di pengaturan sistem yang akan muncul.</string>
 <string name="terminal_desc">Pengaturan umum terminal</string>
     <string name="github">Github</string>
 <string name="sessions">Sesi</string>
@@ -101,7 +101,7 @@
     <string name="strict_mode">Mode ketat</string>
     <string name="strict_mode_desc">Deteksi akses disk atau jaringan pada thread utama</string>
     <string name="anr_watchdog">Pengawasan ANR</string>
-    <string name="anr_watchdog_desc">Hentikan xyzterm jika menjadi tidak responsif selama lebih dari 5 detik</string>
+    <string name="anr_watchdog_desc">Hentikan piuterm jika menjadi tidak responsif selama lebih dari 5 detik</string>
     <string name="verbose_errors">Kesalahan verbose</string>
     <string name="verbose_errors_desc">Sertakan stacktrace dalam dialog kesalahan</string>
 <string name="developer">Pengembang</string>
@@ -131,7 +131,7 @@
 <string name="permissions">Perizinan</string>
 <string name="theme_flipper">Pengubah tema</string>
     <string name="theme_flipper_desc">Ubah mode tema secara otomatis setiap 7 detik</string>
-<string name="incompatible_theme_warning">Tema ini tidak kompatibel dengan versi xyzterm yang Anda gunakan saat ini. Apakah Anda tetap ingin melanjutkan?</string>
+<string name="incompatible_theme_warning">Tema ini tidak kompatibel dengan versi piuterm yang Anda gunakan saat ini. Apakah Anda tetap ingin melanjutkan?</string>
     <string name="theme_install_failed">Gagal memasang tema</string>
 <string name="disclaimer_heading">Syarat Penggunaan &amp; Penafian</string>
     <string name="disclaimer_read_carefully">Harap baca dengan cermat sebelum menggunakan aplikasi ini.</string>
@@ -153,7 +153,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm mendukung shortcut keyboard hardware untuk membantu Anda bekerja lebih cepat dan efisien. Sekumpulan tombol pintas default sudah tersedia dan Anda dapat mengaturnya di bawah ini sesuai keinginan.</string>
+    <string name="keybinds_info">piuterm mendukung shortcut keyboard hardware untuk membantu Anda bekerja lebih cepat dan efisien. Sekumpulan tombol pintas default sudah tersedia dan Anda dapat mengaturnya di bawah ini sesuai keinginan.</string>
     <string name="reset_all">Atur ulang semua</string>
     <string name="search_keybinds">Cari perintah atau tombol pintas</string>
 <string name="keybindings_conflict_error">Tombol pintas yang Anda tetapkan bertabrakan dengan tombol pintas lain.</string>
