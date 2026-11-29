@@ -116,6 +116,12 @@ constructor(
 
     fun onScreenUpdated() = invalidate()
 
+    /** Scrolls the visible top row; row 0 returns to the live line. */
+    fun setTopRow(row: Int) {
+        scrollPx = -(row.coerceAtLeast(0) * cellHeight).toFloat()
+        invalidate()
+    }
+
     fun setTextSize(sizePx: Int) {
         textPaint.textSize = sizePx.toFloat().coerceAtLeast(1f)
         remeasureCells()

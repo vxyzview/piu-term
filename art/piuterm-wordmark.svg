@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="240" viewBox="0 0 960 240" role="img" aria-label="PiuTerm wordmark">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="fg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="240" rx="28" fill="url(#bg)"/>
+  <rect x="16" y="16" width="928" height="208" rx="20" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M70 58h84l-30 42h-42l-12 42h72" fill="none" stroke="url(#fg)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="190" y="126" font-family="monospace" font-size="72" font-weight="700" fill="url(#fg)">piu</text>
+  <text x="366" y="126" font-family="monospace" font-size="72" font-weight="300" fill="#e2e8f0">term</text>
+  <text x="190" y="176" font-family="monospace" font-size="22" fill="#94a3b8">a tiny terminal. a whole Linux userspace.</text>
+</svg>
