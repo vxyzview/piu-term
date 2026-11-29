@@ -7,9 +7,13 @@ package com.termux.terminal
 class TerminalScreen internal constructor() {
     internal var lines: List<String> = emptyList()
     internal var styles: LongArray = LongArray(0)
+    internal var transcript: String = ""
+    internal var activeTranscriptRows: Int = 0
 
-    /** The snapshot API exposes the visible grid only, so there is no transcript to report. */
-    fun getActiveTranscriptRows(): Int = 0
+    /** Number of scrollback rows actually delivered in the last bounded snapshot. */
+    fun getActiveTranscriptRows(): Int = activeTranscriptRows
+
+    fun getTranscriptText(): String = transcript
 
     fun getWordAtLocation(
         column: Int,
@@ -86,7 +90,8 @@ internal constructor(
 
     fun getScreen(): TerminalScreen = screen
 
-    fun getTranscriptText(): String = screen.lines.joinToString("\n")
+    /** Scrollback plus visible screen, capped at 64 KiB by the Rust snapshot. */
+    fun getTranscriptText(): String = screen.getTranscriptText()
 
     /** Pasting is just input; the bytes are fed to the same Rust session as typed keys. */
     fun paste(text: String) {
@@ -98,9 +103,13 @@ internal constructor(
         styles: LongArray,
         cursorRow: Int,
         cursorColumn: Int,
+        transcript: String,
+        scrollbackRows: Int,
     ) {
         screen.lines = text.split('\n')
         screen.styles = styles
+        screen.transcript = transcript
+        screen.activeTranscriptRows = scrollbackRows
         this.cursorRow = cursorRow
         this.cursorColumn = cursorColumn
     }

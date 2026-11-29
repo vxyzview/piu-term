@@ -129,6 +129,7 @@ class TerminalBackEnd : TerminalViewClient, TerminalSessionClient {
         val status = finishedSession.getExitStatus()
         val message =
             when {
+                status == TerminalSession.EXIT_STATUS_UNKNOWN -> strings.session_ended.getString()
                 status == 0 -> strings.session_ended.getString()
                 status < 0 -> strings.session_ended_signal.getFilledString(-status)
                 else -> strings.session_ended_code.getFilledString(status)
@@ -265,7 +266,9 @@ class TerminalBackEnd : TerminalViewClient, TerminalSessionClient {
             Notification.Builder(context, FINISHED_CHANNEL_ID)
                 .setSmallIcon(drawables.terminal)
                 .setContentTitle(strings.command_finished.getString())
-                .setContentText("$id · exit $status")
+                .setContentText(
+                    if (status == TerminalSession.EXIT_STATUS_UNKNOWN) "$id · exit unknown" else "$id · exit $status",
+                )
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
                 .build()

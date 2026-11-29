@@ -42,18 +42,60 @@ fn throw_bad_argument(env: &mut JNIEnv<'_>, message: &str) {
 /// 65,536 cells covers grids up to 512x128; the payload stays around 1 MiB.
 const MAX_SNAPSHOT_STYLES: usize = 65_536;
 
+/// Cap on the `transcript` string in one session snapshot JSON payload. The
+/// newest output wins: oldest scrollback rows are dropped until it fits.
+const MAX_TRANSCRIPT_BYTES: usize = 64 * 1024;
+
+fn bounded_transcript(scrollback: &[String], screen: &str) -> (String, usize) {
+    let mut lines: Vec<&str> = scrollback.iter().map(String::as_str).collect();
+    lines.extend(screen.split('\n'));
+    let mut bytes: usize = lines.iter().map(|line| line.len() + 1).sum();
+    let mut start = 0;
+    while bytes > MAX_TRANSCRIPT_BYTES && start < lines.len() {
+        bytes -= lines[start].len() + 1;
+        start += 1;
+    }
+    let mut text = lines[start..].join("\n");
+    if text.len() > MAX_TRANSCRIPT_BYTES {
+        let mut end = MAX_TRANSCRIPT_BYTES;
+        while !text.is_char_boundary(end) {
+            end -= 1;
+        }
+        text.truncate(end);
+    }
+    (text, scrollback.len() - start.min(scrollback.len()))
+}
+
 fn snapshot_json(snapshot: &terminal_engine::grid::Snapshot) -> String {
+    snapshot_json_extras(snapshot, &[], 0, None, None)
+}
+
+/// Session snapshots add the bounded transcript, the number of scrollback rows
+/// actually included, and the real cwd/exit status when the session has them.
+fn snapshot_json_extras(
+    snapshot: &terminal_engine::grid::Snapshot,
+    scrollback: &[String],
+    scrollback_skipped: usize,
+    cwd: Option<&str>,
+    exit_code: Option<i32>,
+) -> String {
     let styles: Vec<i64> = if snapshot.styles.len() <= MAX_SNAPSHOT_STYLES {
         snapshot.styles.iter().map(|style| *style as i64).collect()
     } else {
         Vec::new()
     };
+    let (transcript, scrollback_rows) = bounded_transcript(scrollback, &snapshot.screen);
+    let scrollback_rows = scrollback_skipped + scrollback_rows;
     serde_json::json!({
         "row": snapshot.cursor_row,
         "col": snapshot.cursor_col,
         "title": snapshot.title,
         "screen": snapshot.screen,
         "styles": styles,
+        "transcript": transcript,
+        "scrollbackRows": scrollback_rows,
+        "cwd": cwd,
+        "exitCode": exit_code,
     })
     .to_string()
 }
@@ -340,24 +382,34 @@ pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_closeTerminal(
     }
 }
 
-/// Creates a real shell session backed by a Rust PTY and terminal grid.
+/// Creates a real shell session backed by a Rust PTY and terminal grid. When
+/// [command] is non-empty the shell runs it with `-c`; [cwd] is applied before
+/// the command by the child shell.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_createSession(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_createSessionWithCommand(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     shell: JString<'_>,
+    command: JString<'_>,
+    cwd: JString<'_>,
     columns: jint,
     rows: jint,
 ) -> jlong {
-    let Some(shell) = jstring_value(&mut env, &shell) else {
+    let (Some(shell), Some(command), Some(cwd)) = (
+        jstring_value(&mut env, &shell),
+        jstring_value(&mut env, &command),
+        jstring_value(&mut env, &cwd),
+    ) else {
+        throw_bad_argument(&mut env, "createSession: null argument");
         return 0;
     };
     if columns <= 0 || rows <= 0 {
+        throw_bad_argument(&mut env, "createSession: columns and rows must be positive");
         return 0;
     }
     match session_manager::sessions().lock() {
         Ok(mut registry) => registry
-            .create(&shell, columns as usize, rows as usize)
+            .create(&shell, &command, &cwd, columns as usize, rows as usize)
             .unwrap_or(0) as jlong,
         Err(_) => 0,
     }
@@ -452,14 +504,30 @@ pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_sessionSnapshot(
     _class: JClass<'_>,
     handle: jlong,
 ) -> jstring {
-    let snapshot = session_manager::sessions()
+    let data = session_manager::sessions()
         .lock()
         .ok()
-        .and_then(|registry| registry.get(handle as u64).map(|s| s.snapshot()));
-    let Some(snapshot) = snapshot else {
+        .and_then(|registry| {
+            registry.get(handle as u64).map(|session| {
+                let snapshot = session.snapshot();
+                let budget = MAX_TRANSCRIPT_BYTES.saturating_sub(snapshot.screen.len());
+                let (scrollback, skipped) = session.scrollback_bounded(budget);
+                (
+                    snapshot,
+                    scrollback,
+                    skipped,
+                    session.cwd().map(str::to_string),
+                    session.exit_code(),
+                )
+            })
+        });
+    let Some((snapshot, scrollback, skipped, cwd, exit_code)) = data else {
         return std::ptr::null_mut();
     };
-    return_string(&mut env, snapshot_json(&snapshot))
+    return_string(
+        &mut env,
+        snapshot_json_extras(&snapshot, &scrollback, skipped, cwd.as_deref(), exit_code),
+    )
 }
 
 /// Alias for the required JNI API name; same batched JSON as `sessionSnapshot`.
@@ -790,5 +858,40 @@ mod tests {
         let value: serde_json::Value =
             serde_json::from_str(&snapshot_json(&snapshot)).expect("json");
         assert_eq!(value["styles"].as_array().map(Vec::len), Some(0));
+    }
+
+    #[test]
+    fn transcript_is_bounded_and_keeps_newest_lines() {
+        let scrollback: Vec<String> = (0..8_000)
+            .map(|index| format!("old-{index}-{}", "x".repeat(20)))
+            .collect();
+        let (text, rows) = bounded_transcript(&scrollback, "newest");
+        assert!(text.len() <= MAX_TRANSCRIPT_BYTES);
+        assert!(text.ends_with("newest"));
+        assert!(!text.contains("old-0-"));
+        assert!(rows < scrollback.len());
+    }
+
+    #[test]
+    fn session_snapshot_json_publishes_scrollback_cwd_and_exit_code() {
+        let snapshot = terminal_engine::grid::Snapshot {
+            cursor_row: 0,
+            cursor_col: 0,
+            title: None,
+            screen: "screen".to_string(),
+            styles: Vec::new(),
+        };
+        let value: serde_json::Value = serde_json::from_str(&snapshot_json_extras(
+            &snapshot,
+            &["old".to_string()],
+            0,
+            Some("/data"),
+            Some(7),
+        ))
+        .expect("json");
+        assert_eq!(value["transcript"], "old\nscreen");
+        assert_eq!(value["scrollbackRows"], 1);
+        assert_eq!(value["cwd"], "/data");
+        assert_eq!(value["exitCode"], 7);
     }
 }

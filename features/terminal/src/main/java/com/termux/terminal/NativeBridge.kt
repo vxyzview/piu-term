@@ -15,7 +15,8 @@ internal object NativeBridge {
 
     private fun method(name: String, vararg types: Class<*>): Method = bridge.getMethod(name, *types)
 
-    private val createSessionMethod = method("createSession", String::class.java, intType, intType)
+    private val createSessionMethod =
+        method("createSessionWithCommand", String::class.java, String::class.java, String::class.java, intType, intType)
     private val writeInputMethod = method("writeInput", longType, ByteArray::class.java)
     private val readOutputMethod = method("readOutput", longType)
     private val resizeTerminalMethod = method("resizeTerminal", longType, intType, intType)
@@ -24,8 +25,16 @@ internal object NativeBridge {
     private val closeSessionMethod = method("closeSession", longType)
     private val keyCodeMethod = method("keyCode", intType, intType, booleanType, booleanType)
 
+    fun createSession(
+        shell: String,
+        command: String,
+        cwd: String,
+        columns: Int,
+        rows: Int,
+    ): Long = createSessionMethod.invoke(null, shell, command, cwd, columns, rows) as Long
+
     fun createSession(shell: String, columns: Int, rows: Int): Long =
-        createSessionMethod.invoke(null, shell, columns, rows) as Long
+        createSession(shell, "", "", columns, rows)
 
     fun writeInput(handle: Long, data: ByteArray): Boolean = writeInputMethod.invoke(null, handle, data) as Boolean
 

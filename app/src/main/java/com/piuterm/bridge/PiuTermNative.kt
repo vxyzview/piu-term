@@ -76,12 +76,36 @@ object PiuTermNative {
 
     @JvmStatic external fun closeTerminal(handle: Long): Boolean
 
+    /**
+     * Native entry point: starts [shell], running [command] through `shell -c` when non-empty and changing to [cwd]
+     * first when non-empty. Returns an opaque handle, or 0 on failure.
+     */
     @JvmStatic
-    external fun createSession(
+    external fun createSessionWithCommand(
         shell: String,
+        command: String,
+        cwd: String,
         columns: Int,
         rows: Int,
     ): Long
+
+    /** Starts a session with an optional command and working directory. */
+    @JvmStatic
+    fun createSession(
+        shell: String,
+        command: String,
+        cwd: String,
+        columns: Int,
+        rows: Int,
+    ): Long = createSessionWithCommand(shell, command, cwd, columns, rows)
+
+    /** Legacy overload for existing callers and reflective lookups. */
+    @JvmStatic
+    fun createSession(
+        shell: String,
+        columns: Int,
+        rows: Int,
+    ): Long = createSession(shell, "", "", columns, rows)
 
     @JvmStatic
     external fun writeInput(
@@ -103,7 +127,10 @@ object PiuTermNative {
     /** Alias required by the JNI API contract; same JSON as sessionSnapshot. */
     @JvmStatic external fun getTerminalSnapshot(handle: Long): String?
 
-    /** JSON with `row`, `col`, `title` and `screen` for a live session. */
+    /**
+     * JSON with `row`, `col`, `title`, `screen` and `styles`. Session snapshots also carry `transcript` (at most
+     * 64 KiB, newest output kept), `scrollbackRows` actually included, `cwd` and `exitCode`; absent values are null.
+     */
     @JvmStatic external fun sessionSnapshot(handle: Long): String?
 
     @JvmStatic external fun exportSessions(): String
