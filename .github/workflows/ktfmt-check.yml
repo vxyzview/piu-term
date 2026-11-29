@@ -7,13 +7,16 @@ on:
     branches: [ main ]
   workflow_dispatch:   # 👈 Allows manual run from GitHub UI
 
+permissions:
+  contents: read
+
 concurrency:
   group: ktfmt-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   ktfmt:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
 
     permissions:
       contents: write

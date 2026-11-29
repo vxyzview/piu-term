@@ -16,14 +16,14 @@ permissions:
 
 jobs:
   rust-checks:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Install Rust with Android targets
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           targets: aarch64-linux-android, armv7-linux-androideabi, x86_64-linux-android
           components: rustfmt, clippy
@@ -103,10 +103,10 @@ jobs:
   stage-jni-libs:
     name: Stage JNI libraries
     needs: rust-checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Download native libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: libpiuterm
           path: native
@@ -137,7 +137,7 @@ jobs:
     needs: stage-jni-libs
     # Skip on release tags: release jobs call this workflow and must not wait on an emulator.
     if: ${{ !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     timeout-minutes: 35
     continue-on-error: true
     permissions:
@@ -173,13 +173,13 @@ jobs:
         run: chmod +x gradlew
 
       - name: Download staged JNI libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         with:
           name: jni-libs
           path: app/src
 
       - name: Run instrumented JNI smoke test
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 26
           target: google_apis

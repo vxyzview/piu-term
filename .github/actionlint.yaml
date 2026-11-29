@@ -1,0 +1,6 @@
+# actionlint v1.7.12's built-in runner label list predates Ubuntu 26.04.
+# The label is officially supported for GitHub-hosted runners:
+# https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04

@@ -16,6 +16,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+
 jobs:
   native-libs:
     name: Native libraries
@@ -23,7 +26,7 @@ jobs:
 
   build-release:
     name: Build Release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: native-libs
     # Fallback: a failed Rust job still leaves an APK buildable as before.
     if: ${{ !cancelled() }}
@@ -88,7 +91,7 @@ jobs:
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Download native libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: jni-libs
@@ -129,9 +132,12 @@ jobs:
           test -n "$DEXDUMP"
           for apk in $(find app/build/outputs/apk -name '*-release.apk'); do
             dex="$(mktemp)"
+            dump="$(mktemp)"
             unzip -p "$apk" classes.dex > "$dex"
-            "$DEXDUMP" -d "$dex" | awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' | grep -q 'createSession'
-            rm -f "$dex"
+            "$DEXDUMP" -d "$dex" > "$dump"
+            grep -F 'Lcom/piuterm/bridge/PiuTermNative;' "$dump" > /dev/null
+            awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' "$dump" | grep -F 'createSession' > /dev/null
+            rm -f "$dex" "$dump"
           done
           echo "JNI bridge methods present in all release dex files"
 

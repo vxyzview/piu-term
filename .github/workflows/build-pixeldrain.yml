@@ -19,6 +19,9 @@ on:
         type: boolean
         default: true
 
+permissions:
+  contents: read
+
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: false
@@ -30,12 +33,12 @@ jobs:
 
   build-release:
     name: Build Release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: native-libs
     # Fallback: a failed Rust job still leaves an APK buildable as before.
     if: ${{ !cancelled() }}
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - uses: actions/checkout@v7
@@ -95,7 +98,7 @@ jobs:
         run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
       - name: Download native libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: jni-libs

@@ -7,6 +7,9 @@ on:
   pull_request:
     branches: [ main, dev ]
 
+permissions:
+  contents: read
+
 concurrency:
   group: pr-check-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -17,7 +20,7 @@ jobs:
     uses: ./.github/workflows/rust-migration.yml
 
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     needs: native-libs
     # Fallback: a failed Rust job still leaves an APK buildable as before.
     if: ${{ !cancelled() }}
@@ -40,7 +43,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Download native libraries
-        uses: actions/download-artifact@v7
+        uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: jni-libs
