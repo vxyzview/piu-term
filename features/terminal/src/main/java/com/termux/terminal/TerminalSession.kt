@@ -10,29 +10,27 @@ internal data class NativeSnapshot(
     val styles: LongArray,
 )
 
-private fun parseSnapshot(json: String?): NativeSnapshot? =
-    runCatching {
-        val value = json ?: return null
-        val objectValue = JSONObject(value)
-        val array = objectValue.optJSONArray("styles")
-        val styles =
-            if (array != null) LongArray(array.length()) { index -> array.optLong(index) } else LongArray(0)
-        NativeSnapshot(
-            row = objectValue.optInt("row"),
-            column = objectValue.optInt("col"),
-            title = objectValue.optString("title").takeIf { it.isNotEmpty() },
-            screen = objectValue.optString("screen"),
-            styles = styles,
-        )
-    }
-        .getOrNull()
+private fun parseSnapshot(json: String?): NativeSnapshot? = runCatching {
+    val value = json ?: return null
+    val objectValue = JSONObject(value)
+    val array = objectValue.optJSONArray("styles")
+    val styles = if (array != null) LongArray(array.length()) { index -> array.optLong(index) } else LongArray(0)
+    NativeSnapshot(
+        row = objectValue.optInt("row"),
+        column = objectValue.optInt("col"),
+        title = objectValue.optString("title").takeIf { it.isNotEmpty() },
+        screen = objectValue.optString("screen"),
+        styles = styles,
+    )
+}
+    .getOrNull()
 
 /**
- * Compatibility shell session. The Rust core owns the PTY, the VT grid and the process;
- * this class only holds the opaque handle and forwards input, snapshots and callbacks.
+ * Compatibility shell session. The Rust core owns the PTY, the VT grid and the process; this class only holds the
+ * opaque handle and forwards input, snapshots and callbacks.
  *
- * shortcut: the JNI createSession API takes only a shell path, so cwd/args/env from the
- * Termux constructor cannot be applied here, and the snapshot exposes no scrollback or exit signal.
+ * shortcut: the JNI createSession API takes only a shell path, so cwd/args/env from the Termux constructor cannot be
+ * applied here, and the snapshot exposes no scrollback or exit signal.
  */
 class TerminalSession(
     shell: String,
@@ -43,7 +41,8 @@ class TerminalSession(
     private var sessionClient: TerminalSessionClient?,
 ) {
     private val handle: Long = NativeBridge.createSession(shell, DEFAULT_COLUMNS, DEFAULT_ROWS)
-    val emulator: TerminalEmulator? = if (handle != 0L) TerminalEmulator(handle, DEFAULT_COLUMNS, DEFAULT_ROWS) else null
+    val emulator: TerminalEmulator? =
+        if (handle != 0L) TerminalEmulator(handle, DEFAULT_COLUMNS, DEFAULT_ROWS) else null
 
     private var title: String? = null
     private var lastScreen: String? = null

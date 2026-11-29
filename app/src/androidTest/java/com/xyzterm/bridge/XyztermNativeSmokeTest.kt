@@ -23,8 +23,8 @@ private const val SESSION_HANDLE_PROBE_LIMIT = 512
 private fun cacheDir(): File = InstrumentationRegistry.getInstrumentation().targetContext.cacheDir
 
 /**
- * Device-like smoke test for the Rust JNI library. Exercises the real native
- * session/PTY path on the host shell; it does not require a guest rootfs.
+ * Device-like smoke test for the Rust JNI library. Exercises the real native session/PTY path on the host shell; it
+ * does not require a guest rootfs.
  */
 @RunWith(AndroidJUnit4::class)
 class XyztermNativeSmokeTest {
@@ -67,7 +67,9 @@ class XyztermNativeSmokeTest {
         val file = File(cacheDir(), "rootfs-smoke.bin")
         val original = "integrity-check-payload".toByteArray()
         val digest =
-            MessageDigest.getInstance("SHA-256").digest(original).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+            MessageDigest.getInstance("SHA-256").digest(original).joinToString("") {
+                "%02x".format(it.toInt() and 0xff)
+            }
         file.writeBytes(original)
         try {
             assertTrue(XyztermNative.verifyRootfs(file.absolutePath, digest))

@@ -1,11 +1,11 @@
 package com.xyzterm.bridge
 
 /**
- * Thin JNI adapter to the Rust native core. No runtime logic lives here:
- * Kotlin owns only the Android platform boundary.
+ * Thin JNI adapter to the Rust native core. No runtime logic lives here: Kotlin owns only the Android platform
+ * boundary.
  *
- * The library is packaged by CI from `rust/app` (libxyzterm.so). Units not yet
- * ported to Rust keep using their existing implementation; see rust/MAP.md.
+ * The library is packaged by CI from `rust/app` (libxyzterm.so). Units not yet ported to Rust keep using their existing
+ * implementation; see rust/MAP.md.
  */
 object XyztermNative {
     init {
@@ -18,28 +18,33 @@ object XyztermNative {
 
     @JvmStatic external fun isReady(): Boolean
 
-    @JvmStatic external fun comparePaths(
+    @JvmStatic
+    external fun comparePaths(
         left: String,
         right: String,
     ): Int
 
-    @JvmStatic external fun resolvePath(
+    @JvmStatic
+    external fun resolvePath(
         base: String,
         path: String,
         flags: Int,
     ): String
 
-    @JvmStatic external fun l2sFinalName(
+    @JvmStatic
+    external fun l2sFinalName(
         intermediate: String,
         counter: Int,
     ): String
 
-    @JvmStatic external fun verifyRootfs(
+    @JvmStatic
+    external fun verifyRootfs(
         archive: String,
         expectedSha256: String,
     ): Boolean
 
-    @JvmStatic external fun keyCode(
+    @JvmStatic
+    external fun keyCode(
         keyCode: Int,
         keyMode: Int,
         cursorApp: Boolean,
@@ -54,12 +59,14 @@ object XyztermNative {
 
     @JvmStatic external fun decodeEffect(style: Long): Int
 
-    @JvmStatic external fun createTerminal(
+    @JvmStatic
+    external fun createTerminal(
         columns: Int,
         rows: Int,
     ): Long
 
-    @JvmStatic external fun appendTerminal(
+    @JvmStatic
+    external fun appendTerminal(
         handle: Long,
         data: ByteArray,
     ): Boolean
@@ -69,20 +76,23 @@ object XyztermNative {
 
     @JvmStatic external fun closeTerminal(handle: Long): Boolean
 
-    @JvmStatic external fun createSession(
+    @JvmStatic
+    external fun createSession(
         shell: String,
         columns: Int,
         rows: Int,
     ): Long
 
-    @JvmStatic external fun writeInput(
+    @JvmStatic
+    external fun writeInput(
         handle: Long,
         data: ByteArray,
     ): Boolean
 
     @JvmStatic external fun readOutput(handle: Long): ByteArray
 
-    @JvmStatic external fun resizeTerminal(
+    @JvmStatic
+    external fun resizeTerminal(
         handle: Long,
         columns: Int,
         rows: Int,
@@ -103,18 +113,17 @@ object XyztermNative {
     @JvmStatic external fun closeSession(handle: Long): Boolean
 
     /**
-     * Starts a traced host process for [shellOrProgram] and returns an opaque
-     * handle (> 0), or 0 after throwing an exception.
+     * Starts a traced host process for [shellOrProgram] and returns an opaque handle (> 0), or 0 after throwing an
+     * exception.
      *
-     * This is NOT a migrated guest rootfs shell: no guest ELF image, syscall
-     * interception, uid/gid rewrite or chroot is set up here. [searchDirsJoined]
-     * is accepted for API compatibility and is not applied; [columns] and
-     * [rows] are only validated. The blocking spawn/wait happens once in this
-     * call, so avoid invoking it from a latency-critical UI frame. On 32-bit
-     * ARM the runtime's explicit unsupported error is thrown as IOException
-     * instead of a handle being returned.
+     * This is NOT a migrated guest rootfs shell: no guest ELF image, syscall interception, uid/gid rewrite or chroot is
+     * set up here. [searchDirsJoined] is accepted for API compatibility and is not applied; [columns] and [rows] are
+     * only validated. The blocking spawn/wait happens once in this call, so avoid invoking it from a latency-critical
+     * UI frame. On 32-bit ARM the runtime's explicit unsupported error is thrown as IOException instead of a handle
+     * being returned.
      */
-    @JvmStatic external fun startProot(
+    @JvmStatic
+    external fun startProot(
         shellOrProgram: String,
         searchDirsJoined: String?,
         columns: Int,
@@ -122,40 +131,44 @@ object XyztermNative {
     ): Long
 
     /**
-     * Kills and reaps the traced child for [handle]; returns false for an
-     * unknown handle or a child that already exited. Not a guest-shell
-     * shutdown — see [startProot] for what the handle represents. The wait
-     * happens once in this call.
+     * Kills and reaps the traced child for [handle]; returns false for an unknown handle or a child that already
+     * exited. Not a guest-shell shutdown — see [startProot] for what the handle represents. The wait happens once in
+     * this call.
      */
     @JvmStatic external fun stopProot(handle: Long): Boolean
 
     /**
-     * Services pending ptrace stops for a proot handle and returns JSON with
-     * stops, forwarded signals and exit status. This does not capture child stdout.
+     * Services pending ptrace stops for a proot handle and returns JSON with stops, forwarded signals and exit status.
+     * This does not capture child stdout.
      */
-    @JvmStatic external fun pumpProot(
+    @JvmStatic
+    external fun pumpProot(
         handle: Long,
         maxStops: Int,
     ): String?
 
-    @JvmStatic external fun installRootfs(
+    @JvmStatic
+    external fun installRootfs(
         archive: String,
         manifest: String,
         destination: String,
     ): Boolean
 
-    @JvmStatic external fun isRootfsInstalled(
+    @JvmStatic
+    external fun isRootfsInstalled(
         manifest: String,
         destination: String,
     ): Boolean
 
-    @JvmStatic external fun createBackup(
+    @JvmStatic
+    external fun createBackup(
         source: String,
         destination: String,
         passphrase: String,
     ): Boolean
 
-    @JvmStatic external fun restoreBackup(
+    @JvmStatic
+    external fun restoreBackup(
         archive: String,
         destination: String,
         passphrase: String,

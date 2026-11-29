@@ -23,15 +23,13 @@ import android.view.animation.AnimationUtils
 import androidx.annotation.IntDef
 
 /**
- * This class performs the graphical effect used at the edges of scrollable widgets
- * when the user scrolls beyond the content bounds in 2D space.
+ * This class performs the graphical effect used at the edges of scrollable widgets when the user scrolls beyond the
+ * content bounds in 2D space.
  *
- * EdgeEffect is stateful. Custom widgets using EdgeEffect should create an instance
- * for each edge that should show the effect, feed it input data using [onAbsorb],
- * [onPull], and [onRelease], and draw the effect using [draw] in the widget's
- * overridden draw method. If [isFinished] returns false after drawing, the edge
- * effect's animation is not yet complete and the widget should schedule another
- * drawing pass to continue the animation.
+ * EdgeEffect is stateful. Custom widgets using EdgeEffect should create an instance for each edge that should show the
+ * effect, feed it input data using [onAbsorb], [onPull], and [onRelease], and draw the effect using [draw] in the
+ * widget's overridden draw method. If [isFinished] returns false after drawing, the edge effect's animation is not yet
+ * complete and the widget should schedule another drawing pass to continue the animation.
  */
 class StretchEdgeEffect(context: Context) : EdgeEffectCompat(context) {
 
@@ -221,9 +219,10 @@ class StretchEdgeEffect(context: Context) : EdgeEffectCompat(context) {
         if (deltaT < 0.001f) return // Must have at least 1 ms difference
         mStartTime = time
 
-        if (Math.abs(mVelocity) <= LINEAR_VELOCITY_TAKE_OVER &&
-            Math.abs((mDistance * mHeight).toDouble()) < LINEAR_DISTANCE_TAKE_OVER &&
-            Math.signum(mVelocity) == -Math.signum(mDistance)
+        if (
+            Math.abs(mVelocity) <= LINEAR_VELOCITY_TAKE_OVER &&
+                Math.abs((mDistance * mHeight).toDouble()) < LINEAR_DISTANCE_TAKE_OVER &&
+                Math.signum(mVelocity) == -Math.signum(mDistance)
         ) {
             // Close enough that the spring would settle slowly: interpolate linearly instead.
             mVelocity = Math.signum(mVelocity) * LINEAR_VELOCITY_TAKE_OVER
@@ -245,12 +244,14 @@ class StretchEdgeEffect(context: Context) : EdgeEffectCompat(context) {
                 (DAMPING_RATIO * NATURAL_FREQUENCY * (mDistance * mHeight).toDouble() + mVelocity.toDouble())
         val decay = Math.pow(Math.E, -DAMPING_RATIO * NATURAL_FREQUENCY * deltaT.toDouble())
         val distance =
-            decay * (cosCoeff * Math.cos(dampedFreq * deltaT.toDouble()) +
-                sinCoeff * Math.sin(dampedFreq * deltaT.toDouble()))
+            decay *
+                (cosCoeff * Math.cos(dampedFreq * deltaT.toDouble()) +
+                    sinCoeff * Math.sin(dampedFreq * deltaT.toDouble()))
         val velocity =
             distance * (-NATURAL_FREQUENCY) * DAMPING_RATIO +
-                decay * (-dampedFreq * cosCoeff * Math.sin(dampedFreq * deltaT.toDouble()) +
-                    dampedFreq * sinCoeff * Math.cos(dampedFreq * deltaT.toDouble()))
+                decay *
+                    (-dampedFreq * cosCoeff * Math.sin(dampedFreq * deltaT.toDouble()) +
+                        dampedFreq * sinCoeff * Math.cos(dampedFreq * deltaT.toDouble()))
         mDistance = distance.toFloat() / mHeight
         mVelocity = velocity.toFloat()
         if (mDistance > 1f) {
@@ -307,9 +308,7 @@ class StretchEdgeEffect(context: Context) : EdgeEffectCompat(context) {
         private val EMPTY_RUNNABLE = Runnable {}
     }
 
-    @IntDef(TYPE_NONE, TYPE_STRETCH)
-    @Retention(AnnotationRetention.SOURCE)
-    annotation class EdgeEffectType
+    @IntDef(TYPE_NONE, TYPE_STRETCH) @Retention(AnnotationRetention.SOURCE) annotation class EdgeEffectType
 
     @IntDef(POSITION_TOP, POSITION_BOTTOM, POSITION_LEFT, POSITION_RIGHT)
     @Retention(AnnotationRetention.SOURCE)

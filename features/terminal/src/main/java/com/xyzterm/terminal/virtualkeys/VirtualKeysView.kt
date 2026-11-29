@@ -7,8 +7,8 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.AttributeSet
-import android.view.HapticFeedbackConstants
 import android.view.Gravity
+import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
@@ -138,8 +138,9 @@ class VirtualKeysView(context: Context, attrs: AttributeSet?) : GridLayout(conte
     fun setLongPressRepeatDelay(longPressRepeatDelay: Int) {
         // Kept as-is: the bounds check reads the current field, not the argument.
         mLongPressRepeatDelay =
-            if (mLongPressRepeatDelay >= MIN_LONG_PRESS__REPEAT_DELAY &&
-                mLongPressRepeatDelay <= MAX_LONG_PRESS__REPEAT_DELAY
+            if (
+                mLongPressRepeatDelay >= MIN_LONG_PRESS__REPEAT_DELAY &&
+                    mLongPressRepeatDelay <= MAX_LONG_PRESS__REPEAT_DELAY
             ) {
                 longPressRepeatDelay
             } else {
@@ -306,9 +307,7 @@ class VirtualKeysView(context: Context, attrs: AttributeSet?) : GridLayout(conte
             if (isSpecialButton(extraButton)) {
                 createSpecialButton(extraButton.key, false) ?: return
             } else {
-                Button(context, null, android.R.attr.buttonBarButtonStyle).apply {
-                    setTextColor(buttonTextColor)
-                }
+                Button(context, null, android.R.attr.buttonBarButtonStyle).apply { setTextColor(buttonTextColor) }
             }
         button.setText(extraButton.display)
         button.setAllCaps(mButtonTextAllCaps)

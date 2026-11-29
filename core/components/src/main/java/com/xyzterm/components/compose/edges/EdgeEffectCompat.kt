@@ -39,9 +39,7 @@ open class EdgeEffectCompat(context: Context) : EdgeEffect(context) {
             if (Utilities.ATLEAST_S) {
                 EdgeEffectCompat(context)
             } else {
-                StretchEdgeEffect(context).apply {
-                    setPostInvalidateOnAnimation { view.postInvalidateOnAnimation() }
-                }
+                StretchEdgeEffect(context).apply { setPostInvalidateOnAnimation { view.postInvalidateOnAnimation() } }
             }
     }
 }

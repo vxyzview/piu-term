@@ -3,10 +3,9 @@ package com.termux.terminal
 import java.lang.reflect.Method
 
 /**
- * Reflection shim for the JNI object declared in :app (`com.xyzterm.bridge.XyztermNative`).
- * :features:terminal cannot depend on :app, and the native symbols are named after that
- * class, so the calls must go through it rather than a second set of `external` declarations.
- * No terminal logic lives here: every method is a straight pass-through to Rust.
+ * Reflection shim for the JNI object declared in :app (`com.xyzterm.bridge.XyztermNative`). :features:terminal cannot
+ * depend on :app, and the native symbols are named after that class, so the calls must go through it rather than a
+ * second set of `external` declarations. No terminal logic lives here: every method is a straight pass-through to Rust.
  */
 internal object NativeBridge {
     private val bridge: Class<*> = Class.forName("com.xyzterm.bridge.XyztermNative")
@@ -28,23 +27,18 @@ internal object NativeBridge {
     fun createSession(shell: String, columns: Int, rows: Int): Long =
         createSessionMethod.invoke(null, shell, columns, rows) as Long
 
-    fun writeInput(handle: Long, data: ByteArray): Boolean =
-        writeInputMethod.invoke(null, handle, data) as Boolean
+    fun writeInput(handle: Long, data: ByteArray): Boolean = writeInputMethod.invoke(null, handle, data) as Boolean
 
-    fun readOutput(handle: Long): ByteArray =
-        readOutputMethod.invoke(null, handle) as? ByteArray ?: ByteArray(0)
+    fun readOutput(handle: Long): ByteArray = readOutputMethod.invoke(null, handle) as? ByteArray ?: ByteArray(0)
 
     fun resizeTerminal(handle: Long, columns: Int, rows: Int): Boolean =
         resizeTerminalMethod.invoke(null, handle, columns, rows) as Boolean
 
-    fun getSessionState(handle: Long): String? =
-        getSessionStateMethod.invoke(null, handle) as? String
+    fun getSessionState(handle: Long): String? = getSessionStateMethod.invoke(null, handle) as? String
 
-    fun sessionSnapshot(handle: Long): String? =
-        sessionSnapshotMethod.invoke(null, handle) as? String
+    fun sessionSnapshot(handle: Long): String? = sessionSnapshotMethod.invoke(null, handle) as? String
 
-    fun closeSession(handle: Long): Boolean =
-        closeSessionMethod.invoke(null, handle) as Boolean
+    fun closeSession(handle: Long): Boolean = closeSessionMethod.invoke(null, handle) as Boolean
 
     fun keyCode(keyCode: Int, mode: Int, cursorApp: Boolean, keypadApplication: Boolean): String? =
         keyCodeMethod.invoke(null, keyCode, mode, cursorApp, keypadApplication) as? String
