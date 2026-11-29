@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="200" viewBox="0 0 920 200" role="img" aria-label="PiuTerm">
+  <g fill="none" stroke="#0f172a" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M24 34h60v132H24z"/>
+    <path d="M40 72h28M40 100h28M40 128h18"/>
+  </g>
+  <text x="112" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="62" font-weight="700" letter-spacing="2" fill="#0f172a">piu</text>
+  <text x="300" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="62" font-weight="400" letter-spacing="2" fill="#334155">term</text>
+  <path d="M112 126h300" stroke="#94a3b8" stroke-width="2"/>
+  <text x="112" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" letter-spacing="1" fill="#475569">rust engine / kotlin experience / no legacy runtime</text>
+</svg>

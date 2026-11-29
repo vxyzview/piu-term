@@ -1,103 +1,91 @@
 <p align="center">
-  <img src="art/piuterm-wordmark.svg" alt="PiuTerm" width="720">
+  <img src="art/piuterm-wordmark-dark.svg#gh-dark-mode-only" alt="PiuTerm" width="660">
+  <img src="art/piuterm-wordmark-light.svg#gh-light-mode-only" alt="PiuTerm" width="660">
 </p>
 
-<p align="center">
-  <strong>Rust engine. Kotlin experience. Zero native C/C++ or Java in the app.</strong>
-</p>
+<p align="center">A tiny terminal with a real Linux userspace in your pocket.</p>
 
 <p align="center">
-  <a href="https://github.com/vxyzview/piu-term/releases"><img src="https://img.shields.io/github/v/release/vxyzview/piu-term?style=for-the-badge&color=7dd3fc" alt="release"></a>
-  <a href="https://github.com/vxyzview/piu-term/actions"><img src="https://img.shields.io/github/actions/workflow/status/vxyzview/piu-term/rust-migration.yml?branch=main&style=for-the-badge&label=rust%20ci&color=a78bfa" alt="rust ci"></a>
-  <a href="https://github.com/vxyzview/piu-term/actions"><img src="https://img.shields.io/github/actions/workflow/status/vxyzview/piu-term/android.yml?branch=main&style=for-the-badge&label=android%20ci&color=34d399" alt="android ci"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-f59e0b?style=for-the-badge" alt="license"></a>
+  <a href="https://github.com/vxyzview/piu-term/releases"><img src="https://img.shields.io/github/v/release/vxyzview/piu-term?style=flat-square&label=release&color=0f172a" alt="release"></a>
+  <a href="https://github.com/vxyzview/piu-term/actions"><img src="https://img.shields.io/github/actions/workflow/status/vxyzview/piu-term/rust-migration.yml?branch=main&style=flat-square&label=rust%20ci&color=0f172a" alt="rust ci"></a>
+  <a href="https://github.com/vxyzview/piu-term/actions"><img src="https://img.shields.io/github/actions/workflow/status/vxyzview/piu-term/android.yml?branch=main&style=flat-square&label=android%20ci&color=0f172a" alt="android ci"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-0f172a?style=flat-square" alt="license"></a>
 </p>
 
 ---
 
-## What is PiuTerm?
+## Why PiuTerm?
 
-PiuTerm is a small, privacy-first Android terminal that runs a real Linux userspace without root.
-The native engine is written entirely in **Rust**; the Android UI, theming and platform adapters are
-written entirely in **Kotlin** with Jetpack Compose and Material 3.
+PiuTerm is an Android terminal built around a simple idea: **Rust owns the engine, Kotlin owns the experience**.
 
-There is no first-party `.c`, `.h`, `.cpp`, `.hpp`, `.S` or `.java` implementation in this repository.
-Build scripts, Android resources and JSON configuration are the only non-Rust/Kotlin files.
+- Rust implements the terminal parser, PTY, session and process handling, path translation, backup/crypto and the Proot-style runtime.
+- Kotlin implements the UI with Jetpack Compose and Material 3 — rendering, themes, gestures, settings and platform adapters.
+- No first-party C, C++, assembly or Java implementation ships in the app.
 
-## Highlights
+The result is a small, focused terminal that runs a Linux userspace without root.
 
-- **Rust-native core** — terminal engine, VT parser, PTY, sessions, path translation, backup/crypto,
-  rootfs packaging and ptrace-based syscall interception.
-- **Kotlin/Compose UI** — Material 3, dynamic colors, AMOLED theme, drawer sessions, extra keys,
-  gamepad input, selection and clipboard.
-- **Real PTY sessions** — shell spawning, resize propagation, signal forwarding and restoration.
-- **Encrypted backups** — AES-256-GCM with PBKDF2 key derivation.
-- **Verified in CI** — host tests, gated behavior recordings, both Android ABIs, 16 KB page alignment,
-  and an Android emulator smoke test that exercises the real JNI bridge.
-- **From version 0.0.1** — released through GitHub Releases on tag `v0.0.1`.
+## At a glance
 
-## Architecture
+| | |
+|---|---|
+| **Engine** | Rust — terminal state, VT parsing, PTY, syscall interception |
+| **Interface** | Kotlin + Compose — Material 3, dynamic color, AMOLED, extra keys, gamepad |
+| **Sessions** | Named sessions, persistence, background survival, restore |
+| **Filesystem** | Guest/host binding translation, rootfs packaging, SAF integration |
+| **Backup** | AES-256-GCM encrypted archives with passphrase support |
+| **Verification** | Host gates, 248 tests, two Android ABIs, emulator JNI smoke test |
+
+## Layout
 
 ```
-             ANDROID APPLICATION
-                     │
-                     ▼
-        KOTLIN + JETPACK COMPOSE (UI/UX)
-                     │
-              ANDROID JNI BRIDGE
-                     │
-                     ▼
-               RUST NATIVE CORE
-          ┌──────────┼──────────┐
-          ▼          ▼          ▼
-       TERMINAL    PROOT       PTY
-        ENGINE    RUNTIME     ENGINE
-          └──────────┼──────────┘
-                     ▼
-              LINUX ROOTFS
+android app
+   └── kotlin + jetpack compose
+          └── JNI bridge
+                 └── rust native core
+                       ├── terminal engine
+                       ├── proot runtime
+                       └── pty engine
 ```
 
-Rust owns terminal state and interpretation. Kotlin only renders snapshots and forwards input.
-
-## Repository layout
-
-| Path | Purpose |
+| Path | Contents |
 | --- | --- |
-| `rust/crates/` | Rust engine crates (terminal, PTY, Proot, path, backup, rootfs, JNI bridge) |
-| `rust/app/` | `libpiuterm.so` JNI front door (32 exported entry points) |
-| `app/`, `core/`, `features/terminal/` | Kotlin UI, resources, themes and settings |
-| `.github/workflows/` | Rust checks, Android release CI and emulator smoke test |
+| `rust/crates/` | Engine crates: terminal, PTY, Proot, path, backup, rootfs |
+| `rust/app/` | `libpiuterm.so` JNI front door |
+| `app/`, `core/`, `features/terminal/` | Kotlin UI, resources, themes, settings |
+| `.github/workflows/` | Rust CI, Android release CI, emulator smoke test |
 | `tools/` | Device smoke test and guarded cutover helper |
 
-## Build
+## Get started
 
-Releases are built by GitHub Actions; local Gradle builds are intentionally not part of the workflow.
+1. Download the APK for your device ABI from [Releases](https://github.com/vxyzview/piu-term/releases).
+2. Install it and open PiuTerm. First launch extracts the bundled rootfs locally.
+3. No runtime download is required — the environment is packaged with the build.
+
+## Build and verify
+
+Local Gradle builds are intentionally disabled; GitHub Actions is the source of truth.
 
 ```bash
-# Rust workspace checks (host)
+# host-side Rust checks
 cargo test --manifest-path rust/Cargo.toml --workspace -- --test-threads=1
 
-# Android release APKs are produced by:
-#   gh workflow run android.yml --ref main
+# Android release APKs + emulator smoke test
+gh workflow run rust-migration.yml --ref main
+gh workflow run android.yml --ref main
 ```
 
-The CI produces `arm` and `arm64` release APKs plus a test-only `x86_64` variant used by the
-emulator smoke test.
+CI produces `arm` and `arm64` release APKs, verifies 16 KB page alignment on 64-bit native
+libraries, and runs an Android 26 emulator smoke test against the real JNI bridge.
 
-## Install
+## Device check
 
-Download the APK for your device ABI from the [latest release](https://github.com/vxyzview/piu-term/releases).
-First launch extracts the bundled Arch Linux ARM rootfs; no network download is required at runtime.
-
-## Device verification
-
-With a physical ARM/ARM64 device connected:
+For a physical ARM/ARM64 device:
 
 ```bash
 tools/device-smoke.sh path/to/piuterm-release.apk
 ```
 
-## Copyright
+## Credits
 
-Copyright © 2026 **vxyzview**. Released under the GNU GPL v3.0 — see [COPYRIGHT](COPYRIGHT)
-and [LICENSE](LICENSE).
+Created and maintained by **vxyzview**. Copyright © 2026 vxyzview.
+Licensed under GPL-3.0 — see [COPYRIGHT](COPYRIGHT) and [LICENSE](LICENSE).
