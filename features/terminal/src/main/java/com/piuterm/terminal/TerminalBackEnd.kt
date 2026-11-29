@@ -20,10 +20,6 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
-import com.termux.terminal.TerminalEmulator
-import com.termux.terminal.TerminalSession
-import com.termux.terminal.TerminalSessionClient
-import com.termux.view.TerminalViewClient
 import com.piuterm.activities.terminal.Terminal
 import com.piuterm.file.child
 import com.piuterm.file.localDir
@@ -39,6 +35,10 @@ import com.piuterm.utils.dialog
 import com.piuterm.utils.dpToPx
 import com.piuterm.utils.openUrl
 import com.piuterm.utils.toast
+import com.termux.terminal.TerminalEmulator
+import com.termux.terminal.TerminalSession
+import com.termux.terminal.TerminalSessionClient
+import com.termux.view.TerminalViewClient
 import java.io.File
 import kotlinx.coroutines.launch
 

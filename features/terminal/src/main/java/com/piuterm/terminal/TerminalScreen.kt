@@ -73,9 +73,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.termux.terminal.TerminalColors
-import com.termux.terminal.TextStyle
-import com.termux.view.TerminalView
 import com.piuterm.activities.settings.SettingsActivity
 import com.piuterm.activities.terminal.Terminal
 import com.piuterm.components.BrandHeader
@@ -100,6 +97,9 @@ import com.piuterm.utils.DEFAULT_TERMINAL_FONT_PATH
 import com.piuterm.utils.FontCache
 import com.piuterm.utils.dpToPx
 import com.piuterm.utils.isDarkTheme
+import com.termux.terminal.TerminalColors
+import com.termux.terminal.TextStyle
+import com.termux.view.TerminalView
 import java.lang.ref.WeakReference
 import java.util.Properties
 import kotlinx.coroutines.CoroutineScope

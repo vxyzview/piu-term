@@ -15,8 +15,6 @@ import android.os.PowerManager
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.app.NotificationCompat
-import com.termux.terminal.TerminalSession
-import com.termux.terminal.TerminalSessionClient
 import com.piuterm.activities.terminal.Terminal
 import com.piuterm.resources.drawables
 import com.piuterm.resources.getFilledString
@@ -24,6 +22,8 @@ import com.piuterm.resources.getString
 import com.piuterm.resources.strings
 import com.piuterm.settings.Preference
 import com.piuterm.settings.Settings
+import com.termux.terminal.TerminalSession
+import com.termux.terminal.TerminalSessionClient
 import java.lang.ref.WeakReference
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CoroutineScope
