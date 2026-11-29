@@ -89,6 +89,7 @@ jobs:
               [ "$align" = "0x4000 " ] || { echo "NOT 16KB ALIGNED: $so"; exit 1; }
             fi
             nm -D "$so" | grep -q Java_com_piuterm_bridge_PiuTermNative_initialize || { echo "NO JNI SYMBOL: $so"; exit 1; }
+            nm -D "$so" | grep -q Java_com_piuterm_bridge_PiuTermNative_createSessionWithCommand || { echo "NO SESSION JNI SYMBOL: $so"; exit 1; }
           done
 
       - name: Upload native libraries

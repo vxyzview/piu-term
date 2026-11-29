@@ -1,0 +1,17 @@
+[package]
+name = "terminal-gpu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Backend abstraction, surface lifecycle and software fallback framebuffer for terminal rendering"
+
+[dependencies]
+terminal-font = { path = "../terminal-font" }
+terminal-renderer = { path = "../terminal-renderer" }
+
+[dev-dependencies]
+terminal-render-data = { path = "../terminal-render-data" }
+
+[lints.rust]
+unsafe_code = "forbid"

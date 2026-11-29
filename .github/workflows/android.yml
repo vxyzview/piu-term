@@ -136,7 +136,7 @@ jobs:
             unzip -p "$apk" classes.dex > "$dex"
             "$DEXDUMP" -d "$dex" > "$dump"
             grep -F 'Lcom/piuterm/bridge/PiuTermNative;' "$dump" > /dev/null
-            awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' "$dump" | grep -F 'createSession' > /dev/null
+            awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' "$dump" | grep -F 'createSessionWithCommand' > /dev/null
             rm -f "$dex" "$dump"
           done
           echo "JNI bridge methods present in all release dex files"

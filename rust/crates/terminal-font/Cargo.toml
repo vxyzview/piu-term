@@ -1,0 +1,10 @@
+[package]
+name = "terminal-font"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Font identity, glyph atlas cache with LRU eviction, and rasterizer abstraction"
+
+[lints.rust]
+unsafe_code = "forbid"

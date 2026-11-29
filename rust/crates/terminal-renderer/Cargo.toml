@@ -1,0 +1,13 @@
+[package]
+name = "terminal-renderer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Damage tracking, scene generation, batching and frame profiling for the terminal renderer"
+
+[dependencies]
+terminal-render-data = { path = "../terminal-render-data" }
+
+[lints.rust]
+unsafe_code = "forbid"

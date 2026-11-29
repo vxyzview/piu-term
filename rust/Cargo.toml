@@ -15,6 +15,10 @@ members = [
     "crates/proot-sysvipc",
     "crates/proot-runtime",
     "crates/proot-extensions-extra",
+    "crates/terminal-render-data",
+    "crates/terminal-renderer",
+    "crates/terminal-font",
+    "crates/terminal-gpu",
     "app",
 ]
 resolver = "2"
