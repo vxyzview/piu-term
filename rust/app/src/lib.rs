@@ -15,8 +15,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use jni::JNIEnv;
 use jni::objects::{JClass, JString};
 use jni::sys::{jboolean, jint, jlong, jstring};
-use sha2::{Digest, Sha256};
 use piuterm_path::{link_compat, port};
+use sha2::{Digest, Sha256};
 
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
 
