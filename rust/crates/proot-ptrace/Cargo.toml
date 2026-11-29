@@ -6,7 +6,7 @@ publish = false
 description = "Rust ptrace tracee management for the Proot runtime"
 
 [dependencies]
-libc = "0.2"
+libc = "=0.2.191"
 proot-syscall = { path = "../proot-syscall" }
 
 [dev-dependencies]

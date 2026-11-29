@@ -6,7 +6,7 @@ publish = false
 description = "First host-verifiable end-to-end guest ELF execution path using ptrace"
 
 [dependencies]
-libc = "0.2"
+libc = "=0.2.191"
 proot-elf = { path = "../proot-elf" }
 proot-loader = { path = "../proot-loader" }
 proot-ptrace = { path = "../proot-ptrace" }
