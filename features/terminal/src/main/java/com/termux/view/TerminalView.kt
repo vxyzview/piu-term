@@ -75,7 +75,10 @@ constructor(
                     distanceX: Float,
                     distanceY: Float,
                 ): Boolean {
-                    scrollPx = (scrollPx - distanceY).coerceIn(-maxScroll(), 0f)
+                    // maxScroll() is negative when the content fits the view;
+                    // coerceIn would then get a minimum above its maximum.
+                    val max = maxScroll().coerceAtLeast(0f)
+                    scrollPx = if (max <= 0f) 0f else (scrollPx - distanceY).coerceIn(-max, 0f)
                     invalidate()
                     return true
                 }
