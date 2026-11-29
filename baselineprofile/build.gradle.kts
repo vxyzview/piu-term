@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.piuterm.app.baselineprofile"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         minSdk = 28

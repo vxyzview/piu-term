@@ -10,6 +10,7 @@ plugins {
 android {
     namespace = "com.piuterm.app"
     compileSdk = 37
+    compileSdkMinor = 2
     ndkVersion = "30.0.16248370"
 
     defaultConfig {

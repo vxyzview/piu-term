@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.piuterm.app.macrobenchmark"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         minSdk = 29

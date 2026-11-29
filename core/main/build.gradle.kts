@@ -54,6 +54,7 @@ val gitCommitDate: Provider<String> =
 android {
     namespace = "com.piuterm"
     compileSdk = 37
+    compileSdkMinor = 2
 
     defaultConfig {
         minSdk = 26

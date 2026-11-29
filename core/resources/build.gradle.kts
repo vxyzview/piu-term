@@ -6,6 +6,7 @@ plugins {
 android {
     namespace = "com.piuterm.resources"
     compileSdk = 37
+    compileSdkMinor = 2
 
     lint.disable += "MissingTranslation"
 
