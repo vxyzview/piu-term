@@ -69,19 +69,19 @@ jobs:
             # Persistent release identity: every build signs with the same key,
             # so updates install over each other and Play Protect reputation
             # accumulates on one certificate.
-            echo "$KEYSTORE_BASE64" | base64 -d > /tmp/xyzterm.keystore
-            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=xyzterm\nstoreFile=/tmp/xyzterm.keystore\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > /tmp/signing.properties
+            echo "$KEYSTORE_BASE64" | base64 -d > /tmp/piuterm.keystore
+            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=piuterm\nstoreFile=/tmp/piuterm.keystore\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > /tmp/signing.properties
             echo "Using persistent release signing key from repo secrets"
           else
             echo "::warning::KEYSTORE_BASE64 secret missing - generating an EPHEMERAL key; this build cannot update over any other build!"
             PASS=$(openssl rand -hex 16)
             keytool -genkeypair -v \
-              -keystore /tmp/xyzterm.keystore \
-              -alias xyzterm \
+              -keystore /tmp/piuterm.keystore \
+              -alias piuterm \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$PASS" -keypass "$PASS" \
-              -dname "CN=xyzterm, OU=xyzterm, O=xyzterm, L=, ST=, C=US"
-            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=xyzterm\nstoreFile=/tmp/xyzterm.keystore\n' "$PASS" "$PASS" > /tmp/signing.properties
+              -dname "CN=piuterm, OU=piuterm, O=piuterm, L=, ST=, C=US"
+            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=piuterm\nstoreFile=/tmp/piuterm.keystore\n' "$PASS" "$PASS" > /tmp/signing.properties
           fi
 
       - name: Grant execute permission for gradlew
@@ -106,21 +106,21 @@ jobs:
           REQUIRE_NATIVE_LIBS: ${{ vars.REQUIRE_NATIVE_LIBS }}
         run: |
           set -euo pipefail
-          arm="app/src/arm/jniLibs/armeabi-v7a/libxyzterm.so"
-          arm64="app/src/arm64/jniLibs/arm64-v8a/libxyzterm.so"
+          arm="app/src/arm/jniLibs/armeabi-v7a/libpiuterm.so"
+          arm64="app/src/arm64/jniLibs/arm64-v8a/libpiuterm.so"
           if [ -f "$arm" ] && [ -f "$arm64" ]; then
-            echo "libxyzterm.so staged for both ABIs."
+            echo "libpiuterm.so staged for both ABIs."
           elif [ "${REQUIRE_NATIVE_LIBS:-false}" = "true" ]; then
-            echo "::error::libxyzterm.so is missing while REQUIRE_NATIVE_LIBS=true"
+            echo "::error::libpiuterm.so is missing while REQUIRE_NATIVE_LIBS=true"
             exit 1
           else
-            echo "::warning::libxyzterm.so missing - building as before without native libraries."
+            echo "::warning::libpiuterm.so missing - building as before without native libraries."
           fi
 
       - name: Build with Gradle
         run: ./gradlew assembleRelease --no-daemon --warning-mode all
         env:
-          KEYSTORE_FILE: /tmp/xyzterm.keystore
+          KEYSTORE_FILE: /tmp/piuterm.keystore
           SIGNING_PROPERTIES_FILE: /tmp/signing.properties
         continue-on-error: false
 
@@ -151,7 +151,7 @@ jobs:
         run: |
           for abi in arm arm64; do
             apk=$(find "app/build/outputs/apk/$abi/release" -name '*.apk' | head -1)
-            mv "$apk" "app/xyzterm-${{ env.VERSION }}-${{ env.COMMIT_HASH }}-$abi.apk"
+            mv "$apk" "app/piuterm-${{ env.VERSION }}-${{ env.COMMIT_HASH }}-$abi.apk"
           done
 
       - name: Upload APK to PixelDrain
@@ -164,7 +164,7 @@ jobs:
           COMMIT_HASH: ${{ env.COMMIT_HASH }}
         run: |
           for abi in arm arm64; do
-            FILE="app/xyzterm-$VERSION-$COMMIT_HASH-$abi.apk"
+            FILE="app/piuterm-$VERSION-$COMMIT_HASH-$abi.apk"
             RESP=$(curl -s -T "$FILE" \
               -u ":$PIXELDRAIN_API_KEY" \
               "https://pixeldrain.com/api/file/")

@@ -1,11 +1,11 @@
 name: Feature request
-description: Suggest an idea or improvement for xyzterm
+description: Suggest an idea or improvement for piuterm
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        xyzterm aims to stay minimal — a terminal, nothing else. Requests are weighed against that goal.
+        piuterm aims to stay minimal — a terminal, nothing else. Requests are weighed against that goal.
 
   - type: textarea
     id: problem

@@ -109,14 +109,14 @@
 -keepattributes *Annotation*, Signature
 -dontwarn com.google.gson.**
 -dontwarn sun.misc.**
--keep class com.xyzterm.App { *; }
+-keep class com.piuterm.App { *; }
 # Preserve classes reached reflectively from keybindings/snippets/settings JSON.
--keep class com.xyzterm.commands.** { *; }
--keep class com.xyzterm.file.** { *; }
--keep class com.xyzterm.utils.** { *; }
--keep class com.xyzterm.components.** { *; }
--keep class com.xyzterm.extension.** { *; }
--keep class com.xyzterm.App { *; }
+-keep class com.piuterm.commands.** { *; }
+-keep class com.piuterm.file.** { *; }
+-keep class com.piuterm.utils.** { *; }
+-keep class com.piuterm.components.** { *; }
+-keep class com.piuterm.extension.** { *; }
+-keep class com.piuterm.App { *; }
 
 # ANRWatchdog
 -keep class com.github.anrwatchdog.** { *; }

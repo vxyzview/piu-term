@@ -52,7 +52,7 @@ val gitCommitDate: Provider<String> =
     }
 
 android {
-    namespace = "com.xyzterm"
+    namespace = "com.piuterm"
     compileSdk = 37
 
     defaultConfig {

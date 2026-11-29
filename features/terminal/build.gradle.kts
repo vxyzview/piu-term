@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xyzterm.terminal"
+    namespace = "com.piuterm.terminal"
     compileSdk = 37
     ndkVersion = "30.0.16248370"
 

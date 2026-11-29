@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xyzterm.components"
+    namespace = "com.piuterm.components"
     compileSdk = 37
 
     defaultConfig {

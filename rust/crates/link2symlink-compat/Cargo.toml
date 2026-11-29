@@ -6,7 +6,7 @@ publish = false
 description = "Host-testable link2symlink semantics shared by the C++ shim and the PRoot extension"
 
 [dependencies]
-xyzterm-path = { path = "../xyzterm-path" }
+piuterm-path = { path = "../piuterm-path" }
 proot-syscall = { path = "../proot-syscall" }
 
 [lints.clippy]

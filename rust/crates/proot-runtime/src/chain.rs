@@ -594,7 +594,7 @@ mod tests {
     #[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
     fn chain_stat_effect_patches_a_real_stat_buffer_and_reaps_the_child() {
         let _guard = crate::test_lock();
-        let preferred = std::path::Path::new("/data/user/0/com.xyzterm.app/tmp/opencode");
+        let preferred = std::path::Path::new("/data/user/0/com.piuterm.app/tmp/opencode");
         let dir = if preferred.is_dir() {
             preferred.to_path_buf()
         } else {

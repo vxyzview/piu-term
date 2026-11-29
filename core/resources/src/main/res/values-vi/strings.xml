@@ -24,7 +24,7 @@
     <string name="open">Mở</string>
     <string name="permission_denied">Quyền bị từ chối</string>
     <string name="manage_storage">Quản lý bộ nhớ</string>
-    <string name="manage_storage_reason">­xyzterm cần quyền truy cập bộ nhớ để chỉnh sửa tệp. Vui lòng cấp quyền truy cập trong cài đặt hệ thống sắp hiện ra.</string>
+    <string name="manage_storage_reason">­piuterm cần quyền truy cập bộ nhớ để chỉnh sửa tệp. Vui lòng cấp quyền truy cập trong cài đặt hệ thống sắp hiện ra.</string>
     <string name="ok">OK</string>
 <string name="error">Lỗi</string>
     <string name="unsupported_cpu">CPU không được hỗ trợ</string>
@@ -37,7 +37,7 @@
     <string name="version_code">Mã phiên bản</string>
 <string name="warning">Cảnh báo</string>
 <string name="about">Về ứng dụng</string>
-    <string name="about_desc">Về xyzterm</string>
+    <string name="about_desc">Về piuterm</string>
     <string name="text_size">Kích thước văn bản</string>
     <string name="light_mode">Sáng</string>
     <string name="dark_mode">Tối</string>
@@ -169,7 +169,7 @@
     <string name="strict_mode">Chế độ nghiêm ngặt</string>
     <string name="strict_mode_desc">Phát hiện truy cập đĩa hoặc mạng trên luồng chính</string>
     <string name="anr_watchdog">ANR Watchdog (Giám sát ANR)</string>
-    <string name="anr_watchdog_desc">Tự động kết thúc xyzterm nếu nó không phản hồi trong hơn 5 giây</string>
+    <string name="anr_watchdog_desc">Tự động kết thúc piuterm nếu nó không phản hồi trong hơn 5 giây</string>
     <string name="verbose_errors">Hiển thị chi tiết lỗi</string>
     <string name="verbose_errors_desc">Bao gồm stacktrace trong hộp thoại lỗi</string>
 <string name="build_info">Thông tin bản dựng</string>

@@ -24,7 +24,7 @@
     <string name="open">開啟</string>
     <string name="permission_denied">權限被拒</string>
     <string name="manage_storage">管理儲存空間權限</string>
-    <string name="manage_storage_reason">xyzterm 需要儲存空間權限才能訪問和讀寫儲存空間中的檔案。請稍後在系統設定中允許存取權限。</string>
+    <string name="manage_storage_reason">piuterm 需要儲存空間權限才能訪問和讀寫儲存空間中的檔案。請稍後在系統設定中允許存取權限。</string>
     <string name="ok">確認</string>
 <string name="error">錯誤</string>
     <string name="unsupported_cpu">不支援的CPU</string>
@@ -43,7 +43,7 @@
     <string name="theme_mode">主題模式</string>
     <string name="theme_mode_desc">將主題更改為自動、淺色或神色</string>
 <string name="about">關於</string>
-    <string name="about_desc">關於 xyzterm</string>
+    <string name="about_desc">關於 piuterm</string>
     <string name="version">版本</string>
     <string name="version_code">版本代號</string>
     <string name="github">GitHub</string>
@@ -101,7 +101,7 @@
     <string name="strict_mode">嚴格模式</string>
     <string name="strict_mode_desc">檢測主執行緒的磁碟或網路存取</string>
     <string name="anr_watchdog">ANR Watchdog</string>
-    <string name="anr_watchdog_desc">如果發現 xyzterm‐Editor 處於未回應狀態且持續超過 5 秒，就終止其執行</string>
+    <string name="anr_watchdog_desc">如果發現 piuterm‐Editor 處於未回應狀態且持續超過 5 秒，就終止其執行</string>
     <string name="verbose_errors">詳細錯誤訊息</string>
     <string name="verbose_errors_desc">在錯誤對話框中包含詳細堆疊回溯</string>
 <string name="developer">開發者</string>
@@ -131,7 +131,7 @@
 <string name="permissions">權限</string>
 <string name="theme_flipper">主題切換器</string>
     <string name="theme_flipper_desc">每 7 秒自動切換主題模式</string>
-<string name="incompatible_theme_warning">此主題與你目前使用的 xyzterm 版本不相容。仍然要繼續嗎？</string>
+<string name="incompatible_theme_warning">此主題與你目前使用的 piuterm 版本不相容。仍然要繼續嗎？</string>
     <string name="theme_install_failed">主題安裝失敗</string>
 <string name="disclaimer_heading">使用條款與免責聲明</string>
     <string name="disclaimer_read_carefully">在使用本應用程式之前，請仔細閱讀。</string>
@@ -153,7 +153,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm 支援硬體鍵盤快捷鍵，協助你更快、更有效率地工作。目前已提供多組預設按鍵綁定，你也可以在下方依喜好進行設定。</string>
+    <string name="keybinds_info">piuterm 支援硬體鍵盤快捷鍵，協助你更快、更有效率地工作。目前已提供多組預設按鍵綁定，你也可以在下方依喜好進行設定。</string>
     <string name="reset_all">全部重設</string>
     <string name="search_keybinds">搜尋指令或按鍵綁定</string>
 <string name="keybindings_conflict_error">你嘗試設定的按鍵綁定與另一個按鍵綁定衝突。</string>

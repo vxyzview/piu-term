@@ -24,7 +24,7 @@
     <string name="open">Avaa</string>
     <string name="permission_denied">Lupaa ei myönnetty</string>
     <string name="manage_storage">Hallitse tallennustilaa</string>
-    <string name="manage_storage_reason">xyzterm tarvitsee oikeuden muokata tiedostoja. Annathan luvan järjestelmäasetuksissa.</string>
+    <string name="manage_storage_reason">piuterm tarvitsee oikeuden muokata tiedostoja. Annathan luvan järjestelmäasetuksissa.</string>
     <string name="ok">OK</string>
 <string name="text_size">Tekstin koko</string>
     <string name="input">Syöte</string>

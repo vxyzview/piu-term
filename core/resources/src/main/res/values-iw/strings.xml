@@ -27,7 +27,7 @@
     <string name="light_mode">מואר</string>
     <string name="dark_mode">כהה</string>
     <string name="about">אודות</string>
-    <string name="about_desc">אודות xyzterm</string>
+    <string name="about_desc">אודות piuterm</string>
     <string name="version">גירסא</string>
     <string name="version_code">קוד גירסא</string>
     <string name="github">גיטהאב</string>
@@ -48,7 +48,7 @@
     <string name="unsupported_cpu_desc">אין אובונטו לארכיטקטורה זו. האפליקציה לא יכולה לפעול במכשיר זה.</string>
 <string name="themes">עיצוב</string>
 <string name="auto_mode">אטומטי</string>
-    <string name="manage_storage_reason">עורך xyzterm זקוק לגישה לעריכת קבצים באחסון שלך. אנא אשר את הגישה בהגדרות המערכת שיופיעו.</string>
+    <string name="manage_storage_reason">עורך piuterm זקוק לגישה לעריכת קבצים באחסון שלך. אנא אשר את הגישה בהגדרות המערכת שיופיעו.</string>
 <string name="extra_keys">מפתחות נוספים</string>
 <string name="theme_mode_desc">שנה צבע עיצוב של האפליקציה</string>
 <string name="git_commit">Git Commit Hash</string>

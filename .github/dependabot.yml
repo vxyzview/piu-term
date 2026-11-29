@@ -1,4 +1,4 @@
-# Dependabot config for vxyzview/xyzterm.
+# Dependabot config for vxyzview/piuterm.
 #
 # This is a Gradle project, but Dependabot still scans transitive Maven
 # deps, which is where all 47 open alerts live. Weekly cadence matches

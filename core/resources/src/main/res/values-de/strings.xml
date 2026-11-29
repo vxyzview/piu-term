@@ -24,7 +24,7 @@
 <string name="apply">Anwenden</string>
 <string name="file_open_denied">Das Öffnen dieser Datei mit anderen Apps ist nicht zulässig</string>
 <string name="ok">OK</string>
-<string name="manage_storage_reason">xyzterm benötigt Zugriff, um Dateien in deinem Speicher zu bearbeiten. Erlaube bitte den Zugriff in der nächsten Systemeinstellung.</string>
+<string name="manage_storage_reason">piuterm benötigt Zugriff, um Dateien in deinem Speicher zu bearbeiten. Erlaube bitte den Zugriff in der nächsten Systemeinstellung.</string>
 <string name="cant_handle">Keine App zum Verarbeiten der Datei gefunden</string>
 <string name="open">Öffnen</string>
     <string name="path">Pfad</string>
@@ -44,7 +44,7 @@
     <string name="dark_mode">Dunkel</string>
     <string name="auto_mode">Automatisch</string>
     <string name="about">Über</string>
-    <string name="about_desc">Über xyzterm</string>
+    <string name="about_desc">Über piuterm</string>
     <string name="version">Version</string>
     <string name="version_code">Versionscode</string>
     <string name="git_commit">Git-Commit-Hash</string>
@@ -101,7 +101,7 @@
     <string name="strict_mode">Strikter Modus</string>
     <string name="strict_mode_desc">Festplatten- oder Netzwerkzugriff im Hauptthread erkennen</string>
     <string name="anr_watchdog">ANR-Überwachung</string>
-    <string name="anr_watchdog_desc">xyzterm beenden, wenn er länger als 5 Sekunden nicht reagiert</string>
+    <string name="anr_watchdog_desc">piuterm beenden, wenn er länger als 5 Sekunden nicht reagiert</string>
     <string name="verbose_errors">Detaillierte Fehlermeldungen</string>
     <string name="verbose_errors_desc">Stacktrace in Fehlermeldungen anzeigen</string>
 <string name="developer">Entwickler</string>
@@ -131,7 +131,7 @@
 <string name="permissions">Berechtigungen</string>
 <string name="theme_flipper">Themen-Wechsler</string>
     <string name="theme_flipper_desc">Den Thema-Modus ständig alle 7s ändern</string>
-<string name="incompatible_theme_warning">Dieses Thema ist nicht mit deiner aktuellen Version von xyzterm kompatibel. Möchtest du trotzdem fortfahren?</string>
+<string name="incompatible_theme_warning">Dieses Thema ist nicht mit deiner aktuellen Version von piuterm kompatibel. Möchtest du trotzdem fortfahren?</string>
     <string name="theme_install_failed">Installation des Themas fehlgeschlagen</string>
 <string name="disclaimer_heading">Nutzungsbedingungen &amp; Haftungsausschluss</string>
     <string name="disclaimer_read_carefully">Bitte lies die Hinweise genau vor der Verwendung dieser Anwendung.</string>
@@ -153,7 +153,7 @@
     <string name="ctrl">Strg</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm unterstützt Hardware-Tastaturkürzel, damit du schneller und effizienter arbeiten kannst. Eine Vielzahl von Standard-Tastenkombinationen ist bereits verfügbar und du kannst sie unten nach deinen Wünschen konfigurieren.</string>
+    <string name="keybinds_info">piuterm unterstützt Hardware-Tastaturkürzel, damit du schneller und effizienter arbeiten kannst. Eine Vielzahl von Standard-Tastenkombinationen ist bereits verfügbar und du kannst sie unten nach deinen Wünschen konfigurieren.</string>
     <string name="reset_all">Alle zurücksetzen</string>
 <string name="keybindings_conflict_error">Die Tastenkombination, die du festlegen möchtest, steht im Konflikt mit einer anderen Tastenkombination.</string>
 <string name="reset_consent">Zustimmungsstatus zurücksetzen</string>
@@ -278,11 +278,11 @@
     <string name="setup_tagline">nur Terminal · kein Root · keine Telemetrie</string>
     <string name="permission_allowed_count">%1$d von %2$d erlaubt</string>
     <string name="setup_complete_title">Einrichtung abgeschlossen!</string>
-    <string name="setup_complete_desc">xyzterm ist jetzt auf Ihrem Gerät einsatzbereit.</string>
-    <string name="setup_complete_info">Beginnen Sie mit xyzterm und entdecken Sie die Leistungsfähigkeit des Terminals auf Ihrem Gerät.</string>
-    <string name="setup_complete_open">xyzterm öffnen</string>
+    <string name="setup_complete_desc">piuterm ist jetzt auf Ihrem Gerät einsatzbereit.</string>
+    <string name="setup_complete_info">Beginnen Sie mit piuterm und entdecken Sie die Leistungsfähigkeit des Terminals auf Ihrem Gerät.</string>
+    <string name="setup_complete_open">piuterm öffnen</string>
     <string name="install_patience">Dies kann einige Minuten dauern…</string>
     <string name="install_failed_no_space">Nicht genügend freier Speicher. Geben Sie Speicher frei und versuchen Sie es erneut.</string>
-    <string name="install_failed_missing_asset">Dieses APK enthält keine Linux-Umgebung. Installieren Sie xyzterm neu.</string>
+    <string name="install_failed_missing_asset">Dieses APK enthält keine Linux-Umgebung. Installieren Sie piuterm neu.</string>
     <string name="install_failed_other">Die Linux-Umgebung konnte nicht installiert werden. Versuchen Sie es erneut.</string>
 </resources>

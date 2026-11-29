@@ -24,7 +24,7 @@
     <string name="open">فتح</string>
     <string name="permission_denied">تم رفض الإذن</string>
     <string name="manage_storage">إدارة التخزين</string>
-    <string name="manage_storage_reason">يحتاج xyzterm إلى الوصول لتحرير الملفات الموجودة في مساحة التخزين الخاصة بك. يرجى السماح بالوصول في إعداد النظام القادم.</string>
+    <string name="manage_storage_reason">يحتاج piuterm إلى الوصول لتحرير الملفات الموجودة في مساحة التخزين الخاصة بك. يرجى السماح بالوصول في إعداد النظام القادم.</string>
     <string name="ok">حسنا</string>
 <string name="error">خطأ</string>
     <string name="unsupported_cpu">معالج غير مدعوم</string>
@@ -43,7 +43,7 @@
     <string name="theme_mode">سمة</string>
     <string name="theme_mode_desc">تغيير لون سمة التطبيق</string>
 <string name="about">حول</string>
-    <string name="about_desc">حول xyzterm</string>
+    <string name="about_desc">حول piuterm</string>
     <string name="version">الإصدار</string>
     <string name="version_code">رمز الإصدار</string>
     <string name="github">Github</string>
@@ -114,7 +114,7 @@
     <string name="debug_options_desc">خيارات تصحيح الأخطاء لـ %s</string>
     <string name="force_crash_desc">اظهار خطاء التشغيل</string>
     <string name="force_crash_confirm">هل تريد فرض ايقاف التطبيق؟ قد يتوقف التطبيق عن الاستجابة.</string>
-    <string name="anr_watchdog_desc">اجبار xyzterm علي إيقاف التشغيل في حالة عدم استجابتة لمده تزيد عن 5 ثوانٍ</string>
+    <string name="anr_watchdog_desc">اجبار piuterm علي إيقاف التشغيل في حالة عدم استجابتة لمده تزيد عن 5 ثوانٍ</string>
     <string name="verbose_errors">أخطاء تفصيلية</string>
     <string name="verbose_errors_desc">اظهار نتيجة تتبع الخطاء في مربع حوار الأخطاء</string>
 <string name="failsafe_mode">وضع الفشل الآمن</string>

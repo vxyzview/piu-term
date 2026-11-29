@@ -121,10 +121,10 @@ mod tests {
 
     fn fixture(name: &str) -> std::path::PathBuf {
         let dir =
-            std::env::temp_dir().join(format!("xyzterm-backup-{name}-{}", std::process::id()));
+            std::env::temp_dir().join(format!("piuterm-backup-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(dir.join("home")).expect("fixture dir");
-        fs::write(dir.join("home/note.txt"), b"hello xyzterm").expect("fixture file");
+        fs::write(dir.join("home/note.txt"), b"hello piuterm").expect("fixture file");
         symlink("note.txt", dir.join("home/link")).expect("fixture symlink");
         dir
     }
@@ -138,7 +138,7 @@ mod tests {
         restore_backup(&archive, &restored, b"secret").expect("restore");
         assert_eq!(
             fs::read(restored.join("note.txt")).expect("restored file"),
-            b"hello xyzterm"
+            b"hello piuterm"
         );
         assert_eq!(
             fs::read_link(restored.join("link")).expect("restored symlink"),
@@ -165,7 +165,7 @@ mod tests {
     fn corrupted_archive_is_rejected() {
         let dir = fixture("corrupt");
         let bad = dir.join("bad.bak");
-        fs::write(&bad, b"NOTXYZTERM").expect("bad archive");
+        fs::write(&bad, b"NOTPIUTERM").expect("bad archive");
         assert_eq!(
             restore_backup(&bad, &dir.join("out"), b"pw"),
             Err(BackupError::BadArchive)

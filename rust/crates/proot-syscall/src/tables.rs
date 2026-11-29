@@ -1,4 +1,4 @@
-// Generated from the PRoot sysnums-*.h tables shipped with XYZTerm.
+// Generated from the PRoot sysnums-*.h tables shipped with PiuTerm.
 // Do not edit by hand; regenerate from the headers if they change.
 pub const ARM: &[(u32, &str)] = &[
     (0, "restart_syscall"),

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xyzterm.resources"
+    namespace = "com.piuterm.resources"
     compileSdk = 37
 
     lint.disable += "MissingTranslation"

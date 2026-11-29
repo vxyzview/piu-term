@@ -24,7 +24,7 @@
     <string name="open">Отваряне</string>
     <string name="permission_denied">Разрешението е отказано</string>
     <string name="manage_storage">Управление на хранилището</string>
-    <string name="manage_storage_reason">xyzterm се нуждае от достъп за редактиране на файлове във вашето хранилище. Моля, разрешете достъпа в предстоящите системни настройки.</string>
+    <string name="manage_storage_reason">piuterm се нуждае от достъп за редактиране на файлове във вашето хранилище. Моля, разрешете достъпа в предстоящите системни настройки.</string>
     <string name="ok">Добре</string>
 <string name="error">Грешка</string>
     <string name="unsupported_cpu">Неподдържан процесор</string>
@@ -43,7 +43,7 @@
     <string name="theme_mode">Режим на тема</string>
     <string name="theme_mode_desc">Промяна на цветовата тема на приложението</string>
 <string name="about">Относно</string>
-    <string name="about_desc">Относно xyzterm</string>
+    <string name="about_desc">Относно piuterm</string>
     <string name="version">Версия</string>
     <string name="version_code">Код на версията</string>
     <string name="github">GitHub</string>
@@ -102,7 +102,7 @@
     <string name="strict_mode">Строг режим</string>
     <string name="strict_mode_desc">Откриване на достъп до диск или мрежа в основната нишка</string>
     <string name="anr_watchdog">ANR Watchdog</string>
-    <string name="anr_watchdog_desc">Прекратете xyzterm, ако той спре да реагира за повече от 5 секунди</string>
+    <string name="anr_watchdog_desc">Прекратете piuterm, ако той спре да реагира за повече от 5 секунди</string>
     <string name="verbose_errors">Многословни грешки</string>
     <string name="verbose_errors_desc">Включване на stacktrace в диалоговите прозорци за грешки</string>
 <string name="restore_terminal">Възстановяване на резервно копие на терминала</string>
@@ -149,7 +149,7 @@
 <string name="permissions">Разрешения</string>
 <string name="theme_flipper">Превключване на теми</string>
     <string name="theme_flipper_desc">Постоянно променяйте режима на темата на всеки 7 секунди</string>
-<string name="incompatible_theme_warning">Тази тема не е съвместима с текущата ви версия на xyzterm. Искате ли да продължите въпреки това?</string>
+<string name="incompatible_theme_warning">Тази тема не е съвместима с текущата ви версия на piuterm. Искате ли да продължите въпреки това?</string>
     <string name="theme_install_failed">Инсталирането на темата не бе успешно</string>
 <string name="disclaimer_heading">Условия за ползване и отказ от отговорност</string>
     <string name="disclaimer_read_carefully">Моля, прочетете внимателно, преди да използвате това приложение.</string>
@@ -171,7 +171,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm поддържа хардуерни клавишни комбинации, за да ви помогне да работите по-бързо и по-ефективно. Вече е наличен широк набор от клавишни комбинации по подразбиране и можете да ги конфигурирате по-долу по ваш вкус.</string>
+    <string name="keybinds_info">piuterm поддържа хардуерни клавишни комбинации, за да ви помогне да работите по-бързо и по-ефективно. Вече е наличен широк набор от клавишни комбинации по подразбиране и можете да ги конфигурирате по-долу по ваш вкус.</string>
     <string name="reset_all">Нулиране на всички</string>
     <string name="search_keybinds">Команди за търсене или клавишни комбинации</string>
 <string name="keybindings_conflict_error">Клавишната комбинация, която се опитвате да зададете, е в конфликт с друга клавишна комбинация.</string>

@@ -24,7 +24,7 @@
     <string name="open">Aç</string>
     <string name="permission_denied">İzin reddedildi</string>
     <string name="manage_storage">Depolamayı yönet</string>
-    <string name="manage_storage_reason">xyzterm depolama alanınızdaki dosyaları düzenlemek için erişime ihtiyacı var. Lütfen sistem ayarından erişime izin verin.</string>
+    <string name="manage_storage_reason">piuterm depolama alanınızdaki dosyaları düzenlemek için erişime ihtiyacı var. Lütfen sistem ayarından erişime izin verin.</string>
     <string name="ok">TAMAM</string>
 <string name="error">Yanlış</string>
     <string name="unsupported_cpu">Desteklenmeyen CPU</string>
@@ -43,7 +43,7 @@
     <string name="theme_mode">Tema modu</string>
     <string name="theme_mode_desc">Renk temasını değiştir</string>
 <string name="about">Hakkında</string>
-    <string name="about_desc">xyzterm hakkında</string>
+    <string name="about_desc">piuterm hakkında</string>
     <string name="version">Sürüm</string>
     <string name="version_code">Sürüm kodu</string>
     <string name="github">GitHub</string>
@@ -101,7 +101,7 @@
     <string name="strict_mode">Sıkı mod</string>
     <string name="strict_mode_desc">Ana iş parçacığında disk veya ağ erişimini algıla</string>
     <string name="anr_watchdog">ANR İzleyicisi</string>
-    <string name="anr_watchdog_desc">xyzterm 5 saniyeden uzun süre yanıt vermezse sonlandır</string>
+    <string name="anr_watchdog_desc">piuterm 5 saniyeden uzun süre yanıt vermezse sonlandır</string>
     <string name="verbose_errors">Hata ayrıntıları</string>
     <string name="verbose_errors_desc">Hata iletişim kutularında stacktrace iznini dahil et</string>
 <string name="developer">Geliştirici</string>
@@ -131,7 +131,7 @@
 <string name="permissions">İzinler</string>
 <string name="theme_flipper">Tema değiştirici</string>
     <string name="theme_flipper_desc">Tema modunu her 7 saniyede bir sürekli değiştir</string>
-<string name="incompatible_theme_warning">Bu tema, xyzterm\'ün mevcut sürümüyle uyumlu değil. Yine de devam etmek istiyor musunuz?</string>
+<string name="incompatible_theme_warning">Bu tema, piuterm\'ün mevcut sürümüyle uyumlu değil. Yine de devam etmek istiyor musunuz?</string>
     <string name="theme_install_failed">Tema kurulumu başarısız oldu</string>
 <string name="disclaimer_heading">Gizlilik Politikası ve Sorumluluk Reddi Beyanı</string>
     <string name="disclaimer_read_carefully">Lütfen bu uygulamayı kullanmadan önce dikkatlice okuyun.</string>
@@ -153,7 +153,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm, daha hızlı ve verimli çalışmanıza yardımcı olmak için donanım klavye kısayollarını destekler. Geniş bir varsayılan tuş atamaları seti zaten mevcuttur ve bunları aşağıda dilediğiniz gibi yapılandırabilirsiniz.</string>
+    <string name="keybinds_info">piuterm, daha hızlı ve verimli çalışmanıza yardımcı olmak için donanım klavye kısayollarını destekler. Geniş bir varsayılan tuş atamaları seti zaten mevcuttur ve bunları aşağıda dilediğiniz gibi yapılandırabilirsiniz.</string>
     <string name="reset_all">Tümünü sıfırla</string>
     <string name="search_keybinds">Komutları veya tuş atamalarını ara</string>
 <string name="keybindings_conflict_error">Ayarlamaya çalıştığınız tuş ataması başka bir tuş atamasıyla çakışıyor.</string>

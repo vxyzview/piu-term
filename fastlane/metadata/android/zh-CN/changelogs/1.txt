@@ -1,4 +1,4 @@
-xyzterm 独立应用的首个稳定版本。
+piuterm 独立应用的首个稳定版本。
 
 - 通过 proot 运行真实 Ubuntu 24.04——无需 root，按 ABI 分发 rootfs
 - 完整终端模拟器，支持自定义字体、配色与附加按键行

@@ -592,7 +592,7 @@ mod tests {
     }
 
     fn temp_dir() -> std::path::PathBuf {
-        let preferred = "/data/user/0/com.xyzterm.app/tmp/opencode";
+        let preferred = "/data/user/0/com.piuterm.app/tmp/opencode";
         let path = std::path::Path::new(preferred);
         if path.is_dir() {
             path.to_path_buf()

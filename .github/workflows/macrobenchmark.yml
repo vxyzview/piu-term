@@ -33,16 +33,16 @@ jobs:
         run: |
           PASS=$(openssl rand -hex 16)
           keytool -genkeypair -v \
-            -keystore /tmp/xyzterm.keystore \
-            -alias xyzterm \
+            -keystore /tmp/piuterm.keystore \
+            -alias piuterm \
             -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass "$PASS" -keypass "$PASS" \
-            -dname "CN=xyzterm, OU=xyzterm, O=xyzterm, L=, ST=, C=US"
+            -dname "CN=piuterm, OU=piuterm, O=piuterm, L=, ST=, C=US"
           cat > /tmp/signing.properties <<EOF
           storePassword=$PASS
           keyPassword=$PASS
-          keyAlias=xyzterm
-          storeFile=/tmp/xyzterm.keystore
+          keyAlias=piuterm
+          storeFile=/tmp/piuterm.keystore
           EOF
 
       - name: Grant execute permission for gradlew

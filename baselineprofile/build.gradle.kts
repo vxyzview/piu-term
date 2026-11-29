@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xyzterm.app.baselineprofile"
+    namespace = "com.piuterm.app.baselineprofile"
     compileSdk = 37
 
     defaultConfig {

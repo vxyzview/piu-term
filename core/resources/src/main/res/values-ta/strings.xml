@@ -31,7 +31,7 @@
     <string name="open">திற</string>
     <string name="permission_denied">இசைவு மறுக்கப்பட்டது</string>
     <string name="manage_storage">சேமிப்பகத்தை நிர்வகிக்கவும்</string>
-    <string name="manage_storage_reason">உங்கள் சேமிப்பகத்தில் கோப்புகளைத் திருத்த XYZTERM க்கு அணுகல் தேவை. வரவிருக்கும் கணினி அமைப்பில் அணுகலை அனுமதிக்கவும்.</string>
+    <string name="manage_storage_reason">உங்கள் சேமிப்பகத்தில் கோப்புகளைத் திருத்த PIUTERM க்கு அணுகல் தேவை. வரவிருக்கும் கணினி அமைப்பில் அணுகலை அனுமதிக்கவும்.</string>
     <string name="ok">சரி</string>
 <string name="error">பிழை</string>
     <string name="unsupported_cpu">ஆதரிக்கப்படாத CPU</string>
@@ -51,7 +51,7 @@
     <string name="theme_mode_desc">பயன்பாட்டின் வண்ண கருப்பொருள் மாற்று</string>
 <string name="version">பதிப்பு</string>
     <string name="about">பற்றி</string>
-    <string name="about_desc">xyzterm பற்றி</string>
+    <string name="about_desc">piuterm பற்றி</string>
     <string name="version_code">பதிப்பு குறியீடு</string>
     <string name="github_desc">GitHub 🤩 இல் நட்சத்திரமிடுங்கள்</string>
     <string name="check_for_updates">புதுப்பிப்புகளை சரிபார்க்கவும்</string>
@@ -103,7 +103,7 @@
     <string name="strict_mode">கண்டிப்பான முறை</string>
     <string name="strict_mode_desc">முதன்மையான தொடரிழையில் வட்டு அல்லது பிணைய அணுகலைக் கண்டறியவும்</string>
     <string name="anr_watchdog">ANR கண்காணிப்பகம்</string>
-    <string name="anr_watchdog_desc">xyzterm 5 வினாடிகளுக்கு மேல் பதிலளிக்கவில்லை என்றால் அதை நிறுத்தவும்</string>
+    <string name="anr_watchdog_desc">piuterm 5 வினாடிகளுக்கு மேல் பதிலளிக்கவில்லை என்றால் அதை நிறுத்தவும்</string>
     <string name="verbose_errors">வாய்மொழி பிழைகள்</string>
     <string name="verbose_errors_desc">பிழை உரையாடல்களில் ச்டேக்ட்ரேசைச் சேர்க்கவும்</string>
 <string name="developer">உருவாக்குநர்</string>
@@ -131,7 +131,7 @@
 <string name="permissions">அனுமதிகள்</string>
 <string name="theme_flipper">கருப்பொருள் ஃபிளிப்பர்</string>
     <string name="theme_flipper_desc">ஒவ்வொரு 7 வினாடிகளுக்கும் கருப்பொருள் பயன்முறையை தொடர்ந்து மாற்றவும்</string>
-<string name="incompatible_theme_warning">இந்தத் கருப்பொருள் உங்கள் தற்போதைய xyzterm பதிப்போடு இணங்கவில்லை. எப்படியும் தொடர விரும்புகிறீர்களா?</string>
+<string name="incompatible_theme_warning">இந்தத் கருப்பொருள் உங்கள் தற்போதைய piuterm பதிப்போடு இணங்கவில்லை. எப்படியும் தொடர விரும்புகிறீர்களா?</string>
     <string name="theme_install_failed">கருப்பொருள் நிறுவல் தோல்வியடைந்தது</string>
 <string name="disclaimer_heading">பயன்பாட்டு விதிமுறைகள் &amp; மறுப்பு</string>
     <string name="disclaimer_read_carefully">இந்த பயன்பாட்டைப் பயன்படுத்துவதற்கு முன்பு கவனமாகப் படிக்கவும்.</string>
@@ -153,7 +153,7 @@
     <string name="ctrl">கட்டுப்பாடு</string>
     <string name="alt">மாற்று</string>
     <string name="shift">உயர்த்து</string>
-    <string name="keybinds_info">xyzterm வன்பொருள் விசைப்பலகை குறுக்குவழிகளை ஆதரிக்கிறது, இது உங்களுக்கு வேகமாகவும் திறமையாகவும் வேலை செய்ய உதவுகிறது. பலவிதமான இயல்புநிலை விசைப் பிணைப்புகள் ஏற்கனவே உள்ளன, அவற்றை உங்கள் விருப்பப்படி கீழே உள்ளமைக்கலாம்.</string>
+    <string name="keybinds_info">piuterm வன்பொருள் விசைப்பலகை குறுக்குவழிகளை ஆதரிக்கிறது, இது உங்களுக்கு வேகமாகவும் திறமையாகவும் வேலை செய்ய உதவுகிறது. பலவிதமான இயல்புநிலை விசைப் பிணைப்புகள் ஏற்கனவே உள்ளன, அவற்றை உங்கள் விருப்பப்படி கீழே உள்ளமைக்கலாம்.</string>
     <string name="reset_all">அனைத்தையும் மீட்டமைக்கவும்</string>
     <string name="search_keybinds">தேடல் கட்டளைகள் அல்லது விசை பிணைப்புகள்</string>
 <string name="keybindings_conflict_error">நீங்கள் அமைக்க முயற்சிக்கும் விசைப் பிணைப்பு மற்றொரு விசைப் பிணைப்புடன் முரண்படுகிறது.</string>

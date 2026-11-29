@@ -23,7 +23,7 @@
     <string name="open">Abrir</string>
     <string name="permission_denied">Permissão negada</string>
     <string name="manage_storage">Gerenciar armazenamento</string>
-    <string name="manage_storage_reason">xyzterm precisa de acesso para editar arquivos no seu armazenamento. Por favor, permita o acesso na próxima configuração do sistema.</string>
+    <string name="manage_storage_reason">piuterm precisa de acesso para editar arquivos no seu armazenamento. Por favor, permita o acesso na próxima configuração do sistema.</string>
     <string name="ok">OK</string>
 <string name="error">Erro</string>
     <string name="unsupported_cpu">Unsupported CPU</string>
@@ -42,7 +42,7 @@
     <string name="theme_mode">Modo do tema</string>
     <string name="theme_mode_desc">Alterar o tema do aplicativo</string>
 <string name="about">Sobre</string>
-    <string name="about_desc">Sobre o xyzterm</string>
+    <string name="about_desc">Sobre o piuterm</string>
     <string name="version">Versão</string>
     <string name="version_code">Código da versão</string>
     <string name="github">GitHub</string>
@@ -103,7 +103,7 @@
 <string name="size">Tamanho</string>
     <string name="wrapper_type">Tipo de contêiner</string>
     <string name="anr_watchdog">Vigia ANR</string>
-    <string name="anr_watchdog_desc">Encerrar o xyzterm se ele ficar sem resposta por mais de 5 segundos</string>
+    <string name="anr_watchdog_desc">Encerrar o piuterm se ele ficar sem resposta por mais de 5 segundos</string>
     <string name="verbose_errors">Erros detalhados</string>
     <string name="verbose_errors_desc">Incluir rastreamento de pilha nas caixas de diálogo de erro</string>
     <string name="restore_terminal">Restaurar backup do terminal</string>
@@ -140,7 +140,7 @@
     <string name="enable_logcat_desc">Executar logcat e imprimir logs na tela de logs</string>
 <string name="theme_flipper">Inversor de temas</string>
     <string name="theme_flipper_desc">Alterar constantemente o modo de tema a cada 7 segundos</string>
-<string name="incompatible_theme_warning">Este tema não é compatível com a sua versão atual do xyzterm. Deseja prosseguir mesmo assim?</string>
+<string name="incompatible_theme_warning">Este tema não é compatível com a sua versão atual do piuterm. Deseja prosseguir mesmo assim?</string>
     <string name="theme_install_failed">A instalação do tema falhou</string>
 <string name="disclaimer_heading">Termos de Uso &amp; Isenção de Responsabilidade</string>
     <string name="data_loss_risk_content">Este aplicativo é fornecido para uso sob o entendimento de que a perda de dados pode ocorrer devido a circunstâncias imprevistas, incluindo: Instabilidade de software, falhas de sistema, encerramento inesperado ou problemas de hardware de armazenamento, entre outras. Os usuários são os únicos responsáveis por manter backups independentes e regulares de todos os dados sensíveis.</string>
@@ -160,7 +160,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">O xyzterm oferece suporte a atalhos de teclado físicos para ajudar você a trabalhar com mais rapidez e eficiência. Uma ampla gama de atalhos de teclado padrão já está disponível e você pode configurá-los abaixo de acordo com sua preferência.</string>
+    <string name="keybinds_info">O piuterm oferece suporte a atalhos de teclado físicos para ajudar você a trabalhar com mais rapidez e eficiência. Uma ampla gama de atalhos de teclado padrão já está disponível e você pode configurá-los abaixo de acordo com sua preferência.</string>
     <string name="reset_all">Redefinir tudo</string>
     <string name="search_keybinds">Pesquisar comandos ou atalhos de teclado</string>
 <string name="keybindings_conflict_error">A combinação de teclas que você está tentando configurar entra em conflito com outra combinação de teclas.</string>

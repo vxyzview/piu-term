@@ -1,6 +1,6 @@
 {
   "schema": "rust-anything/bridge@1",
-  "root": "/data/user/0/com.xyzterm.app/tmp/opencode/termux-v0.118.3/terminal-emulator/src/main/java",
+  "root": "/data/user/0/com.piuterm.app/tmp/opencode/termux-v0.118.3/terminal-emulator/src/main/java",
   "unit": "com/termux/terminal/",
   "language": "java",
   "kind": "ffi",

@@ -48,12 +48,12 @@
     <string name="dark_mode">Tmavé</string>
     <string name="theme_mode">Režim téma</string>
     <string name="theme_mode_desc">Změnit barvy aplikace</string>
-    <string name="about_desc">O xyzterm</string>
+    <string name="about_desc">O piuterm</string>
     <string name="version_code">Kód verze</string>
     <string name="version">Verze</string>
     <string name="github">GitHub</string>
 <string name="ignore">Ignorovat</string>
-    <string name="manage_storage_reason">xyzterm potřebuje přístup ke souborům v uložišti. Prosím udělte oprávnění ve náschedujícím nastavením systému.</string>
+    <string name="manage_storage_reason">piuterm potřebuje přístup ke souborům v uložišti. Prosím udělte oprávnění ve náschedujícím nastavením systému.</string>
     <string name="ok">OK</string>
 <string name="manage_storage">Spravovat úložiště</string>
     <string name="app_desc">Nastavení aplikace</string>
@@ -98,7 +98,7 @@
     <string name="build_info">Informace o sestavení</string>
     <string name="community">Komunita</string>
 <string name="docs">Dokumentace</string>
-<string name="anr_watchdog_desc">Ukončí xyzterm jestli neodpovídá více než 5 sekund</string>
+<string name="anr_watchdog_desc">Ukončí piuterm jestli neodpovídá více než 5 sekund</string>
     <string name="github_stars">Hvězdiček na GitHubu</string>
     <string name="api_error">API Chyba</string>
     <string name="unknown">Neznámé</string>
@@ -128,7 +128,7 @@
     <string name="change_extra_keys_desc">Přizpůsobit extra klávesy zobrazující se nad klávesnicí</string>
 <string name="debug_mode_warn">Režim pro ladění vypne bezpečnostní omezení, což může způsobit ztrátu dat nebo jiné problémy jestli zneužíváno. Jenom zapněte, pokud víte co děláte.</string>
     <string name="permissions">Oprávnění</string>
-<string name="incompatible_theme_warning">Toto téma není kompatibilní s vaší verzí xyzterm. Chcete i tak pokračovat?</string>
+<string name="incompatible_theme_warning">Toto téma není kompatibilní s vaší verzí piuterm. Chcete i tak pokračovat?</string>
     <string name="theme_install_failed">Instalace tématu selhalo</string>
 <string name="disclaimer_read_carefully">Prosím přečtete důkladně před použití aplikace.</string>
     <string name="data_loss_risk">Rizika ztrátu dat</string>
@@ -146,7 +146,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm podporuje klávesové zkratky fyzické klávesnice, abyste pracovali rychleji a více efektivně. Velká škála výchozích klávesových zkratek je už dostupná a můžete je konfigurovat přesně jak chcete.</string>
+    <string name="keybinds_info">piuterm podporuje klávesové zkratky fyzické klávesnice, abyste pracovali rychleji a více efektivně. Velká škála výchozích klávesových zkratek je už dostupná a můžete je konfigurovat přesně jak chcete.</string>
     <string name="reset_all">Resetovat vše</string>
     <string name="search_keybinds">Hledat příkazy nebo klávesové zkratky</string>
 <string name="keybindings_conflict_error">Klávesovou zkratku, kterou se snažíte nastavit, je v konfliktu s další.</string>

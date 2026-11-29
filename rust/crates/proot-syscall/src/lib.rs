@@ -1,5 +1,5 @@
 //! Syscall number ↔ name lookup for the guest architectures supported by
-//! XYZTerm. Tables are generated from the PRoot headers shipped with the app.
+//! PiuTerm. Tables are generated from the PRoot headers shipped with the app.
 
 mod tables;
 

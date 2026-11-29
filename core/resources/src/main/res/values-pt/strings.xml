@@ -19,7 +19,7 @@
     <string name="file_open_denied">Abrir este ficheiro em outras apps não é permitido</string>
 <string name="path">Caminho</string>
     <string name="open">Abrir</string>
-    <string name="manage_storage_reason">xyzterm precisa de acesso para editar ficheiros no seu armazenamento. Por favor, permita o acesso na próxima configuração do sistema.</string>
+    <string name="manage_storage_reason">piuterm precisa de acesso para editar ficheiros no seu armazenamento. Por favor, permita o acesso na próxima configuração do sistema.</string>
     <string name="ok">OK</string>
 <string name="error">Erro</string>
     <string name="unsupported_cpu">CPU não suportada</string>
@@ -33,7 +33,7 @@
     <string name="auto_mode">Automático</string>
     <string name="theme_mode_desc">Alterar o tema da app</string>
     <string name="about">Sobre</string>
-    <string name="about_desc">Sobre o xyzterm</string>
+    <string name="about_desc">Sobre o piuterm</string>
     <string name="version">Versão</string>
     <string name="github">GitHub</string>
     <string name="check_for_updates_desc">Verificar periodicamente se há atualizações</string>

@@ -1,4 +1,4 @@
-//! JNI front door for the XYZTerm Rust runtime.
+//! JNI front door for the PiuTerm Rust runtime.
 //!
 //! Only functions backed by working Rust implementations are exported here.
 //! Session, PTY, Proot, backup and loader entry points move in from their own
@@ -16,7 +16,7 @@ use jni::JNIEnv;
 use jni::objects::{JClass, JString};
 use jni::sys::{jboolean, jint, jlong, jstring};
 use sha2::{Digest, Sha256};
-use xyzterm_path::{link_compat, port};
+use piuterm_path::{link_compat, port};
 
 static INITIALIZED: AtomicBool = AtomicBool::new(false);
 
@@ -84,7 +84,7 @@ fn sha256_file(path: &str) -> std::io::Result<String> {
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_initialize(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_initialize(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
 ) -> jboolean {
@@ -93,7 +93,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_initialize(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_shutdown(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_shutdown(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
 ) {
@@ -101,7 +101,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_shutdown(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_isReady(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_isReady(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
 ) -> jboolean {
@@ -114,7 +114,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_isReady(
 
 /// `Comparison` from `path/path.h`: 0 equal, 1 path1 prefix, 2 path2 prefix, 3 incomparable.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_comparePaths(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_comparePaths(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     left: JString<'_>,
@@ -135,7 +135,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_comparePaths(
 /// The C++ shim's absolute-path resolution, exposed for path handling in Kotlin
 /// adapters. `flags` uses the Linux `AT_*` values.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_resolvePath(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_resolvePath(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     base: JString<'_>,
@@ -160,7 +160,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_resolvePath(
 
 /// `.l2s.<name>.<counter:04}` — the real file backing a compatibility link.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_l2sFinalName(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_l2sFinalName(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     intermediate: JString<'_>,
@@ -179,7 +179,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_l2sFinalName(
 
 /// Verifies a build-time packaged rootfs archive against its expected SHA-256.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_verifyRootfs(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_verifyRootfs(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     archive: JString<'_>,
@@ -203,7 +203,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_verifyRootfs(
 /// Terminal key encoding from Termux v0.118.3 `KeyHandler.getCode`.
 /// Returns `null` where the original returns Java `null`.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_keyCode(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_keyCode(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     key_code: jint,
@@ -227,7 +227,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_keyCode(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_perceivedBrightness(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_perceivedBrightness(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     color: jint,
@@ -237,7 +237,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_perceivedBrightness
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_decodeForeColor(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_decodeForeColor(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     style: jlong,
@@ -246,7 +246,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_decodeForeColor(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_decodeBackColor(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_decodeBackColor(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     style: jlong,
@@ -255,7 +255,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_decodeBackColor(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_decodeEffect(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_decodeEffect(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     style: jlong,
@@ -265,7 +265,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_decodeEffect(
 
 /// Creates a Rust-owned terminal grid; Kotlin receives only an opaque handle.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_createTerminal(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_createTerminal(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     columns: jint,
@@ -284,7 +284,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_createTerminal(
 
 /// Appends a batch of child-process output bytes to a terminal grid.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_appendTerminal(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_appendTerminal(
     env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -307,7 +307,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_appendTerminal(
 
 /// One batched read of cursor, title, visible screen and encoded cell styles as JSON.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_terminalSnapshot(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_terminalSnapshot(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -323,7 +323,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_terminalSnapshot(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_closeTerminal(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_closeTerminal(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -342,7 +342,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_closeTerminal(
 
 /// Creates a real shell session backed by a Rust PTY and terminal grid.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_createSession(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_createSession(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     shell: JString<'_>,
@@ -364,7 +364,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_createSession(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_writeInput(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_writeInput(
     env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -390,7 +390,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_writeInput(
 
 /// Drains available child output and feeds it into the session's Rust grid.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_readOutput(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_readOutput(
     env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -407,7 +407,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_readOutput(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_resizeTerminal(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_resizeTerminal(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -430,7 +430,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_resizeTerminal(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_getSessionState(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_getSessionState(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -447,7 +447,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_getSessionState(
 
 /// One batched read of a live session's cursor, title, screen and cell styles.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_sessionSnapshot(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_sessionSnapshot(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -464,16 +464,16 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_sessionSnapshot(
 
 /// Alias for the required JNI API name; same batched JSON as `sessionSnapshot`.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_getTerminalSnapshot(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_getTerminalSnapshot(
     env: JNIEnv<'_>,
     class: JClass<'_>,
     handle: jlong,
 ) -> jstring {
-    Java_com_xyzterm_bridge_XyztermNative_sessionSnapshot(env, class, handle)
+    Java_com_piuterm_bridge_PiuTermNative_sessionSnapshot(env, class, handle)
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_closeSession(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_closeSession(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -492,7 +492,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_closeSession(
 
 /// Installs a packaged rootfs from its zip + TSV manifest into `destination`.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_installRootfs(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_installRootfs(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     archive: JString<'_>,
@@ -529,7 +529,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_installRootfs(
 
 /// True when every manifest entry is present with the recorded size.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_isRootfsInstalled(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_isRootfsInstalled(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     manifest_text: JString<'_>,
@@ -556,7 +556,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_isRootfsInstalled(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_createBackup(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_createBackup(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     source: JString<'_>,
@@ -585,7 +585,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_createBackup(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_restoreBackup(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_restoreBackup(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     archive: JString<'_>,
@@ -623,7 +623,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_restoreBackup(
 /// On 32-bit ARM the runtime's explicit unsupported error is thrown as
 /// `java/io/IOException` instead of fabricating success.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_startProot(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_startProot(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     shell_or_program: JString<'_>,
@@ -660,7 +660,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_startProot(
 /// see `startProot` for what the handle actually represents. The wait happens
 /// once at stop.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_stopProot(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_stopProot(
     _env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -683,7 +683,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_stopProot(
 /// or capture child stdout, run chained syscalls or execute a guest image.
 /// Unknown handles throw `java/io/IOException` and return null.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_pumpProot(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_pumpProot(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     handle: jlong,
@@ -715,7 +715,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_pumpProot(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_exportSessions(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_exportSessions(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
 ) -> jstring {
@@ -727,7 +727,7 @@ pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_exportSessions(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_xyzterm_bridge_XyztermNative_importSessions(
+pub extern "system" fn Java_com_piuterm_bridge_PiuTermNative_importSessions(
     mut env: JNIEnv<'_>,
     _class: JClass<'_>,
     json: JString<'_>,
@@ -754,11 +754,11 @@ mod tests {
 
     #[test]
     fn digest_of_a_real_file() {
-        let path = std::env::temp_dir().join("xyzterm-sha256-test.txt");
-        std::fs::write(&path, b"xyzterm").expect("write test fixture");
+        let path = std::env::temp_dir().join("piuterm-sha256-test.txt");
+        std::fs::write(&path, b"piuterm").expect("write test fixture");
         assert_eq!(
             sha256_file(path.to_str().expect("utf8 temp path")).expect("hash file"),
-            "b9601fb9196746aeca365038a457761a5121f1a8ccecb86835a0a12653fa6b47"
+            "59d8c2c40fad204e15e50bfb992fc8987fb8788269805760d7e32279fbf7db30"
         );
         std::fs::remove_file(path).expect("remove test fixture");
     }

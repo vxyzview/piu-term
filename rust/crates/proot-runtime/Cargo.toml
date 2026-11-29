@@ -11,7 +11,7 @@ proot-elf = { path = "../proot-elf" }
 proot-loader = { path = "../proot-loader" }
 proot-ptrace = { path = "../proot-ptrace" }
 proot-syscall = { path = "../proot-syscall" }
-xyzterm-path = { path = "../xyzterm-path" }
+piuterm-path = { path = "../piuterm-path" }
 link2symlink-compat = { path = "../link2symlink-compat" }
 proot-fake-id0 = { path = "../proot-fake-id0" }
 proot-sysvipc = { path = "../proot-sysvipc" }

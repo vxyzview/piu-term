@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.xyzterm.app.macrobenchmark"
+    namespace = "com.piuterm.app.macrobenchmark"
     compileSdk = 37
 
     defaultConfig {

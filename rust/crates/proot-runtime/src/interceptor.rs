@@ -6,8 +6,8 @@
 //!   mapped with `proot_syscall::decide` / `translate_number`;
 //!   [`Interceptor::apply`] writes a `Rewrite` number back with
 //!   `Tracee::set_syscall_number`;
-//! - lexical guest-path canonicalization via `xyzterm_path::translate` and
-//!   absolute-path resolution via `xyzterm_path::link_compat`. `apply` copies
+//! - lexical guest-path canonicalization via `piuterm_path::translate` and
+//!   absolute-path resolution via `piuterm_path::link_compat`. `apply` copies
 //!   the translated `host` C strings into a scratch page **allocated inside the
 //!   tracee** by `Interceptor::prepare_scratch` and points the corresponding
 //!   argument register at them with `Tracee::set_syscall_args`. Every write is
@@ -58,7 +58,7 @@ use proot_syscall::{Abi, Decision as AbiDecision};
 use crate::effects;
 
 /// `PATH_MAX` used by the path port.
-pub const PATH_MAX: usize = xyzterm_path::translate::PATH_MAX;
+pub const PATH_MAX: usize = piuterm_path::translate::PATH_MAX;
 
 /// The module that produced a decision record.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -76,7 +76,7 @@ impl DecisionSource {
     pub fn name(self) -> &'static str {
         match self {
             Self::SyscallAbi => "proot-syscall",
-            Self::PathTranslation => "xyzterm-path",
+            Self::PathTranslation => "piuterm-path",
             Self::FakeId0 => "proot-fake-id0",
             Self::Sysvipc => "proot-sysvipc",
             Self::Extensions => "proot-extensions",
@@ -1282,9 +1282,9 @@ impl Interceptor {
     }
 
     fn translate_path(&self, guest: &[u8]) -> Result<TranslatedPath, i32> {
-        let absolute = xyzterm_path::link_compat::resolve_to_absolute(&self.guest_cwd, guest, 0);
+        let absolute = piuterm_path::link_compat::resolve_to_absolute(&self.guest_cwd, guest, 0);
         let mut buffer = vec![0u8; PATH_MAX];
-        let status = xyzterm_path::translate::canonicalize(Some(&absolute), 0, &mut buffer, 0);
+        let status = piuterm_path::translate::canonicalize(Some(&absolute), 0, &mut buffer, 0);
         if status < 0 {
             return Err(status);
         }
@@ -1296,12 +1296,12 @@ impl Interceptor {
         // Use the ported binding substitution for the guest→host half instead
         // of a plain prefix join. The root binding maps "/" onto rootfs.
         let root_binding = self.rootfs.clone();
-        let bindings = xyzterm_path::binding::Bindings::new(
+        let bindings = piuterm_path::binding::Bindings::new(
             &[(root_binding.as_slice(), b"/")],
             &[(root_binding.as_slice(), b"/")],
         );
         let mut host_buffer = vec![0u8; PATH_MAX];
-        let status = xyzterm_path::binding::translate_path(
+        let status = piuterm_path::binding::translate_path(
             &bindings,
             &mut host_buffer,
             -100, // AT_FDCWD
@@ -2891,7 +2891,7 @@ mod tests {
         let Ok(base) = Interceptor::for_current_abi() else {
             return; // no syscall table for this host ABI
         };
-        let preferred = std::path::Path::new("/data/user/0/com.xyzterm.app/tmp/opencode");
+        let preferred = std::path::Path::new("/data/user/0/com.piuterm.app/tmp/opencode");
         let dir = if preferred.is_dir() {
             preferred.to_path_buf()
         } else {

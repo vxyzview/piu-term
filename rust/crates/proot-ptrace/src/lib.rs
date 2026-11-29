@@ -919,7 +919,7 @@ mod tests {
         let range = line.split_whitespace().next().expect("address range");
         let start =
             usize::from_str_radix(range.split('-').next().expect("start"), 16).expect("hex");
-        let payload = b"xyzterm-stack";
+        let payload = b"piuterm-stack";
         tracee.write_bytes(start, payload).expect("write bytes");
         assert_eq!(
             tracee.read_bytes(start, payload.len()).expect("read bytes"),

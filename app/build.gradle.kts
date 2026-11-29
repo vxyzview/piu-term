@@ -8,19 +8,19 @@ plugins {
 }
 
 android {
-    namespace = "com.xyzterm.app"
+    namespace = "com.piuterm.app"
     compileSdk = 37
     ndkVersion = "30.0.16248370"
 
     defaultConfig {
-        applicationId = "com.xyzterm.app"
+        applicationId = "com.piuterm.app"
         minSdk = 26
 
         targetSdk = 37
 
         // versioning
-        versionCode = 15
-        versionName = "1.0.9"
+        versionCode = 1
+        versionName = "0.0.1"
         vectorDrawables { useSupportLibrary = true }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -37,12 +37,12 @@ android {
     productFlavors {
         create("arm") {
             dimension = "abi"
-            versionCode = 15
+            versionCode = 1
             ndk { abiFilters += "armeabi-v7a" }
         }
         create("arm64") {
             dimension = "abi"
-            versionCode = 16
+            versionCode = 1
             ndk { abiFilters += "arm64-v8a" }
         }
         // Test-only emulator variant. Opt in with -PemulatorSmoke=true so the
@@ -93,7 +93,7 @@ android {
                 keyPassword = properties["keyPassword"] as String?
                 storeFile =
                     if (isGitHubActions) {
-                        File("/tmp/xyzterm.keystore")
+                        File("/tmp/piuterm.keystore")
                     } else {
                         (properties["storeFile"] as String?)?.let { File(it) }
                     }
@@ -125,7 +125,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-DEBUG"
-            resValue("string", "app_name", "xyzterm-Debug")
+            resValue("string", "app_name", "piuterm-Debug")
         }
     }
 }

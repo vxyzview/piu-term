@@ -62,19 +62,19 @@ jobs:
             # Persistent release identity: every build signs with the same key,
             # so updates install over each other and Play Protect reputation
             # accumulates on one certificate.
-            echo "$KEYSTORE_BASE64" | base64 -d > /tmp/xyzterm.keystore
-            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=xyzterm\nstoreFile=/tmp/xyzterm.keystore\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > /tmp/signing.properties
+            echo "$KEYSTORE_BASE64" | base64 -d > /tmp/piuterm.keystore
+            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=piuterm\nstoreFile=/tmp/piuterm.keystore\n' "$KEYSTORE_PASSWORD" "$KEYSTORE_PASSWORD" > /tmp/signing.properties
             echo "Using persistent release signing key from repo secrets"
           else
             echo "::warning::KEYSTORE_BASE64 secret missing - generating an EPHEMERAL key; this build cannot update over any other build!"
             PASS=$(openssl rand -hex 16)
             keytool -genkeypair -v \
-              -keystore /tmp/xyzterm.keystore \
-              -alias xyzterm \
+              -keystore /tmp/piuterm.keystore \
+              -alias piuterm \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -storepass "$PASS" -keypass "$PASS" \
-              -dname "CN=xyzterm, OU=xyzterm, O=xyzterm, L=, ST=, C=US"
-            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=xyzterm\nstoreFile=/tmp/xyzterm.keystore\n' "$PASS" "$PASS" > /tmp/signing.properties
+              -dname "CN=piuterm, OU=piuterm, O=piuterm, L=, ST=, C=US"
+            printf 'storePassword=%s\nkeyPassword=%s\nkeyAlias=piuterm\nstoreFile=/tmp/piuterm.keystore\n' "$PASS" "$PASS" > /tmp/signing.properties
           fi
 
       - name: Grant execute permission for gradlew
@@ -99,15 +99,15 @@ jobs:
           REQUIRE_NATIVE_LIBS: ${{ vars.REQUIRE_NATIVE_LIBS }}
         run: |
           set -euo pipefail
-          arm="app/src/arm/jniLibs/armeabi-v7a/libxyzterm.so"
-          arm64="app/src/arm64/jniLibs/arm64-v8a/libxyzterm.so"
+          arm="app/src/arm/jniLibs/armeabi-v7a/libpiuterm.so"
+          arm64="app/src/arm64/jniLibs/arm64-v8a/libpiuterm.so"
           if [ -f "$arm" ] && [ -f "$arm64" ]; then
-            echo "libxyzterm.so staged for both ABIs."
+            echo "libpiuterm.so staged for both ABIs."
           elif [ "${REQUIRE_NATIVE_LIBS:-false}" = "true" ]; then
-            echo "::error::libxyzterm.so is missing while REQUIRE_NATIVE_LIBS=true"
+            echo "::error::libpiuterm.so is missing while REQUIRE_NATIVE_LIBS=true"
             exit 1
           else
-            echo "::warning::libxyzterm.so missing - building as before without native libraries."
+            echo "::warning::libpiuterm.so missing - building as before without native libraries."
           fi
 
       - name: Run unit tests
@@ -116,7 +116,7 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew assembleRelease --no-daemon --warning-mode all
         env:
-          KEYSTORE_FILE: /tmp/xyzterm.keystore
+          KEYSTORE_FILE: /tmp/piuterm.keystore
           SIGNING_PROPERTIES_FILE: /tmp/signing.properties
         continue-on-error: false
 
@@ -131,7 +131,7 @@ jobs:
         run: |
           for abi in arm arm64; do
             apk=$(find "app/build/outputs/apk/$abi/release" -name '*.apk' | head -1)
-            mv "$apk" "app/xyzterm-${{ env.VERSION }}-$abi.apk"
+            mv "$apk" "app/piuterm-${{ env.VERSION }}-$abi.apk"
           done
 
       - name: Create GitHub Release
@@ -162,9 +162,9 @@ jobs:
           case "${{ env.VERSION }}" in
             *-* ) PRERELEASE_FLAG="--prerelease" ;;
           esac
-          NOTES_FILE="$RUNNER_TEMP/xyzterm-release-notes.md"
+          NOTES_FILE="$RUNNER_TEMP/piuterm-release-notes.md"
           cat > "$NOTES_FILE" <<'RELEASE_NOTES'
-          ## xyzterm __VERSION__ — backups, terminal UX and lean-up
+          ## piuterm __VERSION__ — backups, terminal UX and lean-up
 
           ### Fixed
           - Restore accepts the real Arch image: guest-relative `..` links and guest-absolute links such as the `/dev/null` pacman hook masks are no longer rejected. The installer now creates those masks too.
@@ -185,20 +185,20 @@ jobs:
 
           ### Requirements and install
           - Android 8.0+ (`minSdk 26`), `arm64-v8a` or `armeabi-v7a`. x86_64 is not supported.
-          - Install `xyzterm-__VERSION__-arm64.apk` (arm64) or `xyzterm-__VERSION__-arm.apk` (armv7). The rootfs is bundled and staged locally on first launch; there is no download.
+          - Install `piuterm-__VERSION__-arm64.apk` (arm64) or `piuterm-__VERSION__-arm.apk` (armv7). The rootfs is bundled and staged locally on first launch; there is no download.
 
           Licensed under GPL-3.0-or-later. Built from source on GitHub Actions.
           RELEASE_NOTES
           # The heredoc is quoted to keep backticks literal; substitute the real
           # version afterwards so notes never advertise the previous release.
           sed -i "s/__VERSION__/${VERSION}/g" "$NOTES_FILE"
-          printf '\nBuilt from commit `%s`. APKs: `xyzterm-%s-arm.apk` (armv7) and `xyzterm-%s-arm64.apk` (arm64). F-Droid metadata: [fdroid/metadata/com.xyzterm.app.yml](fdroid/metadata/com.xyzterm.app.yml).\n' \
+          printf '\nBuilt from commit `%s`. APKs: `piuterm-%s-arm.apk` (armv7) and `piuterm-%s-arm64.apk` (arm64). F-Droid metadata: [fdroid/metadata/com.piuterm.app.yml](fdroid/metadata/com.piuterm.app.yml).\n' \
             "${{ env.COMMIT_HASH }}" "${{ env.VERSION }}" "${{ env.VERSION }}" >> "$NOTES_FILE"
           # shellcheck disable=SC2086
           gh release create "$TAG" \
-            "app/xyzterm-${{ env.VERSION }}-arm.apk" \
-            "app/xyzterm-${{ env.VERSION }}-arm64.apk" \
-            --title "xyzterm ${{ env.VERSION }}" \
+            "app/piuterm-${{ env.VERSION }}-arm.apk" \
+            "app/piuterm-${{ env.VERSION }}-arm64.apk" \
+            --title "piuterm ${{ env.VERSION }}" \
             $PRERELEASE_FLAG \
             --notes-file "$NOTES_FILE" \
             --repo "${{ github.repository }}"

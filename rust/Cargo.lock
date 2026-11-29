@@ -324,8 +324,8 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 name = "link2symlink-compat"
 version = "0.1.0"
 dependencies = [
+ "piuterm-path",
  "proot-syscall",
- "xyzterm-path",
 ]
 
 [[package]]
@@ -371,6 +371,27 @@ dependencies = [
  "digest",
  "hmac",
 ]
+
+[[package]]
+name = "piuterm-app"
+version = "0.1.0"
+dependencies = [
+ "backup-engine",
+ "jni",
+ "libc",
+ "piuterm-path",
+ "proot-ptrace",
+ "proot-runtime",
+ "rootfs-manager",
+ "serde_json",
+ "sha2",
+ "terminal-engine",
+ "terminal-pty",
+]
+
+[[package]]
+name = "piuterm-path"
+version = "0.1.0"
 
 [[package]]
 name = "polyval"
@@ -431,6 +452,7 @@ version = "0.1.0"
 dependencies = [
  "libc",
  "link2symlink-compat",
+ "piuterm-path",
  "proot-elf",
  "proot-extensions",
  "proot-extensions-extra",
@@ -439,7 +461,6 @@ dependencies = [
  "proot-ptrace",
  "proot-syscall",
  "proot-sysvipc",
- "xyzterm-path",
 ]
 
 [[package]]
@@ -784,27 +805,6 @@ dependencies = [
  "libc",
  "rustix",
 ]
-
-[[package]]
-name = "xyzterm-app"
-version = "0.1.0"
-dependencies = [
- "backup-engine",
- "jni",
- "libc",
- "proot-ptrace",
- "proot-runtime",
- "rootfs-manager",
- "serde_json",
- "sha2",
- "terminal-engine",
- "terminal-pty",
- "xyzterm-path",
-]
-
-[[package]]
-name = "xyzterm-path"
-version = "0.1.0"
 
 [[package]]
 name = "zlib-rs"

@@ -24,7 +24,7 @@
     <string name="open">열기</string>
     <string name="permission_denied">권한 거부됨</string>
     <string name="manage_storage">저장공간 관리</string>
-    <string name="manage_storage_reason">xyzterm는 저장공간에서 파일을 수정하기 위한 권한이 필요로 합니다. 시스템 설정에서 권한을 허용해 주세요.</string>
+    <string name="manage_storage_reason">piuterm는 저장공간에서 파일을 수정하기 위한 권한이 필요로 합니다. 시스템 설정에서 권한을 허용해 주세요.</string>
     <string name="ok">확인</string>
 <string name="error">오류</string>
     <string name="unsupported_cpu">지원되지 않는 CPU</string>
@@ -45,7 +45,7 @@
     <string name="theme_mode">테마 설정</string>
     <string name="theme_mode_desc">앱의 색 테마를 변경합니다</string>
 <string name="about">정보</string>
-    <string name="about_desc">xyzterm에 대한 정보</string>
+    <string name="about_desc">piuterm에 대한 정보</string>
     <string name="version">버전</string>
     <string name="version_code">빌드 번호</string>
     <string name="github_desc">GitHub에서 스타를 눌러주세요 🤩</string>
@@ -105,7 +105,7 @@
     <string name="strict_mode">엄격 모드</string>
     <string name="strict_mode_desc">메인 스레드에서 디스크 및 네트워크 접근을 감지합니다</string>
     <string name="anr_watchdog">ANR Watchdog (응답 없음 감지)</string>
-    <string name="anr_watchdog_desc">5초 이상 응답하지 않을 경우, xyzterm를 터뜨립니다</string>
+    <string name="anr_watchdog_desc">5초 이상 응답하지 않을 경우, piuterm를 터뜨립니다</string>
     <string name="verbose_errors">상세 오류 표시</string>
     <string name="verbose_errors_desc">오류 대화상자에 스택 트레이스 포함</string>
 <string name="developer">개발자</string>
@@ -139,7 +139,7 @@
     <string name="permissions">권한</string>
 <string name="theme_flipper_desc">테마를 7초마다 계속 변경합니다</string>
     <string name="theme_flipper">테마 플리퍼</string>
-<string name="incompatible_theme_warning">해당 테마는 이 버전의 xyzterm와 호환되지 않습니다. 정말 그대로 진행하시겠습니까?</string>
+<string name="incompatible_theme_warning">해당 테마는 이 버전의 piuterm와 호환되지 않습니다. 정말 그대로 진행하시겠습니까?</string>
     <string name="theme_install_failed">테마 설치 실패</string>
 <string name="see_termux_extra_keys">터미널에서 Termux의 추가 키 형식을 사용합니다</string>
     <string name="invalid_terminal_extra_keys">터미널 추가 키의 형식이 유효하지 않습니다. 기본 키로 다시 불러옵니다.</string>
@@ -163,7 +163,7 @@
     <string name="ctrl">Ctrl</string>
     <string name="alt">Alt</string>
     <string name="shift">Shift</string>
-    <string name="keybinds_info">xyzterm는 더 빠르고 효율적인 작업을 위해 하드웨어 키보드 숏컷을 지원합니다. 이미 다양한 기본 키 바인딩을 이용할 수 있으며, 원하는 대로 구성할 수 있습니다.</string>
+    <string name="keybinds_info">piuterm는 더 빠르고 효율적인 작업을 위해 하드웨어 키보드 숏컷을 지원합니다. 이미 다양한 기본 키 바인딩을 이용할 수 있으며, 원하는 대로 구성할 수 있습니다.</string>
     <string name="reset_all">전부 초기화</string>
     <string name="search_keybinds">명령어 또는 키 바인딩 검색</string>
 <string name="keybindings_conflict_error">설정하고 있는 키 바인딩이 다른 키 바인딩과 충돌합니다.</string>
