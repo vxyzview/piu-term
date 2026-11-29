@@ -3,12 +3,11 @@ package com.piuterm.render
 import android.view.Surface
 
 /**
- * JNI declarations for the Rust render bridge. No rendering or parsing happens
- * in Kotlin: these calls only report Android surface/lifecycle state and ask
- * Rust to produce frames.
+ * JNI declarations for the Rust render bridge. No rendering or parsing happens in Kotlin: these calls only report
+ * Android surface/lifecycle state and ask Rust to produce frames.
  *
- * Native entry points live in `rust/app/src/render_bridge.rs`. Only one surface
- * is active at a time, matching the app's single terminal screen.
+ * Native entry points live in `rust/app/src/render_bridge.rs`. Only one surface is active at a time, matching the app's
+ * single terminal screen.
  */
 internal object RenderNative {
     init {
