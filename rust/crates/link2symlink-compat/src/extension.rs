@@ -15,8 +15,8 @@
 #![forbid(unsafe_code)]
 
 use crate::{AT_REMOVEDIR, AT_SYMLINK_FOLLOW, Failure, errno, truncate_path};
-use proot_syscall::Abi;
 use piuterm_path::link_compat::{PATH_MAX, is_l2s_name};
+use proot_syscall::Abi;
 
 pub const PREFIX: &[u8] = piuterm_path::link_compat::PREFIX;
 pub const DELETED_SUFFIX: &[u8] = b" (deleted)";
