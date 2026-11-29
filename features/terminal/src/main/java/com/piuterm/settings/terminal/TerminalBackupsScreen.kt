@@ -190,7 +190,9 @@ fun TerminalBackupsScreen() {
                         DefaultScope.launch(Dispatchers.IO) {
                             val loading = LoadingPopup(activity, null)
                             withContext(Dispatchers.Main) { runCatching { loading.show() } }
-                            val error = runCatching { TerminalBackup.restore(encryptedBackup, phrase) }
+                            val error = runCatching {
+                                TerminalBackup.restore(encryptedBackup, phrase)
+                            }
                                 .getOrElse { it.message ?: "restore failed" }
                             withContext(Dispatchers.Main + NonCancellable) {
                                 runCatching { loading.hide() }

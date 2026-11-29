@@ -38,7 +38,7 @@ internal object BackupCrypto {
                 it.contentEquals(MAGIC.toByteArray()) ||
                     it.contentEquals(MAGIC_V2.toByteArray()) ||
                     it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
-                        it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
+                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
             } == true
         }
     }
@@ -47,8 +47,7 @@ internal object BackupCrypto {
     fun isNativeEncrypted(file: File): Boolean = runCatching {
         file.inputStream().use { input ->
             readExact(input, NATIVE_MAGIC_V1.length)?.let {
-                it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
-                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
+                it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) || it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
             } == true
         }
     }

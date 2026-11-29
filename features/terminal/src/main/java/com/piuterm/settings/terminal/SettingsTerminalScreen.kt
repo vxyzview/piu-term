@@ -517,7 +517,9 @@ fun TerminalDataSettings(navController: NavController) {
                     DefaultScope.launch(Dispatchers.IO) {
                         val loading = LoadingPopup(activity, null)
                         withContext(Dispatchers.Main) { runCatching { loading.show() } }
-                        val error = runCatching { TerminalBackup.restore(encryptedRestoreFile, phrase) }
+                        val error = runCatching {
+                            TerminalBackup.restore(encryptedRestoreFile, phrase)
+                        }
                             .getOrElse { it.message ?: "restore failed" }
                         withContext(Dispatchers.Main + NonCancellable) {
                             runCatching { loading.hide() }

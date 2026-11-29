@@ -180,8 +180,7 @@ object TerminalBackup {
                 if (!timedOut) {
                     createOk = process.exitValue() == 0
                 }
-                createOk &&
-                    (!useNative || runCatching { createNative(targetFile, plain, passphrase!!) }.isSuccess)
+                createOk && (!useNative || runCatching { createNative(targetFile, plain, passphrase!!) }.isSuccess)
             } finally {
                 metaDir.deleteRecursively()
                 if (useNative) plain.delete()
@@ -194,10 +193,11 @@ object TerminalBackup {
         plain: File,
         passphrase: String,
     ) {
-        val stage = File.createTempFile("terminal-backup-stage-", "", getTempDir()).apply {
-            delete()
-            mkdirs()
-        }
+        val stage =
+            File.createTempFile("terminal-backup-stage-", "", getTempDir()).apply {
+                delete()
+                mkdirs()
+            }
         try {
             val staged = File(stage, NATIVE_ENTRY)
             if (!plain.renameTo(staged)) {
@@ -290,10 +290,11 @@ object TerminalBackup {
             restorePlain(archive)
         } else {
             withContext(Dispatchers.IO) {
-                val stage = File.createTempFile("terminal-restore-native-", "", getTempDir()).apply {
-                    delete()
-                    mkdirs()
-                }
+                val stage =
+                    File.createTempFile("terminal-restore-native-", "", getTempDir()).apply {
+                        delete()
+                        mkdirs()
+                    }
                 val legacyPlain = File(stage, "legacy.tar.gz")
                 try {
                     val plain =
@@ -301,8 +302,7 @@ object TerminalBackup {
                             if (!NativeBridge.restoreBackup(archive.absolutePath, stage.absolutePath, passphrase)) {
                                 return@withContext "native restore failed"
                             }
-                            File(stage, NATIVE_ENTRY).takeIf { it.isFile }
-                                ?: return@withContext "invalid native backup"
+                            File(stage, NATIVE_ENTRY).takeIf { it.isFile } ?: return@withContext "invalid native backup"
                         } else {
                             BackupCrypto.decrypt(archive, legacyPlain, passphrase)
                             legacyPlain
