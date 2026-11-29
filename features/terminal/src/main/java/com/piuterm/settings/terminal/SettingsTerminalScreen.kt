@@ -248,31 +248,18 @@ fun TerminalDataSettings(navController: NavController) {
                 ) { fileObject ->
                     DefaultScope.launch(Dispatchers.IO) {
                         if (fileObject == null) return@launch
-                        val targetFile = File.createTempFile("terminal-backup-", ".tar.gz", getTempDir())
-                        val encryptedFile = File.createTempFile("terminal-backup-", ".tar.gz.enc", getTempDir())
+                        val suffix = if (passphrase.isEmpty()) ".tar.gz" else ".tar.gz.enc"
+                        val targetFile = File.createTempFile("terminal-backup-", suffix, getTempDir())
                         val loading = LoadingPopup(activity, null)
                         withContext(Dispatchers.Main) { runCatching { loading.show() } }
 
                         try {
-                            val ok = TerminalBackup.create(targetFile)
-                            val toCopy =
-                                if (!ok) {
-                                    null
-                                } else if (passphrase.isEmpty()) {
-                                    targetFile
-                                } else {
-                                    runCatching {
-                                        BackupCrypto.encrypt(targetFile, encryptedFile, passphrase)
-                                        encryptedFile
-                                    }
-                                        .onFailure { it.printStackTrace() }
-                                        .getOrNull()
-                                }
+                            val ok = TerminalBackup.create(targetFile, passphrase.ifEmpty { null })
                             var copied = false
-                            if (toCopy != null) {
+                            if (ok) {
                                 copied =
                                     runCatching {
-                                        toCopy.inputStream().use { input ->
+                                        targetFile.inputStream().use { input ->
                                             fileObject.getOutputStream(false).use { output -> input.copyTo(output) }
                                         }
                                     }
@@ -296,10 +283,7 @@ fun TerminalDataSettings(navController: NavController) {
                                 toast(strings.setup_failed.getFilledString(e.message))
                             }
                         } finally {
-                            withContext(NonCancellable) {
-                                targetFile.delete()
-                                encryptedFile.delete()
-                            }
+                            withContext(NonCancellable) { targetFile.delete() }
                         }
                     }
                 }
@@ -533,11 +517,7 @@ fun TerminalDataSettings(navController: NavController) {
                     DefaultScope.launch(Dispatchers.IO) {
                         val loading = LoadingPopup(activity, null)
                         withContext(Dispatchers.Main) { runCatching { loading.show() } }
-                        val plain = File.createTempFile("terminal-backup-decrypted-", ".tar.gz", getTempDir())
-                        val error = runCatching {
-                            BackupCrypto.decrypt(encryptedRestoreFile, plain, phrase)
-                            TerminalBackup.restore(plain)
-                        }
+                        val error = runCatching { TerminalBackup.restore(encryptedRestoreFile, phrase) }
                             .getOrElse { it.message ?: "restore failed" }
                         withContext(Dispatchers.Main + NonCancellable) {
                             runCatching { loading.hide() }
@@ -548,10 +528,7 @@ fun TerminalDataSettings(navController: NavController) {
                                 toast(strings.setup_failed.getFilledString(error))
                             }
                         }
-                        withContext(NonCancellable) {
-                            encryptedRestoreFile.delete()
-                            plain.delete()
-                        }
+                        withContext(NonCancellable) { encryptedRestoreFile.delete() }
                     }
                 },
                 onDismiss = {

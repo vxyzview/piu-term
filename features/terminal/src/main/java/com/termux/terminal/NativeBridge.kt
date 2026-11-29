@@ -1,5 +1,6 @@
 package com.termux.terminal
 
+import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
 
 /**
@@ -12,8 +13,17 @@ internal object NativeBridge {
     private val intType = Int::class.javaPrimitiveType!!
     private val longType = Long::class.javaPrimitiveType!!
     private val booleanType = Boolean::class.javaPrimitiveType!!
+    private val stringType = String::class.java
 
     private fun method(name: String, vararg types: Class<*>): Method = bridge.getMethod(name, *types)
+
+    /** JNI throws from Rust as a checked exception; unwrap so callers see the real cause. */
+    private fun invoke(method: Method, vararg args: Any?): Any? =
+        try {
+            method.invoke(null, *args)
+        } catch (e: InvocationTargetException) {
+            throw e.cause ?: e
+        }
 
     private val createSessionMethod =
         method("createSessionWithCommand", String::class.java, String::class.java, String::class.java, intType, intType)
@@ -24,6 +34,11 @@ internal object NativeBridge {
     private val sessionSnapshotMethod = method("sessionSnapshot", longType)
     private val closeSessionMethod = method("closeSession", longType)
     private val keyCodeMethod = method("keyCode", intType, intType, booleanType, booleanType)
+    private val verifyRootfsMethod = method("verifyRootfs", stringType, stringType)
+    private val installRootfsMethod = method("installRootfs", stringType, stringType, stringType)
+    private val isRootfsInstalledMethod = method("isRootfsInstalled", stringType, stringType)
+    private val createBackupMethod = method("createBackup", stringType, stringType, stringType)
+    private val restoreBackupMethod = method("restoreBackup", stringType, stringType, stringType)
 
     fun createSession(
         shell: String,
@@ -50,4 +65,32 @@ internal object NativeBridge {
 
     fun keyCode(keyCode: Int, mode: Int, cursorApp: Boolean, keypadApplication: Boolean): String? =
         keyCodeMethod.invoke(null, keyCode, mode, cursorApp, keypadApplication) as? String
+
+    fun verifyRootfs(
+        archive: String,
+        expectedSha256: String,
+    ): Boolean = invoke(verifyRootfsMethod, archive, expectedSha256) as Boolean
+
+    fun installRootfs(
+        archive: String,
+        manifest: String,
+        destination: String,
+    ): Boolean = invoke(installRootfsMethod, archive, manifest, destination) as Boolean
+
+    fun isRootfsInstalled(
+        manifest: String,
+        destination: String,
+    ): Boolean = invoke(isRootfsInstalledMethod, manifest, destination) as Boolean
+
+    fun createBackup(
+        source: String,
+        destination: String,
+        passphrase: String,
+    ): Boolean = invoke(createBackupMethod, source, destination, passphrase) as Boolean
+
+    fun restoreBackup(
+        archive: String,
+        destination: String,
+        passphrase: String,
+    ): Boolean = invoke(restoreBackupMethod, archive, destination, passphrase) as Boolean
 }

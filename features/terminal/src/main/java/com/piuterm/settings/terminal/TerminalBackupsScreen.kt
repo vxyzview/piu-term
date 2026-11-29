@@ -41,7 +41,6 @@ import com.piuterm.terminal.BackupCrypto
 import com.piuterm.terminal.TerminalBackup
 import com.piuterm.utils.LoadingPopup
 import com.piuterm.utils.dialogRes
-import com.piuterm.utils.getTempDir
 import com.piuterm.utils.toast
 import java.io.File
 import java.text.DateFormat
@@ -191,11 +190,7 @@ fun TerminalBackupsScreen() {
                         DefaultScope.launch(Dispatchers.IO) {
                             val loading = LoadingPopup(activity, null)
                             withContext(Dispatchers.Main) { runCatching { loading.show() } }
-                            val plain = File.createTempFile("terminal-backup-decrypted-", ".tar.gz", getTempDir())
-                            val error = runCatching {
-                                BackupCrypto.decrypt(encryptedBackup, plain, phrase)
-                                TerminalBackup.restore(plain)
-                            }
+                            val error = runCatching { TerminalBackup.restore(encryptedBackup, phrase) }
                                 .getOrElse { it.message ?: "restore failed" }
                             withContext(Dispatchers.Main + NonCancellable) {
                                 runCatching { loading.hide() }
@@ -205,7 +200,6 @@ fun TerminalBackupsScreen() {
                                     toast(strings.setup_failed.getFilledString(error))
                                 }
                             }
-                            withContext(NonCancellable) { plain.delete() }
                         }
                     },
                     onDismiss = {

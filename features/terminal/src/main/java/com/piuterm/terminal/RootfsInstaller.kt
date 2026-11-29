@@ -1,15 +1,14 @@
 package com.piuterm.terminal
 
 import android.content.Context
-import android.os.SystemClock
 import android.os.Trace
 import android.system.Os
 import com.piuterm.file.child
+import com.piuterm.utils.getTempDir
+import com.termux.terminal.NativeBridge
 import java.io.File
-import java.io.FileOutputStream
 import java.nio.file.Files
 import java.nio.file.LinkOption
-import java.util.zip.ZipInputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -70,8 +69,8 @@ internal fun isSafeLinkTarget(linkPath: String, target: String): Boolean {
 }
 
 /**
- * Copies a rootfs that was already unpacked at build time. No tar, no proot, no ptrace overhead on the device — just
- * files, directories and symlinks.
+ * Installs a rootfs that was already packaged at build time. Files and directories are placed by the Rust engine; this
+ * object only reads assets, keeps the marker/config files and reports progress.
  */
 object RootfsInstaller {
     fun isAvailable(context: Context, asset: ArchmAsset): Boolean {
@@ -103,7 +102,8 @@ object RootfsInstaller {
     ) {
         val manifestName = "terminal/rootfs-${asset.abi}.tsv"
         val zipName = "terminal/rootfs-${asset.abi}.zip"
-        val manifest = context.assets.open(manifestName).use { parseRootfsManifest(it.reader().readText()) }
+        val manifestText = context.assets.open(manifestName).use { it.reader().readText() }
+        val manifest = parseRootfsManifest(manifestText)
 
         // A lost marker must not destroy a working userspace: recreate it
         // instead. Only a clearly incomplete tree is replaced.
@@ -116,58 +116,42 @@ object RootfsInstaller {
         }
         if (root.exists()) root.deleteRecursively()
         root.mkdirs()
+        onProgress(0, manifest.bytes)
 
-        val modes = manifest.entries.filter { isSafeEntryPath(it.path) }.associate { it.path to it.mode }
-        // Android creates dirs with 0700; pacman compares them to the
-        // package's 0755, so apply the archived modes to every directory.
-        manifest.entries
-            .filter { it.type == "d" && isSafeEntryPath(it.path) }
-            .forEach { entry ->
-                val dir = File(root, entry.path)
-                dir.mkdirs()
-                if (entry.mode != 0) runCatching { Os.chmod(dir.absolutePath, entry.mode) }
+        // Native install takes a filesystem path; assets have no path, so stage the zip.
+        val zip = File.createTempFile("rootfs-", ".zip", getTempDir())
+        try {
+            context.assets.open(zipName).use { input -> zip.outputStream().use { input.copyTo(it) } }
+            // Rust rejects relative `..` link targets that the old Kotlin installer allowed,
+            // so let it place dirs/files and create links here with the original rules.
+            val fileManifest = manifestText.lines().filterNot { it.startsWith("L\t") }.joinToString("\n")
+            check(NativeBridge.installRootfs(zip.absolutePath, fileManifest, root.absolutePath)) {
+                "native rootfs install failed"
             }
-        runCatching { Os.chmod(root.absolutePath, 493) }
-
-        // Files first: a malicious symlink must never redirect a later write outside the rootfs.
-        var copied = 0L
-        var lastEmit = 0L
-        context.assets.open(zipName).use { raw ->
-            ZipInputStream(raw.buffered()).use { zip ->
-                var entry = zip.nextEntry
-                while (entry != null) {
-                    val name = entry.name
-                    if (!isSafeEntryPath(name)) {
-                        zip.closeEntry()
-                        entry = zip.nextEntry
-                        continue
-                    }
-                    val target = File(root, name)
-                    target.parentFile?.mkdirs()
-                    FileOutputStream(target).use { out -> zip.copyTo(out, 64 * 1024) }
-                    modes[name]?.let { mode -> if (mode != 0) runCatching { Os.chmod(target.absolutePath, mode) } }
-                    copied += target.length()
-                    val now = SystemClock.elapsedRealtime()
-                    if (now - lastEmit >= 250L) {
-                        lastEmit = now
-                        onProgress(copied, manifest.bytes)
-                    }
-                    zip.closeEntry()
-                    entry = zip.nextEntry
+            runCatching { Os.chmod(root.absolutePath, 493) }
+            // Rust creates directories with the process umask; restore the archived modes.
+            manifest.entries
+                .filter { it.type == "d" && isSafeEntryPath(it.path) }
+                .forEach { entry ->
+                    if (entry.mode != 0) runCatching { Os.chmod(File(root, entry.path).absolutePath, entry.mode) }
                 }
+            manifest.entries
+                .filter { it.type == "l" }
+                .forEach { entry ->
+                    val target = entry.target
+                    if (target == null || !isSafeEntryPath(entry.path) || !isSafeLinkTarget(entry.path, target)) {
+                        return@forEach
+                    }
+                    runCatching { Os.symlink(target, File(root, entry.path).absolutePath) }
+                }
+            check(NativeBridge.isRootfsInstalled(manifestText, root.absolutePath)) {
+                "native rootfs verification failed"
             }
+        } finally {
+            zip.delete()
         }
 
         onProgress(manifest.bytes, manifest.bytes)
-        manifest.entries
-            .filter { it.type == "l" }
-            .forEach { entry ->
-                val target = entry.target
-                if (target == null || !isSafeEntryPath(entry.path) || !isSafeLinkTarget(entry.path, target)) {
-                    return@forEach
-                }
-                runCatching { Os.symlink(target, File(root, entry.path).absolutePath) }
-            }
         writeContainerConfig(root)
         marker.createNewFile()
     }

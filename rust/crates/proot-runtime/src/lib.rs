@@ -9,11 +9,16 @@
 //! - On 32-bit ARM hosts the public API is present but `run`, `prepare` and
 //!   `execute` return an explicit `unsupported on 32-bit ARM` error; no guest
 //!   loading or execution is attempted.
-//! - Only same-architecture ELF64 guests are supported. A guest with
-//!   `PT_INTERP` needs a dynamic linker and is rejected. DT_NEEDED dependencies
-//!   are loaded statically, with symbols resolved by the loader, when
-//!   [`ProotRuntime::with_search_dirs`] supplies host directories; without one
-//!   such a guest is rejected explicitly.
+//! - Only same-architecture ELF64 guests are supported. [`ProotRuntime::run`]
+//!   still rejects `PT_INTERP` guests: a real `ld.so` needs loader semantics
+//!   this first-stage loader does not provide (see `prepare_interp`'s docs).
+//!   The opt-in [`ProotRuntime::prepare_interp`] / [`ProotRuntime::run_interp`]
+//!   path maps an ET_DYN main image plus a caller-supplied interpreter image and
+//!   starts the tracee at the interpreter with the main image's PHDR auxv; it is
+//!   host-verified with a synthetic interpreter, not a real dynamic loader.
+//!   DT_NEEDED dependencies are loaded statically, with symbols resolved by the
+//!   loader, when [`ProotRuntime::with_search_dirs`] supplies host directories;
+//!   without one such a guest is rejected explicitly.
 //! - `Tracee::inject_syscall` currently re-runs the original syscall once
 //!   before the injected one and restores the original register set afterwards;
 //!   injected syscalls are only used here for anonymous mappings whose
@@ -66,6 +71,32 @@ pub struct GuestState {
     pub sp: u64,
 }
 
+/// State of a prepared `PT_INTERP` guest: PC points at the interpreter while
+/// the auxv describes the main image, as the ELF ABI requires.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct InterpGuestState {
+    /// Interpreter entry point the tracee's PC is set to.
+    pub entry: u64,
+    /// Start of the built initial stack image.
+    pub sp: u64,
+    /// `AT_PHDR`: guest address of the main image's program headers.
+    pub phdr: u64,
+    /// `AT_ENTRY`: main image's guest entry point.
+    pub main_entry: u64,
+    /// Guest base the interpreter (and its own dependencies) were loaded at.
+    pub interp_base: u64,
+}
+
+impl InterpGuestState {
+    /// Register state in the form [`ProotRuntime::execute`] consumes.
+    pub fn guest(&self) -> GuestState {
+        GuestState {
+            entry: self.entry,
+            sp: self.sp,
+        }
+    }
+}
+
 // `Tracee::spawn` appends an empty argv entry, so `/bin/sleep` would reject
 // its arguments; a shell with a compound command ignores it and stays alive.
 const HOLDER: &str = "/bin/sh";
@@ -75,9 +106,18 @@ const HOLDER_ARGS: [&str; 2] = ["-c", "sleep 3600; :"];
 /// range accepted by the host kernel (very high addresses fail with ENOMEM).
 const PIE_BASE: u64 = 0x1000_0000;
 
+const ET_DYN: u16 = 3;
+
 const PF_X: u32 = 1;
 const PF_W: u32 = 2;
 const PF_R: u32 = 4;
+
+// Auxiliary vector tags from the Linux ELF ABI; proot-loader exposes AT_ENTRY
+// and AT_PAGESZ only, and its write surface is outside this crate.
+const AT_PHDR: u64 = 3;
+const AT_PHENT: u64 = 4;
+const AT_PHNUM: u64 = 5;
+const AT_BASE: u64 = 7;
 
 const PROT_READ: u64 = libc::PROT_READ as u64;
 const PROT_WRITE: u64 = libc::PROT_WRITE as u64;
@@ -185,7 +225,7 @@ impl ProotRuntime {
         if info.interp_range().is_some() {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
-                "dynamic ELF interpreter is not supported by the first-stage loader",
+                "dynamic ELF interpreter is not supported by run(); use prepare_interp/run_interp with an explicitly supplied interpreter (real ld.so startup is not supported)",
             ));
         }
 
@@ -255,36 +295,7 @@ impl ProotRuntime {
             return Err(io::Error::other("guest dependency set changed during load"));
         }
 
-        // One anonymous mapping per page group, filled with POKEDATA and then
-        // restricted to each object's final segment permissions.
-        for (object, obj_info) in objects.iter().zip(&infos) {
-            let mut group_flags: BTreeMap<u64, u32> = Default::default();
-            for segment in obj_info.load_segments() {
-                group_flags
-                    .entry(segment.vaddr.saturating_add(object.base) / page * page)
-                    .and_modify(|flags| *flags |= segment.flags)
-                    .or_insert(segment.flags);
-            }
-            let groups: Vec<(u64, u64)> = proot_elf::load_groups(obj_info, page)
-                .into_iter()
-                .map(|(start, end)| (start + object.base, end + object.base))
-                .collect();
-            for (start, end) in &groups {
-                map_region(tracee, *start, end - start, PROT_READ | PROT_WRITE)?;
-            }
-            for (address, bytes) in &object.segments {
-                let address = usize::try_from(*address)
-                    .map_err(|_| io::Error::other("guest address does not fit usize"))?;
-                tracee.write_bytes(address, bytes)?;
-            }
-            for (start, end) in groups {
-                let prot = group_flags
-                    .get(&start)
-                    .map(|flags| segment_prot(*flags))
-                    .unwrap_or(PROT_READ);
-                protect_region(tracee, start, end - start, prot)?;
-            }
-        }
+        map_objects(tracee, &objects, &infos, page)?;
 
         // The stack image starts at `stack_base`; SP points at its first word
         // (argc), matching the Linux initial-stack layout.
@@ -312,6 +323,187 @@ impl ProotRuntime {
         })
     }
 
+    /// Spawns a tracee, loads an ET_DYN guest with `PT_INTERP` and its
+    /// interpreter, starts at the interpreter and waits for its exit.
+    ///
+    /// `interpreter_path` is a **host** path to the interpreter image: no guest
+    /// rootfs or `PT_INTERP` path translation is performed here. The synthetic
+    /// host tests supply their own image; see `prepare_interp` for limits.
+    #[cfg_attr(target_arch = "arm", allow(unreachable_code, unused_variables))]
+    pub fn run_interp(&self, program_path: &str, interpreter_path: &Path) -> io::Result<i32> {
+        #[cfg(target_arch = "arm")]
+        return Err(io::Error::other("unsupported on 32-bit ARM"));
+        let image = std::fs::read(program_path)?;
+        let tracee = Tracee::spawn(HOLDER, &HOLDER_ARGS)?;
+        self.reach_exec_stop(&tracee)?;
+        let state = self.prepare_interp(&tracee, program_path, &image, interpreter_path)?;
+        self.execute(&tracee, &state.guest())
+    }
+
+    /// Maps an ET_DYN guest with `PT_INTERP` and a caller-supplied interpreter
+    /// image, then sets PC to the interpreter entry and SP to a stack carrying
+    /// the main image's `AT_PHDR`/`AT_PHENT`/`AT_PHNUM`/`AT_ENTRY` plus
+    /// `AT_PAGESZ`/`AT_BASE`. The tracee must be stopped at a syscall stop (see
+    /// `reach_exec_stop`); `execute` continues it.
+    ///
+    /// The main image and its DT_NEEDED closure are loaded with
+    /// `proot_loader::load_with_needed_at`, so their relocations are resolved
+    /// statically across that set. The interpreter is loaded the same way at a
+    /// separate guest base after the main set. This is a **first-stage load**,
+    /// not real `ld.so` startup:
+    ///
+    /// - A real dynamic loader would re-read the main PHDRs and redo
+    ///   relocations with its own symbol search order; our static pass has
+    ///   already bound them, and the interpreter cannot be told to skip that.
+    /// - No `AT_RANDOM`, `AT_HWCAP`, `AT_SYSINFO_EHDR`, TLS, IFUNC, lazy PLT
+    ///   binding or guest rootfs `PT_INTERP` path translation is provided.
+    /// - If the interpreter itself has DT_NEEDED entries they are loaded a
+    ///   second time at its own bases; shared library identity is not tracked.
+    ///
+    /// A synthetic interpreter whose entry is a plain exit trampoline is
+    /// therefore the only fully host-verified case. Real `ld.so` guests stay
+    /// rejected by [`ProotRuntime::run`] until those semantics exist.
+    #[cfg_attr(target_arch = "arm", allow(unreachable_code, unused_variables))]
+    pub fn prepare_interp(
+        &self,
+        tracee: &Tracee,
+        program_path: &str,
+        image: &[u8],
+        interpreter_path: &Path,
+    ) -> io::Result<InterpGuestState> {
+        #[cfg(target_arch = "arm")]
+        return Err(io::Error::other("unsupported on 32-bit ARM"));
+        let info = proot_elf::parse(image)
+            .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))?;
+        if info.class != 2 || info.machine != host_machine() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "guest ELF architecture does not match the host",
+            ));
+        }
+        if info.elf_type != ET_DYN || info.interp_range().is_none() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "prepare_interp needs an ET_DYN guest with PT_INTERP",
+            ));
+        }
+        let page = page_size()?;
+        let base = PIE_BASE;
+
+        let needed = proot_elf::needed_names(image, &info).map_err(|error| {
+            io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!("guest DT_NEEDED is invalid: {error}"),
+            )
+        })?;
+        if !needed.is_empty() && self.search_dirs.is_empty() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "guest has DT_NEEDED dependencies but no search path; use ProotRuntime::with_search_dirs",
+            ));
+        }
+
+        let interp_bytes = std::fs::read(interpreter_path)?;
+        let interp_info = proot_elf::parse(&interp_bytes)
+            .map_err(|error| io::Error::new(io::ErrorKind::InvalidData, error))?;
+        if interp_info.class != 2 || interp_info.machine != host_machine() {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "interpreter ELF architecture does not match the host",
+            ));
+        }
+        if interp_info.elf_type != ET_DYN {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "interpreter must be ET_DYN so it can be placed at a guest base",
+            ));
+        }
+
+        let dirs: Vec<&Path> = self.search_dirs.iter().map(|dir| dir.as_path()).collect();
+        let objects =
+            proot_loader::load_with_needed_at(image, Path::new(program_path), &dirs, base)
+                .map_err(|error| {
+                    io::Error::new(
+                        io::ErrorKind::InvalidData,
+                        format!("guest dependency load failed: {error}"),
+                    )
+                })?;
+        let infos = object_infos(image, &info, &self.search_dirs)?;
+        if objects.is_empty() || objects[0].segments.is_empty() || infos.len() != objects.len() {
+            return Err(io::Error::other("guest dependency set changed during load"));
+        }
+        let main_end = loaded_end(&objects, &infos)?;
+        let interp_base = align_up(main_end, page)
+            .and_then(|value| value.checked_add(page))
+            .ok_or_else(|| io::Error::other("interpreter base overflow"))?;
+
+        let interp_objects =
+            proot_loader::load_with_needed_at(&interp_bytes, interpreter_path, &dirs, interp_base)
+                .map_err(|error| {
+                    io::Error::new(
+                        io::ErrorKind::InvalidData,
+                        format!("interpreter dependency load failed: {error}"),
+                    )
+                })?;
+        let interp_infos = object_infos(&interp_bytes, &interp_info, &self.search_dirs)?;
+        if interp_objects.is_empty()
+            || interp_objects[0].segments.is_empty()
+            || interp_infos.len() != interp_objects.len()
+        {
+            return Err(io::Error::other(
+                "interpreter dependency set changed during load",
+            ));
+        }
+        let interp_end = loaded_end(&interp_objects, &interp_infos)?;
+
+        map_objects(tracee, &objects, &infos, page)?;
+        map_objects(tracee, &interp_objects, &interp_infos, page)?;
+
+        let phdr = phdr_address(&info, base)?;
+        let main_entry = base
+            .checked_add(info.entry)
+            .ok_or_else(|| io::Error::other("guest entry overflow"))?;
+        let entry = interp_base
+            .checked_add(interp_info.entry)
+            .ok_or_else(|| io::Error::other("interpreter entry overflow"))?;
+        if entry == 0 {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                "interpreter has no entry point",
+            ));
+        }
+
+        let stack_base = align_up(interp_end, page)
+            .and_then(|value| value.checked_add(page))
+            .ok_or_else(|| io::Error::other("guest stack address overflow"))?;
+        let stack = proot_loader::build_stack(
+            stack_base,
+            &[program_path],
+            &[],
+            &[
+                (proot_loader::AT_PAGESZ, page),
+                (AT_PHDR, phdr),
+                (AT_PHENT, info.phentsize as u64),
+                (AT_PHNUM, info.phnum as u64),
+                (proot_loader::AT_ENTRY, main_entry),
+                (AT_BASE, interp_base),
+            ],
+        );
+        let stack_len = align_up(stack.len() as u64, page)
+            .ok_or_else(|| io::Error::other("guest stack size overflow"))?;
+        map_region(tracee, stack_base, stack_len, PROT_READ | PROT_WRITE)?;
+        tracee.write_bytes(stack_base as usize, &stack)?;
+
+        set_sp_pc(tracee, stack_base, entry)?;
+        Ok(InterpGuestState {
+            entry,
+            sp: stack_base,
+            phdr,
+            main_entry,
+            interp_base,
+        })
+    }
+
     /// Continues the prepared tracee and reports its exit code. A signal
     /// death is an error: it is not a guest exit code.
     #[cfg_attr(target_arch = "arm", allow(unreachable_code, unused_variables))]
@@ -334,6 +526,91 @@ impl ProotRuntime {
         }
         Err(io::Error::other("guest did not exit"))
     }
+}
+
+/// Highest guest address covered by a loaded object set, used to place the
+/// interpreter and stack above the main image without overlapping it.
+fn loaded_end(
+    objects: &[proot_loader::LoadedObject],
+    infos: &[proot_elf::ElfInfo],
+) -> io::Result<u64> {
+    objects
+        .iter()
+        .zip(infos)
+        .try_fold(0u64, |end, (object, info)| {
+            object
+                .base
+                .checked_add(info.max_vaddr())
+                .map(|value| end.max(value))
+                .ok_or_else(|| io::Error::other("guest address overflow"))
+        })
+}
+
+/// Guest address of the main image's program headers. `e_phoff` is a file
+/// offset, so it is translated through the PT_LOAD that covers it instead of
+/// being added to the base blindly.
+fn phdr_address(info: &proot_elf::ElfInfo, base: u64) -> io::Result<u64> {
+    let length = u64::from(info.phnum)
+        .checked_mul(u64::from(info.phentsize))
+        .ok_or_else(|| io::Error::other("program header table size overflow"))?;
+    let segment = info
+        .load_segments()
+        .into_iter()
+        .find(|segment| {
+            info.phoff >= segment.offset
+                && length <= segment.filesz.saturating_sub(info.phoff - segment.offset)
+        })
+        .ok_or_else(|| {
+            io::Error::new(
+                io::ErrorKind::InvalidData,
+                "program headers are not inside a file-backed PT_LOAD",
+            )
+        })?;
+    let vaddr = segment
+        .vaddr
+        .checked_add(info.phoff - segment.offset)
+        .ok_or_else(|| io::Error::other("program header address overflow"))?;
+    base.checked_add(vaddr)
+        .ok_or_else(|| io::Error::other("program header address overflow"))
+}
+
+/// One anonymous mapping per page group, filled with POKEDATA and then
+/// restricted to each object's final segment permissions.
+fn map_objects(
+    tracee: &Tracee,
+    objects: &[proot_loader::LoadedObject],
+    infos: &[proot_elf::ElfInfo],
+    page: u64,
+) -> io::Result<()> {
+    for (object, obj_info) in objects.iter().zip(infos) {
+        let mut group_flags: BTreeMap<u64, u32> = Default::default();
+        for segment in obj_info.load_segments() {
+            group_flags
+                .entry(segment.vaddr.saturating_add(object.base) / page * page)
+                .and_modify(|flags| *flags |= segment.flags)
+                .or_insert(segment.flags);
+        }
+        let groups: Vec<(u64, u64)> = proot_elf::load_groups(obj_info, page)
+            .into_iter()
+            .map(|(start, end)| (start + object.base, end + object.base))
+            .collect();
+        for (start, end) in &groups {
+            map_region(tracee, *start, end - start, PROT_READ | PROT_WRITE)?;
+        }
+        for (address, bytes) in &object.segments {
+            let address = usize::try_from(*address)
+                .map_err(|_| io::Error::other("guest address does not fit usize"))?;
+            tracee.write_bytes(address, bytes)?;
+        }
+        for (start, end) in groups {
+            let prot = group_flags
+                .get(&start)
+                .map(|flags| segment_prot(*flags))
+                .unwrap_or(PROT_READ);
+            protect_region(tracee, start, end - start, prot)?;
+        }
+    }
+    Ok(())
 }
 
 fn host_machine() -> u16 {
@@ -751,7 +1028,7 @@ mod tests {
         assert!(
             error
                 .to_string()
-                .contains("dynamic ELF interpreter is not supported"),
+                .contains("dynamic ELF interpreter is not supported by run()"),
             "unexpected error: {error}"
         );
     }
@@ -1001,5 +1278,234 @@ mod tests {
         let _ = tracee.kill(libc::SIGKILL);
         let _ = tracee.wait();
         let _ = std::fs::remove_file(path);
+    }
+
+    // PT_INTERP host tests. The "interpreter" is a synthetic ET_DYN image whose
+    // entry is the three-instruction exit trampoline, so the mappings, register
+    // handoff and auxv can be observed without claiming real ld.so behaviour.
+    #[cfg(target_arch = "aarch64")]
+    const SYNTH_INTERP_OFFSET: usize = 0x580;
+
+    /// Adds a PT_INTERP header to the synthetic ET_DYN image. The path is a
+    /// host path to the interpreter image supplied by the caller.
+    #[cfg(target_arch = "aarch64")]
+    fn synthetic_interp_main(interp_path: &str) -> Vec<u8> {
+        let mut bytes = synthetic_dyn_elf("self_fn", true, SYNTH_LOAD_VADDR + 0x100, None, true);
+        let path_len = interp_path.len() + 1;
+        assert!(path_len <= SYNTH_LEN - SYNTH_INTERP_OFFSET);
+        bytes[56..58].copy_from_slice(&3u16.to_le_bytes()); // three program headers
+        let header = 64 + 2 * 56;
+        bytes[header..header + 4].copy_from_slice(&3u32.to_le_bytes()); // PT_INTERP
+        bytes[header + 4..header + 8].copy_from_slice(&4u32.to_le_bytes()); // PF_R
+        bytes[header + 8..header + 16].copy_from_slice(&(SYNTH_INTERP_OFFSET as u64).to_le_bytes());
+        bytes[header + 24..header + 32].copy_from_slice(&(path_len as u64).to_le_bytes());
+        bytes[header + 32..header + 40].copy_from_slice(&(path_len as u64).to_le_bytes());
+        bytes[header + 48..header + 56].copy_from_slice(&8u64.to_le_bytes());
+        bytes[SYNTH_INTERP_OFFSET..SYNTH_INTERP_OFFSET + path_len]
+            .copy_from_slice(&[interp_path.as_bytes(), &[0]].concat());
+        bytes
+    }
+
+    /// Synthetic ET_DYN interpreter: one PT_LOAD and an entry that immediately
+    /// executes the AArch64 `exit(0)` trampoline.
+    #[cfg(target_arch = "aarch64")]
+    fn synthetic_interpreter() -> Vec<u8> {
+        let mut bytes = vec![0u8; SYNTH_LEN];
+        bytes[..4].copy_from_slice(&[0x7f, b'E', b'L', b'F']);
+        bytes[4] = 2;
+        bytes[5] = 1;
+        bytes[6] = 1;
+        bytes[16..18].copy_from_slice(&3u16.to_le_bytes()); // ET_DYN
+        bytes[18..20].copy_from_slice(&host_machine().to_le_bytes());
+        bytes[20..24].copy_from_slice(&1u32.to_le_bytes());
+        bytes[24..32].copy_from_slice(&(SYNTH_LOAD_VADDR + SYNTH_CODE as u64).to_le_bytes());
+        bytes[32..40].copy_from_slice(&64u64.to_le_bytes());
+        bytes[52..54].copy_from_slice(&64u16.to_le_bytes());
+        bytes[54..56].copy_from_slice(&56u16.to_le_bytes());
+        bytes[56..58].copy_from_slice(&1u16.to_le_bytes());
+        let load = 64;
+        bytes[load..load + 4].copy_from_slice(&1u32.to_le_bytes()); // PT_LOAD
+        bytes[load + 4..load + 8].copy_from_slice(&5u32.to_le_bytes()); // R|X
+        bytes[load + 16..load + 24].copy_from_slice(&SYNTH_LOAD_VADDR.to_le_bytes());
+        bytes[load + 24..load + 32].copy_from_slice(&SYNTH_LOAD_VADDR.to_le_bytes());
+        bytes[load + 32..load + 40].copy_from_slice(&(SYNTH_LEN as u64).to_le_bytes());
+        bytes[load + 40..load + 48].copy_from_slice(&(SYNTH_LEN as u64).to_le_bytes());
+        bytes[load + 48..load + 56].copy_from_slice(&0x1000u64.to_le_bytes());
+        bytes[SYNTH_CODE..SYNTH_CODE + proot_loader::AARCH64_EXIT_TRAMPOLINE.len()]
+            .copy_from_slice(proot_loader::AARCH64_EXIT_TRAMPOLINE);
+        bytes
+    }
+
+    #[cfg(target_arch = "aarch64")]
+    fn write_interp_guest(name: &str) -> (std::path::PathBuf, std::path::PathBuf, Vec<u8>) {
+        let dir = temp_dir().join(format!(
+            "proot-runtime-interp-{name}-{}",
+            std::process::id()
+        ));
+        std::fs::create_dir_all(&dir).expect("temp dir");
+        let interp_path = dir.join("synthetic-ld.so");
+        std::fs::write(&interp_path, synthetic_interpreter()).expect("write interpreter");
+        let main = synthetic_interp_main(interp_path.to_str().expect("utf8 path"));
+        let main_path = dir.join("guest");
+        std::fs::write(&main_path, &main).expect("write guest");
+        (main_path, interp_path, main)
+    }
+
+    #[cfg(target_arch = "aarch64")]
+    fn prepare_interp_guest(name: &str) -> (Tracee, std::path::PathBuf, InterpGuestState) {
+        let (main_path, interp_path, main) = write_interp_guest(name);
+        let tracee = Tracee::spawn(HOLDER, &HOLDER_ARGS).expect("spawn holder");
+        let runtime = ProotRuntime::new();
+        runtime.reach_exec_stop(&tracee).expect("exec stop");
+        let state = runtime
+            .prepare_interp(
+                &tracee,
+                main_path.to_str().expect("utf8 path"),
+                &main,
+                &interp_path,
+            )
+            .expect("prepare interp guest");
+        (tracee, main_path, state)
+    }
+
+    /// Proves the first-stage PT_INTERP load: both images are mapped, the main
+    /// image's relocations were applied by `load_with_needed_at`, PC is at the
+    /// interpreter and the stack carries the main image's PHDR auxv.
+    #[test]
+    #[cfg(target_arch = "aarch64")]
+    fn interp_guest_has_both_mappings_relocations_and_phdr_auxv() {
+        let _guard = crate::test_lock();
+        let (tracee, main_path, state) = prepare_interp_guest("prepared");
+        let page = page_size().expect("page size");
+
+        assert_mapping(
+            &tracee,
+            PIE_BASE + SYNTH_LOAD_VADDR,
+            PIE_BASE + SYNTH_LOAD_VADDR + SYNTH_LEN as u64,
+        );
+        assert_mapping(
+            &tracee,
+            state.interp_base + SYNTH_LOAD_VADDR,
+            state.interp_base + SYNTH_LOAD_VADDR + SYNTH_LEN as u64,
+        );
+        assert_eq!(
+            tracee
+                .read_bytes(
+                    (state.interp_base + SYNTH_LOAD_VADDR + SYNTH_CODE as u64) as usize,
+                    12
+                )
+                .expect("interpreter trampoline"),
+            proot_loader::AARCH64_EXIT_TRAMPOLINE
+        );
+        let main_value = SYNTH_LOAD_VADDR + 0x100;
+        assert_eq!(
+            tracee
+                .read_bytes(
+                    (PIE_BASE + SYNTH_LOAD_VADDR + SYNTH_TARGET as u64) as usize,
+                    8
+                )
+                .expect("relocated word"),
+            (PIE_BASE + main_value).to_le_bytes()
+        );
+
+        let guest_bytes = std::fs::read(&main_path).expect("guest file");
+        let info = proot_elf::parse(&guest_bytes).expect("main");
+        assert_eq!(
+            proot_elf::interpreter_string(&guest_bytes, &info),
+            Some(
+                main_path
+                    .with_file_name("synthetic-ld.so")
+                    .to_str()
+                    .expect("utf8 path")
+                    .to_owned()
+            )
+        );
+        assert_eq!(state.phdr, PIE_BASE + SYNTH_LOAD_VADDR + info.phoff);
+        assert_eq!(state.main_entry, PIE_BASE + info.entry);
+        assert_eq!(
+            tracee
+                .read_bytes((PIE_BASE + SYNTH_LOAD_VADDR) as usize, 4)
+                .expect("mapped ELF header"),
+            b"\x7fELF"
+        );
+        // AT_PHDR points at the first program header (p_type = PT_LOAD).
+        assert_eq!(
+            tracee
+                .read_bytes(state.phdr as usize, 4)
+                .expect("mapped program headers"),
+            1u32.to_le_bytes()
+        );
+        assert_eq!(
+            state.entry,
+            state.interp_base + SYNTH_LOAD_VADDR + SYNTH_CODE as u64
+        );
+
+        let auxv = |offset: u64| {
+            tracee
+                .peek_word((state.sp + offset) as usize)
+                .expect("auxv word")
+        };
+        assert_eq!(auxv(0), 1); // argc
+        for (offset, expected) in [
+            (32, proot_loader::AT_PAGESZ),
+            (40, page),
+            (48, AT_PHDR),
+            (56, state.phdr),
+            (64, AT_PHENT),
+            (72, u64::from(info.phentsize)),
+            (80, AT_PHNUM),
+            (88, u64::from(info.phnum)),
+            (96, proot_loader::AT_ENTRY),
+            (104, state.main_entry),
+            (112, AT_BASE),
+            (120, state.interp_base),
+        ] {
+            assert_eq!(auxv(offset), expected, "auxv word at offset {offset}");
+        }
+        assert_eq!(sp_pc(&tracee).expect("registers"), (state.sp, state.entry));
+
+        let _ = tracee.kill(libc::SIGKILL);
+        let _ = tracee.wait();
+        std::fs::remove_dir_all(main_path.parent().expect("temp dir")).expect("remove temp dir");
+    }
+
+    /// The interpreter's instructions really start executing: the outer
+    /// sandbox tracer cancels its `svc`, so the SIGILL stop is reported at
+    /// `entry + 12`. No clean guest exit is claimed in that environment.
+    #[test]
+    #[cfg(target_arch = "aarch64")]
+    fn interp_entry_instructions_execute() {
+        let _guard = crate::test_lock();
+        let (tracee, main_path, state) = prepare_interp_guest("entry");
+        tracee.cont(None).expect("continue");
+        match tracee.wait().expect("guest stop") {
+            WaitEvent::Stopped(libc::SIGILL) => {
+                assert_eq!(
+                    sp_pc(&tracee).expect("registers").1,
+                    state.entry + proot_loader::AARCH64_EXIT_TRAMPOLINE.len() as u64
+                );
+            }
+            WaitEvent::Exited(0) => {}
+            other => panic!("unexpected guest event: {other:?}"),
+        }
+        let _ = tracee.kill(libc::SIGKILL);
+        let _ = tracee.wait();
+        std::fs::remove_dir_all(main_path.parent().expect("temp dir")).expect("remove temp dir");
+    }
+
+    /// `run_interp` is callable end to end and reports only what is observable.
+    #[test]
+    #[cfg(target_arch = "aarch64")]
+    fn run_interp_reports_a_clean_exit_or_a_signal() {
+        let _guard = crate::test_lock();
+        let (main_path, interp_path, _) = write_interp_guest("run");
+        let result =
+            ProotRuntime::new().run_interp(main_path.to_str().expect("utf8 path"), &interp_path);
+        match result {
+            Ok(0) => {}
+            Err(error) if error.to_string().contains("signal") => {}
+            other => panic!("unexpected run result: {other:?}"),
+        }
+        std::fs::remove_dir_all(main_path.parent().expect("temp dir")).expect("remove temp dir");
     }
 }

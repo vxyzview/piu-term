@@ -12,11 +12,19 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
-/** AES-256-GCM archive encryption for exported backups. Format: magic + salt + iv + ciphertext. */
+/**
+ * Read-only adapter for the legacy Kotlin archive encryption (magic + salt + iv + ciphertext).
+ *
+ * New encrypted backups are written by the Rust engine through JNI; only [decrypt]/[isEncrypted] remain in use at
+ * runtime so archives produced by earlier releases can still be restored. [encrypt] is retained for the legacy tests.
+ */
 internal object BackupCrypto {
     private const val MAGIC = "PIUTERM_ENC1"
     // V2 records the iteration count so archives made with the old 120k setting stay readable.
     private const val MAGIC_V2 = "PIUTERM_ENC2"
+    // Native engine magics (V1 = 100k rounds, V2 = 600k); detected here so the settings UI needs no format knowledge.
+    private const val NATIVE_MAGIC_V1 = "XYZBAK1"
+    private const val NATIVE_MAGIC_V2 = "XYZBAK2"
     private const val SALT_BYTES = 16
     private const val IV_BYTES = 12
     private const val ITERATIONS = 120_000
@@ -27,12 +35,26 @@ internal object BackupCrypto {
     fun isEncrypted(file: File): Boolean = runCatching {
         file.inputStream().use { input ->
             readExact(input, MAGIC.length)?.let {
-                it.contentEquals(MAGIC.toByteArray()) || it.contentEquals(MAGIC_V2.toByteArray())
+                it.contentEquals(MAGIC.toByteArray()) ||
+                    it.contentEquals(MAGIC_V2.toByteArray()) ||
+                    it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
+                        it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
             } == true
         }
     }
         .getOrDefault(false)
 
+    fun isNativeEncrypted(file: File): Boolean = runCatching {
+        file.inputStream().use { input ->
+            readExact(input, NATIVE_MAGIC_V1.length)?.let {
+                it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
+                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
+            } == true
+        }
+    }
+        .getOrDefault(false)
+
+    /** Legacy writer only; runtime backups use the native engine. */
     fun encrypt(plain: File, target: File, passphrase: String) {
         require(passphrase.isNotEmpty()) { "passphrase required" }
         val salt = ByteArray(SALT_BYTES).also { SecureRandom().nextBytes(it) }

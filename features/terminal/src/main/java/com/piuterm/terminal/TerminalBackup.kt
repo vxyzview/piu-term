@@ -13,6 +13,7 @@ import com.piuterm.settings.Preference
 import com.piuterm.settings.Settings
 import com.piuterm.utils.application
 import com.piuterm.utils.getTempDir
+import com.termux.terminal.NativeBridge
 import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
@@ -79,6 +80,9 @@ private data class SwapResult(
 object TerminalBackup {
     private const val KEEP = 3
     private const val TAR_TIMEOUT_MINUTES = 10L
+    // The Rust engine archives a directory; wrap the tar in one entry so the extracted
+    // layout stays identical to the archives past releases produced.
+    private const val NATIVE_ENTRY = "backup.tar.gz"
 
     // Paths are relative to localDir(): `sandbox` is the rootfs, `home` is the
     // guest /home and /root (bound from sandboxHomeDir by SandboxEnv). Both are
@@ -103,9 +107,24 @@ object TerminalBackup {
 
     fun backupDir(): File = localDir().child("backups")
 
-    /** Tars the sandbox and user home into [targetFile]. Returns true on success. */
-    suspend fun create(targetFile: File): Boolean =
+    /**
+     * Tars the sandbox and user home into [targetFile], encrypting with the native engine when a passphrase is given.
+     * Returns true on success. The tar layout is unchanged; only the encryption format is native.
+     */
+    suspend fun create(
+        targetFile: File,
+        passphrase: String? = null,
+    ): Boolean =
         withContext(Dispatchers.IO) {
+            val useNative = !passphrase.isNullOrEmpty()
+            // Native encryption archives a directory, so keep the tar in a temp file
+            // and wrap it. Plain backups keep streaming straight to the target.
+            val plain =
+                if (useNative) {
+                    File.createTempFile("terminal-backup-plain-", ".tar.gz", getTempDir())
+                } else {
+                    targetFile
+                }
             sandboxHomeDir().mkdirs()
             // Stage settings and keybindings inside the tar's working directory so
             // the archive is self-contained and concurrent backups cannot collide.
@@ -139,7 +158,7 @@ object TerminalBackup {
                         arrayOf("sandbox", "home", metaDir.name)
                     }
                 val process =
-                    ProcessBuilder("tar", "-czf", targetFile.absolutePath, *EXCLUDES, *sources)
+                    ProcessBuilder("tar", "-czf", plain.absolutePath, *EXCLUDES, *sources)
                         .directory(localDir())
                         .redirectErrorStream(true)
                         .start()
@@ -161,15 +180,40 @@ object TerminalBackup {
                 if (!timedOut) {
                     createOk = process.exitValue() == 0
                 }
-                createOk
+                createOk &&
+                    (!useNative || runCatching { createNative(targetFile, plain, passphrase!!) }.isSuccess)
             } finally {
                 metaDir.deleteRecursively()
+                if (useNative) plain.delete()
             }
         }
 
+    /** Hands the finished tar to the Rust engine; no encryption logic is left in Kotlin. */
+    private fun createNative(
+        target: File,
+        plain: File,
+        passphrase: String,
+    ) {
+        val stage = File.createTempFile("terminal-backup-stage-", "", getTempDir()).apply {
+            delete()
+            mkdirs()
+        }
+        try {
+            val staged = File(stage, NATIVE_ENTRY)
+            if (!plain.renameTo(staged)) {
+                plain.copyTo(staged, overwrite = true)
+            }
+            check(NativeBridge.createBackup(stage.absolutePath, target.absolutePath, passphrase)) {
+                "native backup failed"
+            }
+        } finally {
+            stage.deleteRecursively()
+        }
+    }
+
     /** Backs up the sandbox to a timestamped file in [backupDir], keeping the newest [KEEP]. */
     suspend fun autoBackup(): Boolean {
-        val phrase =
+        val storedPhrase =
             when (val state = AutoBackupPassphrase.getState()) {
                 is PassphraseState.Ready -> state.phrase
                 PassphraseState.NotSet -> null
@@ -177,10 +221,11 @@ object TerminalBackup {
                 // fall back to an unencrypted archive.
                 PassphraseState.Error -> return false
             }
+        val phrase = storedPhrase?.takeIf { it.isNotEmpty() }
         val dir = backupDir()
         dir.mkdirs()
-        // tar writes a .part and encryption writes a second full copy, so peak
-        // usage is roughly three archives. Refuse before creating a truncated one.
+        // tar writes a .part and the native engine writes a second full copy, so
+        // peak usage is roughly three archives. Refuse before creating a truncated one.
         val typicalArchive =
             dir.listFiles { f ->
                     f.name.startsWith("terminal-backup-") &&
@@ -196,23 +241,11 @@ object TerminalBackup {
         // Write to a temp name first so an interrupted run never leaves a
         // truncated archive that a later restore would choke on.
         val partial = File(dir, "${target.name}.part")
-        if (!create(partial)) {
-            partial.delete()
-            return false
-        }
-        val finished =
-            if (phrase == null) {
-                partial.renameTo(target)
-            } else {
-                // encrypt() writes the named target itself; no rename needed.
-                runCatching { BackupCrypto.encrypt(partial, target, phrase) }.isSuccess
-            }
-        if (!finished) {
+        if (!create(partial, phrase) || !partial.renameTo(target)) {
             partial.delete()
             target.delete()
             return false
         }
-        partial.delete()
         dir.listFiles { f ->
                 f.name.startsWith("terminal-backup-") && (f.name.endsWith(".tar.gz") || f.name.endsWith(".tar.gz.enc"))
             }
@@ -246,13 +279,49 @@ object TerminalBackup {
     }
 
     /**
-     * Restores [archive] into the sandbox and, for current archives, the user home. Everything is extracted into a
-     * staging directory first; the live directories are only replaced once tar exited 0, so a corrupt backup never
-     * destroys the current install.
-     *
-     * Returns null on success, otherwise a human-readable error string.
+     * Restores [archive], decrypting first when a passphrase is supplied. Legacy Kotlin-encrypted archives are read by
+     * [BackupCrypto]; the native engine handles new ones. Returns null on success, otherwise a human-readable error.
      */
-    suspend fun restore(archive: File): String? = restoreMutex.withLock {
+    suspend fun restore(
+        archive: File,
+        passphrase: String? = null,
+    ): String? =
+        if (passphrase.isNullOrEmpty()) {
+            restorePlain(archive)
+        } else {
+            withContext(Dispatchers.IO) {
+                val stage = File.createTempFile("terminal-restore-native-", "", getTempDir()).apply {
+                    delete()
+                    mkdirs()
+                }
+                val legacyPlain = File(stage, "legacy.tar.gz")
+                try {
+                    val plain =
+                        if (BackupCrypto.isNativeEncrypted(archive)) {
+                            if (!NativeBridge.restoreBackup(archive.absolutePath, stage.absolutePath, passphrase)) {
+                                return@withContext "native restore failed"
+                            }
+                            File(stage, NATIVE_ENTRY).takeIf { it.isFile }
+                                ?: return@withContext "invalid native backup"
+                        } else {
+                            BackupCrypto.decrypt(archive, legacyPlain, passphrase)
+                            legacyPlain
+                        }
+                    restorePlain(plain)
+                } catch (e: Exception) {
+                    e.message ?: "restore failed"
+                } finally {
+                    stage.deleteRecursively()
+                }
+            }
+        }
+
+    /**
+     * Restores a plain tar [archive] into the sandbox and, for current archives, the user home. Everything is extracted
+     * into a staging directory first; the live directories are only replaced once tar exited 0, so a corrupt backup
+     * never destroys the current install.
+     */
+    private suspend fun restorePlain(archive: File): String? = restoreMutex.withLock {
         withContext(Dispatchers.IO) {
             val staging = getTempDir().child("terminal-restore-staging")
             try {

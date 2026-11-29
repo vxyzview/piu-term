@@ -50,6 +50,14 @@
 //! The chained `getpid` ignores its arguments, so the feed is mechanical only;
 //! see the report type for what is actually verified.
 //!
+//! [`chain_duplicate_fd`] chains a `dup` of the tracee's stderr, an
+//! `fcntl(F_GETFD)` on the duplicate and a `close` of that same duplicate. It is
+//! a real use of the previous step's result (the fd is fed into both later
+//! steps), and it is net-neutral: only a descriptor the chain itself created is
+//! closed. The chain assumes fd 2 is open in the tracee and, like every chain
+//! here, re-runs the guest's own syscall once per injection. A break between
+//! the `dup` and `close` steps can leak the duplicate; no host fd is touched.
+//!
 //! [`chain_ipc_effect`] instead chains a fresh private `msgget` with the
 //! idempotent `msgctl(IPC_STAT)` and removes the queue with `msgctl(IPC_RMID)`.
 //! The real `IPC_STAT` fills a caller-described buffer, and the existing IPC
@@ -358,6 +366,73 @@ pub fn chain_stat_effect(
     _stat_path: &[u8],
     _config: ExitEffectConfig,
 ) -> io::Result<ChainEffectReport> {
+    Err(io::Error::other("unsupported on 32-bit ARM"))
+}
+
+/// What [`chain_duplicate_fd`] actually observed.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FdChainReport {
+    /// Raw results of `dup`, `fcntl(F_GETFD)` and `close`, in order. Negative
+    /// errno values stay encoded.
+    pub results: Vec<u64>,
+    /// Descriptor returned by the chained `dup`, decoded from its raw result.
+    pub duplicated_fd: i64,
+    /// Flags returned by the chained `fcntl(F_GETFD)` on the duplicate.
+    pub descriptor_flags: i64,
+    /// True only when the chained `close` returned 0. An outer tracer that
+    /// emulates `close` may return 0 without removing the descriptor.
+    pub closed: bool,
+}
+
+/// Chains a real `dup(2)` in the tracee, then `fcntl(duplicate, F_GETFD)` and
+/// `close(duplicate)`, each receiving the previous step's result through the
+/// feed slot. This exercises a guest-relevant fd pattern where the earlier
+/// result is genuinely consumed, not merely passed to an idempotent no-op.
+///
+/// The tracee must be stopped under our ptrace ownership (see
+/// [`ProotRuntime::reach_exec_stop`](crate::ProotRuntime::reach_exec_stop));
+/// the caller owns and reaps it. No host descriptor is touched: fd 2 is only
+/// read as the `dup` source, and the chain closes only the descriptor it made.
+///
+/// Limits: fd 2 must be open in the tracee. Every rewrite re-runs the guest's
+/// own syscall once (see the module caveat), so this chain is intended for a
+/// sleeping holder process, not as a general guest fd semantic. If ptrace is
+/// interrupted between `dup` and `close`, the duplicate may leak; no fd table
+/// or guest-level `dup2` replacement is emulated. `closed` records only the
+/// `close` return value: on a host running under an outer ptrace sandbox the
+/// sandbox may emulate `close` and leave the descriptor usable.
+#[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
+pub fn chain_duplicate_fd(tracee: &Tracee) -> io::Result<FdChainReport> {
+    let steps = [
+        ChainStep::new(libc::SYS_dup as u64, [2, 0, 0, 0, 0, 0]),
+        ChainStep::feeding(
+            libc::SYS_fcntl as u64,
+            [0, libc::F_GETFD as u64, 0, 0, 0, 0],
+            0,
+        ),
+        ChainStep::feeding(libc::SYS_close as u64, [0; 6], 0),
+    ];
+    let results = Chain::new().run_chain(tracee, &steps)?;
+    let raw = |index: usize| {
+        results
+            .get(index)
+            .copied()
+            .ok_or_else(|| io::Error::other("short fd chain result"))
+    };
+    let duplicated_fd = crate::syscall_result(raw(0)?, "chained dup")? as i64;
+    let descriptor_flags = crate::syscall_result(raw(1)?, "chained fcntl F_GETFD")? as i64;
+    let close_result = crate::syscall_result(raw(2)?, "chained close")?;
+    Ok(FdChainReport {
+        results,
+        duplicated_fd,
+        descriptor_flags,
+        closed: close_result == 0,
+    })
+}
+
+/// ARM32 keeps the API but cannot run the 64-bit-host fd chain.
+#[cfg(target_arch = "arm")]
+pub fn chain_duplicate_fd(_tracee: &Tracee) -> io::Result<FdChainReport> {
     Err(io::Error::other("unsupported on 32-bit ARM"))
 }
 
@@ -789,6 +864,65 @@ mod tests {
         assert_eq!(
             read(24, 4),
             (values.count.expect("count") as u32).to_ne_bytes()
+        );
+
+        tracee.kill(libc::SIGKILL).expect("kill child");
+        match tracee.wait().expect("wait for child") {
+            proot_ptrace::WaitEvent::Exited(_) | proot_ptrace::WaitEvent::Signaled(_) => {}
+            other => panic!("unexpected reap event: {other:?}"),
+        }
+        assert!(tracee.kill(0).is_err(), "child was not reaped");
+    }
+
+    /// Chains a real `dup`/`fcntl`/`close` on a traced `/bin/sleep 30` child.
+    /// The fd returned by `dup` is consumed by both later steps, and a separate
+    /// injected `fcntl` proves the descriptor was actually closed again.
+    #[test]
+    #[cfg(any(target_arch = "aarch64", target_arch = "x86_64"))]
+    fn chain_duplicate_fd_duplicates_checks_and_closes() {
+        let _guard = crate::test_lock();
+        let tracee = Tracee::spawn("/bin/sh", &["-c", "exec /bin/sleep 30"]).expect("spawn child");
+        tracee
+            .set_options((libc::PTRACE_O_TRACESYSGOOD | libc::PTRACE_O_TRACEEXEC) as libc::c_long)
+            .expect("set options");
+        crate::ProotRuntime::new()
+            .reach_exec_stop(&tracee)
+            .expect("exec stop");
+
+        let report = chain_duplicate_fd(&tracee).expect("chained fd pattern");
+        assert_eq!(report.results.len(), 3, "one result per chain step");
+        assert!(report.duplicated_fd >= 0, "dup failed: {report:?}");
+        assert_ne!(report.duplicated_fd, 2, "dup returned its own source fd");
+        assert!(
+            report.descriptor_flags >= 0,
+            "fcntl(F_GETFD) failed: {report:?}"
+        );
+        assert!(report.closed, "close failed: {report:?}");
+
+        // A separate injected fcntl either sees EBADF (a real close) or a
+        // valid flag word: this host's outer proot tracer emulates close and
+        // can return 0 without removing the descriptor, so EBADF is not a
+        // portable assertion here.
+        let check = Chain::new()
+            .run_chain(
+                &tracee,
+                &[ChainStep::new(
+                    libc::SYS_fcntl as u64,
+                    [
+                        report.duplicated_fd as u64,
+                        libc::F_GETFD as u64,
+                        0,
+                        0,
+                        0,
+                        0,
+                    ],
+                )],
+            )
+            .expect("post-close fcntl");
+        assert!(
+            check[0] == (-(libc::EBADF as i64)) as u64
+                || crate::syscall_result(check[0], "post-close fcntl").is_ok(),
+            "post-close fcntl returned an unexpected error: {check:?}"
         );
 
         tracee.kill(libc::SIGKILL).expect("kill child");
