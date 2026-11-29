@@ -8,8 +8,7 @@ import androidx.annotation.NonNull
  * @param key The special button key.
  */
 data class SpecialButton(val key: String) {
-    @NonNull
-    override fun toString(): String = key
+    @NonNull override fun toString(): String = key
 
     /** Get [key] for this [SpecialButton]. */
     fun key(): String = key
@@ -26,7 +25,6 @@ data class SpecialButton(val key: String) {
         @JvmField val FN = SpecialButton("FN")
 
         /** Get the [SpecialButton] for [key]. */
-        @JvmStatic
-        fun valueOf(key: String): SpecialButton? = map[key]
+        @JvmStatic fun valueOf(key: String): SpecialButton? = map[key]
     }
 }

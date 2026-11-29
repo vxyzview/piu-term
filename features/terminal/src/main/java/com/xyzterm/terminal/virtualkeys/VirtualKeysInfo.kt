@@ -7,9 +7,9 @@ import org.json.JSONObject
 /**
  * Defines the info needed by [VirtualKeysView] to display the extra key views.
  *
- * The `propertiesInfo` passed to the constructors must be a JSON array of arrays. Each element is
- * a row of keys; each key is either a string naming the key or a JSON object with `key`, `macro`,
- * `display` and/or `popup` entries. See https://wiki.termux.com/wiki/Touch_Keyboard.
+ * The `propertiesInfo` passed to the constructors must be a JSON array of arrays. Each element is a row of keys; each
+ * key is either a string naming the key or a JSON object with `key`, `macro`, `display` and/or `popup` entries. See
+ * https://wiki.termux.com/wiki/Touch_Keyboard.
  */
 class VirtualKeysInfo private constructor(private val mButtons: Array<Array<VirtualKeyButton>>) {
 
@@ -38,10 +38,11 @@ class VirtualKeysInfo private constructor(private val mButtons: Array<Array<Virt
         ): Array<Array<VirtualKeyButton>> {
             // Convert String propertiesInfo to an array of arrays.
             val arr = JSONArray(propertiesInfo)
-            val matrix = Array(arr.length()) { i ->
-                val line = arr.getJSONArray(i)
-                Array(line.length()) { j -> line.get(j) }
-            }
+            val matrix =
+                Array(arr.length()) { i ->
+                    val line = arr.getJSONArray(i)
+                    Array(line.length()) { j -> line.get(j) }
+                }
 
             // Convert matrix to buttons.
             return Array(matrix.size) { i ->

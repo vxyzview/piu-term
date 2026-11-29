@@ -21,19 +21,24 @@ import com.termux.terminal.TerminalSession
 import com.termux.terminal.TextStyle
 
 /**
- * Android surface for a Rust-owned session: draws the published snapshot on a Canvas and
- * forwards touch/keyboard input to the session handle. It owns no terminal parsing.
+ * Android surface for a Rust-owned session: draws the published snapshot on a Canvas and forwards touch/keyboard input
+ * to the session handle. It owns no terminal parsing.
  */
-class TerminalView @JvmOverloads constructor(
+class TerminalView
+@JvmOverloads
+constructor(
     context: Context,
     attrs: AttributeSet? = null,
 ) : View(context, attrs) {
     var mEmulator: TerminalEmulator? = null
         private set
+
     var mTermSession: TerminalSession? = null
         private set
+
     val currentSession: TerminalSession?
         get() = mTermSession
+
     var selectedText: String? = null
         private set
 
@@ -190,7 +195,8 @@ class TerminalView @JvmOverloads constructor(
                 var end = start + 1
                 while (end < line.length && (styles.getOrNull(row * columns + end) ?: 0L) == style) end++
                 val effect = style and EFFECT_MASK
-                var foreground = decodeColor((style ushr 40) and COLOR_MASK, effect and TRUECOLOR_FOREGROUND != 0L, colors)
+                var foreground =
+                    decodeColor((style ushr 40) and COLOR_MASK, effect and TRUECOLOR_FOREGROUND != 0L, colors)
                 var cellBackground =
                     decodeColor((style ushr 16) and COLOR_MASK, effect and TRUECOLOR_BACKGROUND != 0L, colors)
                 if (effect and EFFECT_INVERSE != 0L) {
@@ -226,8 +232,7 @@ class TerminalView @JvmOverloads constructor(
             when (viewClient?.getTerminalCursorStyle() ?: TerminalEmulator.TERMINAL_CURSOR_STYLE_BLOCK) {
                 TerminalEmulator.TERMINAL_CURSOR_STYLE_UNDERLINE ->
                     canvas.drawRect(x, y + cellHeight - 2f, x + cellWidth, y + cellHeight, fillPaint)
-                TerminalEmulator.TERMINAL_CURSOR_STYLE_BAR ->
-                    canvas.drawRect(x, y, x + 2f, y + cellHeight, fillPaint)
+                TerminalEmulator.TERMINAL_CURSOR_STYLE_BAR -> canvas.drawRect(x, y, x + 2f, y + cellHeight, fillPaint)
                 else -> {
                     fillPaint.alpha = 90
                     canvas.drawRect(x, y, x + cellWidth, y + cellHeight, fillPaint)

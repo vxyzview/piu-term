@@ -1,8 +1,8 @@
 package com.termux.terminal
 
 /**
- * The visible screen handed to the old UI. The Rust core owns the VT parser and
- * the grid; these methods only read the plain snapshot text it publishes.
+ * The visible screen handed to the old UI. The Rust core owns the VT parser and the grid; these methods only read the
+ * plain snapshot text it publishes.
  */
 class TerminalScreen internal constructor() {
     internal var lines: List<String> = emptyList()
@@ -49,14 +49,16 @@ class TerminalScreen internal constructor() {
                 val line = lines[row]
                 val left = if (row == from) startColumn.coerceAtLeast(0) else 0
                 val right = if (row == to) endColumn else line.lastIndex + 1
-                if (line.isNotEmpty()) append(line.substring(left.coerceAtMost(line.length), right.coerceAtMost(line.length)))
+                if (line.isNotEmpty())
+                    append(line.substring(left.coerceAtMost(line.length), right.coerceAtMost(line.length)))
             }
         }
     }
 }
 
 /** Thin handle-side emulator: dimensions, palette and the latest Rust snapshot. */
-class TerminalEmulator internal constructor(
+class TerminalEmulator
+internal constructor(
     internal val sessionHandle: Long,
     columns: Int,
     rows: Int,
@@ -71,8 +73,10 @@ class TerminalEmulator internal constructor(
 
     var mColumns: Int = columns
         internal set
+
     var mRows: Int = rows
         internal set
+
     val mColors = TerminalColors()
 
     internal var cursorRow = 0

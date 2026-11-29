@@ -19,9 +19,7 @@ class ColorScheme internal constructor() {
                     else -> null
                 }
             if (index != null && index in 0..TextStyle.COLOR_INDEX_CURSOR) {
-                runCatching { Color.parseColor(properties.getProperty(key)) }
-                    .getOrNull()
-                    ?.let { colors[index] = it }
+                runCatching { Color.parseColor(properties.getProperty(key)) }.getOrNull()?.let { colors[index] = it }
             }
         }
     }

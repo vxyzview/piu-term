@@ -14,7 +14,8 @@ class VirtualKeysConstants {
     /* Multiple maps are available to quickly change the style of the keys. */
     object EXTRA_KEY_DISPLAY_MAPS {
         /** Keys are displayed in a natural looking way, like "→" for "RIGHT". */
-        @JvmField val CLASSIC_ARROWS_DISPLAY =
+        @JvmField
+        val CLASSIC_ARROWS_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("LEFT", "←") // U+2190 LEFTWARDS ARROW
@@ -24,7 +25,8 @@ class VirtualKeysConstants {
                 }
             }
 
-        @JvmField val WELL_KNOWN_CHARACTERS_DISPLAY =
+        @JvmField
+        val WELL_KNOWN_CHARACTERS_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("ENTER", "↲") // U+21B2 DOWNWARDS ARROW WITH TIP LEFTWARDS
@@ -37,7 +39,8 @@ class VirtualKeysConstants {
                 }
             }
 
-        @JvmField val LESS_KNOWN_CHARACTERS_DISPLAY =
+        @JvmField
+        val LESS_KNOWN_CHARACTERS_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("HOME", "⇱") // IEC 9995, U+21F1 NORTH WEST ARROW TO CORNER
@@ -47,7 +50,8 @@ class VirtualKeysConstants {
                 }
             }
 
-        @JvmField val ARROW_TRIANGLE_VARIATION_DISPLAY =
+        @JvmField
+        val ARROW_TRIANGLE_VARIATION_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("LEFT", "◀") // U+25C0 BLACK LEFT-POINTING TRIANGLE
@@ -57,7 +61,8 @@ class VirtualKeysConstants {
                 }
             }
 
-        @JvmField val NOT_KNOWN_ISO_CHARACTERS =
+        @JvmField
+        val NOT_KNOWN_ISO_CHARACTERS =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("CTRL", "⎈") // U+2388 HELM SYMBOL
@@ -66,7 +71,8 @@ class VirtualKeysConstants {
                 }
             }
 
-        @JvmField val NICER_LOOKING_DISPLAY =
+        @JvmField
+        val NICER_LOOKING_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("-", "―") // U+2015 HORIZONTAL BAR
@@ -74,7 +80,8 @@ class VirtualKeysConstants {
             }
 
         /** Full ISO. */
-        @JvmField val FULL_ISO_CHAR_DISPLAY =
+        @JvmField
+        val FULL_ISO_CHAR_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     putAll(CLASSIC_ARROWS_DISPLAY)
@@ -86,7 +93,8 @@ class VirtualKeysConstants {
             }
 
         /** Only arrows. */
-        @JvmField val ARROWS_ONLY_CHAR_DISPLAY =
+        @JvmField
+        val ARROWS_ONLY_CHAR_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     putAll(CLASSIC_ARROWS_DISPLAY)
@@ -95,7 +103,8 @@ class VirtualKeysConstants {
             }
 
         /** Classic symbols and less known symbols. */
-        @JvmField val LOTS_OF_ARROWS_CHAR_DISPLAY =
+        @JvmField
+        val LOTS_OF_ARROWS_CHAR_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     putAll(CLASSIC_ARROWS_DISPLAY)
@@ -106,7 +115,8 @@ class VirtualKeysConstants {
             }
 
         /** Some classic symbols everybody knows. */
-        @JvmField val DEFAULT_CHAR_DISPLAY =
+        @JvmField
+        val DEFAULT_CHAR_DISPLAY =
             object : VirtualKeyDisplayMap() {
                 init {
                     putAll(CLASSIC_ARROWS_DISPLAY)
@@ -119,7 +129,8 @@ class VirtualKeysConstants {
 
     companion object {
         /** Aliases for the keys. */
-        @JvmField val CONTROL_CHARS_ALIASES =
+        @JvmField
+        val CONTROL_CHARS_ALIASES =
             object : VirtualKeyDisplayMap() {
                 init {
                     put("ESCAPE", "ESC")
@@ -157,11 +168,12 @@ class VirtualKeysConstants {
             }
 
         /** Repetitive keys that can be passed to [VirtualKeysView.setRepetitiveKeys]. */
-        @JvmField var PRIMARY_REPETITIVE_KEYS: MutableList<String> =
-            mutableListOf("UP", "DOWN", "LEFT", "RIGHT", "BKSP", "DEL")
+        @JvmField
+        var PRIMARY_REPETITIVE_KEYS: MutableList<String> = mutableListOf("UP", "DOWN", "LEFT", "RIGHT", "BKSP", "DEL")
 
         /** [KeyEvent] key codes for common keys. */
-        @JvmField var PRIMARY_KEY_CODES_FOR_STRINGS: MutableMap<String, Int> =
+        @JvmField
+        var PRIMARY_KEY_CODES_FOR_STRINGS: MutableMap<String, Int> =
             HashMap<String, Int>().apply {
                 put("SPACE", KeyEvent.KEYCODE_SPACE)
                 put("ESC", KeyEvent.KEYCODE_ESCAPE)

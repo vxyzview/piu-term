@@ -25,8 +25,7 @@ class SpecialButtonState(private val mVirtualKeysView: VirtualKeysView) {
         isActive = value
         for (button in buttons) {
             button.setTextColor(
-                if (value) mVirtualKeysView.getButtonActiveTextColor()
-                else mVirtualKeysView.buttonTextColor,
+                if (value) mVirtualKeysView.getButtonActiveTextColor() else mVirtualKeysView.buttonTextColor,
             )
             // ponytail: also flip the background so an armed modifier (Ctrl/Alt/Fn) reads
             // as a filled key, not just a faint text-color shift — the original walk only

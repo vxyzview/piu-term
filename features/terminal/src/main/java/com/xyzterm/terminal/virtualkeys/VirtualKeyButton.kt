@@ -3,7 +3,9 @@ package com.xyzterm.terminal.virtualkeys
 import org.json.JSONException
 import org.json.JSONObject
 
-class VirtualKeyButton @Throws(JSONException::class) constructor(
+class VirtualKeyButton
+@Throws(JSONException::class)
+constructor(
     config: JSONObject,
     popup: VirtualKeyButton?,
     extraKeyDisplayMap: VirtualKeysConstants.VirtualKeyDisplayMap,
@@ -53,8 +55,7 @@ class VirtualKeyButton @Throws(JSONException::class) constructor(
 
         key = keys.joinToString(" ")
         display =
-            getStringFromJson(config, KEY_DISPLAY_NAME)
-                ?: keys.joinToString(" ") { extraKeyDisplayMap.get(it, it) }
+            getStringFromJson(config, KEY_DISPLAY_NAME) ?: keys.joinToString(" ") { extraKeyDisplayMap.get(it, it) }
     }
 
     fun getStringFromJson(config: JSONObject, key: String): String? =
