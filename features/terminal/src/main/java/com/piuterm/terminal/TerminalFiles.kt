@@ -43,10 +43,13 @@ fun setupAssetFile(fileName: String) {
 
     with(localBinDir().child(fileName)) {
         parentFile?.mkdir()
-        if (!exists() || readText() != assetContent) {
+        val rewritten = !exists() || readText() != assetContent
+        if (rewritten) {
             createFileIfNot()
             writeText(assetContent)
-            runCatching { setExecutable(true) }.onFailure { it.printStackTrace() }
         }
+        // An existing file with unchanged content may still have lost its exec
+        // bit (backup restore, APK update), which breaks `sh -c <script>`.
+        if (!canExecute()) runCatching { setExecutable(true) }.onFailure { it.printStackTrace() }
     }
 }
