@@ -33,8 +33,7 @@ internal object NativeBridge {
         rows: Int,
     ): Long = createSessionMethod.invoke(null, shell, command, cwd, columns, rows) as Long
 
-    fun createSession(shell: String, columns: Int, rows: Int): Long =
-        createSession(shell, "", "", columns, rows)
+    fun createSession(shell: String, columns: Int, rows: Int): Long = createSession(shell, "", "", columns, rows)
 
     fun writeInput(handle: Long, data: ByteArray): Boolean = writeInputMethod.invoke(null, handle, data) as Boolean
 

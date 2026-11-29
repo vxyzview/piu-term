@@ -128,8 +128,8 @@ object PiuTermNative {
     @JvmStatic external fun getTerminalSnapshot(handle: Long): String?
 
     /**
-     * JSON with `row`, `col`, `title`, `screen` and `styles`. Session snapshots also carry `transcript` (at most
-     * 64 KiB, newest output kept), `scrollbackRows` actually included, `cwd` and `exitCode`; absent values are null.
+     * JSON with `row`, `col`, `title`, `screen` and `styles`. Session snapshots also carry `transcript` (at most 64
+     * KiB, newest output kept), `scrollbackRows` actually included, `cwd` and `exitCode`; absent values are null.
      */
     @JvmStatic external fun sessionSnapshot(handle: Long): String?
 
