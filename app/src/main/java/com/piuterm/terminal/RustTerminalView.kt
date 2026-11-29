@@ -138,25 +138,23 @@ private data class TerminalSnapshot(
     val styles: LongArray,
 )
 
-private fun parseSnapshot(json: String): TerminalSnapshot? =
-    runCatching {
-        val obj = JSONObject(json)
-        TerminalSnapshot(
-            row = obj.optInt("row"),
-            col = obj.optInt("col"),
-            title = obj.optString("title"),
-            screen = obj.optString("screen"),
-            styles =
-                obj.optJSONArray("styles")?.let { array ->
-                    LongArray(array.length()) { index -> array.optLong(index) }
-                } ?: LongArray(0),
-        )
-    }
-        .getOrNull()
+private fun parseSnapshot(json: String): TerminalSnapshot? = runCatching {
+    val obj = JSONObject(json)
+    TerminalSnapshot(
+        row = obj.optInt("row"),
+        col = obj.optInt("col"),
+        title = obj.optString("title"),
+        screen = obj.optString("screen"),
+        styles =
+            obj.optJSONArray("styles")?.let { array -> LongArray(array.length()) { index -> array.optLong(index) } }
+                ?: LongArray(0),
+    )
+}
+    .getOrNull()
 
 /**
- * Renders a Rust-owned terminal session. Kotlin only draws snapshots and forwards input bytes; the VT parser, grid
- * and PTY live in Rust.
+ * Renders a Rust-owned terminal session. Kotlin only draws snapshots and forwards input bytes; the VT parser, grid and
+ * PTY live in Rust.
  */
 @Composable
 fun RustTerminalView(
@@ -228,8 +226,7 @@ fun RustTerminalView(
     Box(modifier.fillMaxSize()) {
         Canvas(
             modifier =
-                Modifier
-                    .fillMaxSize()
+                Modifier.fillMaxSize()
                     .onSizeChanged { canvasSize = it }
                     .pointerInput(Unit) { detectTapGestures { focusRequester.requestFocus() } }
                     .pointerInput(snapshot.screen, cellHeight) {
@@ -277,8 +274,7 @@ fun RustTerminalView(
                     if (paint.effect and EFFECT_HIDDEN == 0L) {
                         val decoration =
                             when {
-                                paint.effect and EFFECT_UNDERLINE != 0L &&
-                                    paint.effect and EFFECT_STRIKE != 0L ->
+                                paint.effect and EFFECT_UNDERLINE != 0L && paint.effect and EFFECT_STRIKE != 0L ->
                                     TextDecoration.Underline + TextDecoration.LineThrough
                                 paint.effect and EFFECT_UNDERLINE != 0L -> TextDecoration.Underline
                                 paint.effect and EFFECT_STRIKE != 0L -> TextDecoration.LineThrough
@@ -327,56 +323,53 @@ fun RustTerminalView(
                 }
             },
             modifier =
-                Modifier
-                    .size(1.dp)
-                    .alpha(0f)
-                    .focusRequester(focusRequester)
-                    .onKeyEvent { event ->
-                        if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
-                        val code = event.nativeKeyEvent.keyCode
-                        var mode = 0
-                        if (event.nativeKeyEvent.isShiftPressed) mode = mode or (1 shl 29)
-                        if (event.nativeKeyEvent.isAltPressed) mode = mode or Int.MIN_VALUE
-                        if (event.nativeKeyEvent.isCtrlPressed) mode = mode or (1 shl 30)
-                        if (event.nativeKeyEvent.metaState and KeyEvent.META_NUM_LOCK_ON != 0) {
-                            mode = mode or (1 shl 28)
-                        }
-                        // shortcut: cursor/keypad application modes are not in the snapshot; normal-mode sequences only.
-                        val special =
-                            when (code) {
-                                KeyEvent.KEYCODE_DPAD_UP,
-                                KeyEvent.KEYCODE_DPAD_DOWN,
-                                KeyEvent.KEYCODE_DPAD_LEFT,
-                                KeyEvent.KEYCODE_DPAD_RIGHT,
-                                KeyEvent.KEYCODE_MOVE_HOME,
-                                KeyEvent.KEYCODE_MOVE_END,
-                                KeyEvent.KEYCODE_TAB,
-                                KeyEvent.KEYCODE_ENTER,
-                                KeyEvent.KEYCODE_DEL,
-                                KeyEvent.KEYCODE_FORWARD_DEL,
-                                KeyEvent.KEYCODE_ESCAPE,
-                                KeyEvent.KEYCODE_PAGE_UP,
-                                KeyEvent.KEYCODE_PAGE_DOWN,
-                                in KeyEvent.KEYCODE_F1..KeyEvent.KEYCODE_F12 -> true
+                Modifier.size(1.dp).alpha(0f).focusRequester(focusRequester).onKeyEvent { event ->
+                    if (event.type != KeyEventType.KeyDown) return@onKeyEvent false
+                    val code = event.nativeKeyEvent.keyCode
+                    var mode = 0
+                    if (event.nativeKeyEvent.isShiftPressed) mode = mode or (1 shl 29)
+                    if (event.nativeKeyEvent.isAltPressed) mode = mode or Int.MIN_VALUE
+                    if (event.nativeKeyEvent.isCtrlPressed) mode = mode or (1 shl 30)
+                    if (event.nativeKeyEvent.metaState and KeyEvent.META_NUM_LOCK_ON != 0) {
+                        mode = mode or (1 shl 28)
+                    }
+                    // shortcut: cursor/keypad application modes are not in the snapshot; normal-mode sequences only.
+                    val special =
+                        when (code) {
+                            KeyEvent.KEYCODE_DPAD_UP,
+                            KeyEvent.KEYCODE_DPAD_DOWN,
+                            KeyEvent.KEYCODE_DPAD_LEFT,
+                            KeyEvent.KEYCODE_DPAD_RIGHT,
+                            KeyEvent.KEYCODE_MOVE_HOME,
+                            KeyEvent.KEYCODE_MOVE_END,
+                            KeyEvent.KEYCODE_TAB,
+                            KeyEvent.KEYCODE_ENTER,
+                            KeyEvent.KEYCODE_DEL,
+                            KeyEvent.KEYCODE_FORWARD_DEL,
+                            KeyEvent.KEYCODE_ESCAPE,
+                            KeyEvent.KEYCODE_PAGE_UP,
+                            KeyEvent.KEYCODE_PAGE_DOWN,
+                            in KeyEvent.KEYCODE_F1..KeyEvent.KEYCODE_F12 -> true
 
-                                else -> false
-                            }
-                        if (special) {
-                            val sequence = PiuTermNative.keyCode(code, mode, false, false)
-                            if (!sequence.isNullOrEmpty()) {
-                                send(sequence)
-                                return@onKeyEvent true
-                            }
+                            else -> false
                         }
-                        if (event.nativeKeyEvent.isCtrlPressed &&
-                            !event.nativeKeyEvent.isAltPressed &&
-                            code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z
-                        ) {
-                            send((code - KeyEvent.KEYCODE_A + 1).toChar().toString())
+                    if (special) {
+                        val sequence = PiuTermNative.keyCode(code, mode, false, false)
+                        if (!sequence.isNullOrEmpty()) {
+                            send(sequence)
                             return@onKeyEvent true
                         }
-                        false
-                    },
+                    }
+                    if (
+                        event.nativeKeyEvent.isCtrlPressed &&
+                            !event.nativeKeyEvent.isAltPressed &&
+                            code in KeyEvent.KEYCODE_A..KeyEvent.KEYCODE_Z
+                    ) {
+                        send((code - KeyEvent.KEYCODE_A + 1).toChar().toString())
+                        return@onKeyEvent true
+                    }
+                    false
+                },
             textStyle = TextStyle(color = Color.Transparent),
             cursorBrush = SolidColor(Color.Transparent),
         )

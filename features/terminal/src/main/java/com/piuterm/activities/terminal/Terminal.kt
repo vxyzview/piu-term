@@ -67,8 +67,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.lifecycle.lifecycleScope
-import com.termux.terminal.TerminalSession
-import com.termux.view.TerminalView
 import com.piuterm.UpdateManager
 import com.piuterm.commands.ActionContext
 import com.piuterm.commands.KeyCombination
@@ -109,6 +107,8 @@ import com.piuterm.theme.warningSurface
 import com.piuterm.utils.AppDialogHost
 import com.piuterm.utils.dialogRes
 import com.piuterm.utils.formatFileSize
+import com.termux.terminal.TerminalSession
+import com.termux.view.TerminalView
 import java.io.File
 import java.lang.ref.WeakReference
 import kotlinx.coroutines.DelicateCoroutinesApi

@@ -15,7 +15,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
-import com.termux.terminal.TerminalEmulator
 import com.piuterm.DefaultScope
 import com.piuterm.DocumentProvider
 import com.piuterm.activities.settings.SettingsActivity
@@ -54,6 +53,7 @@ import com.piuterm.utils.dialogRes
 import com.piuterm.utils.dpToPx
 import com.piuterm.utils.getTempDir
 import com.piuterm.utils.toast
+import com.termux.terminal.TerminalEmulator
 import java.io.File
 import java.io.FileOutputStream
 import kotlinx.coroutines.CancellationException

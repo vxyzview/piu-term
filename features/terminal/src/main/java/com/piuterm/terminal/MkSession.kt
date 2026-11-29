@@ -2,9 +2,6 @@ package com.piuterm.terminal
 
 import android.app.Activity
 import android.content.Context
-import com.termux.terminal.TerminalEmulator
-import com.termux.terminal.TerminalSession
-import com.termux.terminal.TerminalSessionClient
 import com.piuterm.exec.SandboxEnv
 import com.piuterm.exec.pendingCommand
 import com.piuterm.file.child
@@ -13,6 +10,9 @@ import com.piuterm.file.localBinDir
 import com.piuterm.file.localDir
 import com.piuterm.file.sandboxHomeDir
 import com.piuterm.settings.Settings
+import com.termux.terminal.TerminalEmulator
+import com.termux.terminal.TerminalSession
+import com.termux.terminal.TerminalSessionClient
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
