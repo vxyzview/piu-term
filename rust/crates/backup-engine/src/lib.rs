@@ -2,8 +2,9 @@
 //! encrypted with AES-256-GCM; the key is PBKDF2-HMAC-SHA256 of a passphrase.
 
 use std::fs::{self, File};
-use std::io::{Cursor, Read};
-use std::path::Path;
+use std::io::{BufWriter, Cursor, Read, Write};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 
 use aes_gcm::aead::{Aead, KeyInit, Payload};
 use aes_gcm::{Aes256Gcm, Nonce};
@@ -12,11 +13,16 @@ use sha2::Sha256;
 
 const MAGIC_V1: &[u8; 7] = b"XYZBAK1";
 const MAGIC_V2: &[u8; 7] = b"XYZBAK2";
+const MAGIC_V3: &[u8; 7] = b"XYZBAK3";
 const SALT_LEN: usize = 16;
 const NONCE_LEN: usize = 12;
-// V1 archives shipped with 100k rounds; only new V2 archives use 600k.
+// V1 archives shipped with 100k rounds; V2/V3 use 600k.
 const ROUNDS_V1: u32 = 100_000;
 const ROUNDS_V2: u32 = 600_000;
+// V3 encrypts the gzip stream in independent records so a full rootfs backup
+// never has to be held in memory.
+const CHUNK_SIZE: usize = 1024 * 1024;
+static TEMP_SEQ: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BackupError {
@@ -47,8 +53,29 @@ fn derive_key(passphrase: &[u8], salt: &[u8], rounds: u32) -> [u8; 32] {
     key
 }
 
-fn compress(source: &Path) -> Result<Vec<u8>, BackupError> {
-    let mut encoder = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
+fn temp_path(label: &str) -> PathBuf {
+    let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
+    std::env::temp_dir().join(format!(
+        "piuterm-backup-{}-{seq}-{label}",
+        std::process::id()
+    ))
+}
+
+/// Per-record nonce: unique for each chunk under the same random base nonce.
+fn chunk_nonce(base: &[u8], index: u32) -> [u8; NONCE_LEN] {
+    let mut nonce = [0u8; NONCE_LEN];
+    nonce.copy_from_slice(&base[..NONCE_LEN]);
+    for (offset, byte) in index.to_le_bytes().iter().enumerate() {
+        nonce[NONCE_LEN - 4 + offset] ^= byte;
+    }
+    nonce
+}
+
+fn compress_to_file(source: &Path, destination: &Path) -> Result<(), BackupError> {
+    let mut encoder = flate2::write::GzEncoder::new(
+        File::create(destination).map_err(|_| BackupError::IoFailed)?,
+        flate2::Compression::default(),
+    );
     {
         let mut builder = tar::Builder::new(&mut encoder);
         builder.follow_symlinks(false);
@@ -57,35 +84,69 @@ fn compress(source: &Path) -> Result<Vec<u8>, BackupError> {
             .map_err(|_| BackupError::IoFailed)?;
         builder.finish().map_err(|_| BackupError::IoFailed)?;
     }
-    encoder.finish().map_err(|_| BackupError::IoFailed)
+    encoder.finish().map_err(|_| BackupError::IoFailed)?;
+    Ok(())
 }
 
 /// Creates an encrypted backup of `source` at `destination`.
+///
+/// V3 streams the gzip-tar through bounded AES-GCM records; the plaintext is
+/// staged in a temp file, so memory use does not grow with the rootfs size.
 pub fn create_backup(
     source: &Path,
     destination: &Path,
     passphrase: &[u8],
 ) -> Result<(), BackupError> {
     let salt = random_bytes(SALT_LEN)?;
-    let nonce = random_bytes(NONCE_LEN)?;
-    let cipher = Aes256Gcm::new_from_slice(&derive_key(passphrase, &salt, ROUNDS_V2))
-        .map_err(|_| BackupError::BadArchive)?;
-    let ciphertext = cipher
-        .encrypt(
-            Nonce::from_slice(&nonce),
-            Payload {
-                msg: &compress(source)?,
-                aad: MAGIC_V2,
-            },
-        )
-        .map_err(|_| BackupError::BadArchive)?;
-    let mut output =
-        Vec::with_capacity(MAGIC_V2.len() + salt.len() + nonce.len() + ciphertext.len());
-    output.extend_from_slice(MAGIC_V2);
-    output.extend_from_slice(&salt);
-    output.extend_from_slice(&nonce);
-    output.extend_from_slice(&ciphertext);
-    fs::write(destination, output).map_err(|_| BackupError::IoFailed)
+    let base = random_bytes(NONCE_LEN)?;
+    let plain = temp_path("plain");
+    compress_to_file(source, &plain)?;
+    let result = (|| {
+        let mut input = File::open(&plain).map_err(|_| BackupError::IoFailed)?;
+        let mut output =
+            BufWriter::new(File::create(destination).map_err(|_| BackupError::IoFailed)?);
+        output
+            .write_all(MAGIC_V3)
+            .map_err(|_| BackupError::IoFailed)?;
+        output.write_all(&salt).map_err(|_| BackupError::IoFailed)?;
+        output.write_all(&base).map_err(|_| BackupError::IoFailed)?;
+        let cipher = Aes256Gcm::new_from_slice(&derive_key(passphrase, &salt, ROUNDS_V2))
+            .map_err(|_| BackupError::BadArchive)?;
+        let mut buffer = vec![0u8; CHUNK_SIZE];
+        let mut index = 0u32;
+        loop {
+            let read = input.read(&mut buffer).map_err(|_| BackupError::IoFailed)?;
+            if read == 0 {
+                break;
+            }
+            let nonce = chunk_nonce(&base, index);
+            let ciphertext = cipher
+                .encrypt(
+                    Nonce::from_slice(&nonce),
+                    Payload {
+                        msg: &buffer[..read],
+                        aad: MAGIC_V3,
+                    },
+                )
+                .map_err(|_| BackupError::BadArchive)?;
+            output
+                .write_all(&(ciphertext.len() as u32).to_le_bytes())
+                .map_err(|_| BackupError::IoFailed)?;
+            output
+                .write_all(&nonce)
+                .map_err(|_| BackupError::IoFailed)?;
+            output
+                .write_all(&ciphertext)
+                .map_err(|_| BackupError::IoFailed)?;
+            index = index.checked_add(1).ok_or(BackupError::BadArchive)?;
+        }
+        output
+            .write_all(&0u32.to_le_bytes())
+            .map_err(|_| BackupError::IoFailed)?;
+        output.flush().map_err(|_| BackupError::IoFailed)
+    })();
+    let _ = fs::remove_file(&plain);
+    result
 }
 
 /// Restores an encrypted backup into `destination`.
@@ -94,7 +155,16 @@ pub fn restore_backup(
     destination: &Path,
     passphrase: &[u8],
 ) -> Result<(), BackupError> {
-    let input = fs::read(archive).map_err(|_| BackupError::IoFailed)?;
+    let mut file = File::open(archive).map_err(|_| BackupError::IoFailed)?;
+    let mut magic = [0u8; 7];
+    file.read_exact(&mut magic)
+        .map_err(|_| BackupError::BadArchive)?;
+    if &magic == MAGIC_V3 {
+        return restore_v3(file, destination, passphrase);
+    }
+    let mut input = magic.to_vec();
+    file.read_to_end(&mut input)
+        .map_err(|_| BackupError::IoFailed)?;
     let (magic, rounds) = if input.starts_with(MAGIC_V2) {
         (MAGIC_V2.as_slice(), ROUNDS_V2)
     } else if input.starts_with(MAGIC_V1) {
@@ -125,10 +195,85 @@ pub fn restore_backup(
         .map_err(|_| BackupError::IoFailed)
 }
 
+fn restore_v3(mut file: File, destination: &Path, passphrase: &[u8]) -> Result<(), BackupError> {
+    let mut salt = [0u8; SALT_LEN];
+    let mut base = [0u8; NONCE_LEN];
+    file.read_exact(&mut salt)
+        .map_err(|_| BackupError::BadArchive)?;
+    file.read_exact(&mut base)
+        .map_err(|_| BackupError::BadArchive)?;
+    let cipher = Aes256Gcm::new_from_slice(&derive_key(passphrase, &salt, ROUNDS_V2))
+        .map_err(|_| BackupError::BadArchive)?;
+    let plain = temp_path("restore");
+    let result = (|| {
+        let mut output = BufWriter::new(File::create(&plain).map_err(|_| BackupError::IoFailed)?);
+        let mut index = 0u32;
+        'records: loop {
+            let mut length = [0u8; 4];
+            let mut filled = 0;
+            while filled < 4 {
+                match file.read(&mut length[filled..]) {
+                    Ok(0) if filled == 0 => break 'records,
+                    Ok(0) => return Err(BackupError::BadArchive),
+                    Ok(read) => filled += read,
+                    Err(_) => return Err(BackupError::BadArchive),
+                }
+            }
+            let length = u32::from_le_bytes(length) as usize;
+            if length == 0 {
+                break;
+            }
+            if length > CHUNK_SIZE + 64 {
+                return Err(BackupError::BadArchive);
+            }
+            let mut nonce = [0u8; NONCE_LEN];
+            file.read_exact(&mut nonce)
+                .map_err(|_| BackupError::BadArchive)?;
+            if nonce != chunk_nonce(&base, index) {
+                return Err(BackupError::BadArchive);
+            }
+            let mut ciphertext = vec![0u8; length];
+            file.read_exact(&mut ciphertext)
+                .map_err(|_| BackupError::BadArchive)?;
+            let plaintext = cipher
+                .decrypt(
+                    Nonce::from_slice(&nonce),
+                    Payload {
+                        msg: &ciphertext,
+                        aad: MAGIC_V3,
+                    },
+                )
+                .map_err(|_| BackupError::WrongPassphrase)?;
+            output
+                .write_all(&plaintext)
+                .map_err(|_| BackupError::IoFailed)?;
+            index = index.checked_add(1).ok_or(BackupError::BadArchive)?;
+        }
+        output.flush().map_err(|_| BackupError::IoFailed)?;
+        drop(output);
+        let mut archive = tar::Archive::new(flate2::read::GzDecoder::new(
+            File::open(&plain).map_err(|_| BackupError::IoFailed)?,
+        ));
+        archive
+            .unpack(destination)
+            .map_err(|_| BackupError::IoFailed)
+    })();
+    let _ = fs::remove_file(&plain);
+    result
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::os::unix::fs::symlink;
+
+    fn compress_to_vec(source: &Path) -> Result<Vec<u8>, BackupError> {
+        let path = temp_path("test-compress");
+        compress_to_file(source, &path)?;
+        let bytes = fs::read(&path).map_err(|_| BackupError::IoFailed);
+        let _ = fs::remove_file(&path);
+        bytes
+    }
 
     fn fixture(name: &str) -> std::path::PathBuf {
         let dir =
@@ -184,7 +329,7 @@ mod tests {
             .encrypt(
                 Nonce::from_slice(&nonce),
                 Payload {
-                    msg: &compress(&dir.join("home")).expect("compress"),
+                    msg: &compress_to_vec(&dir.join("home")).expect("compress"),
                     aad: MAGIC_V1,
                 },
             )
@@ -199,6 +344,25 @@ mod tests {
         assert_eq!(
             fs::read(restored.join("note.txt")).expect("restored file"),
             b"hello piuterm"
+        );
+        let _ = fs::remove_dir_all(&dir);
+        let _ = fs::remove_file(&archive);
+    }
+
+    #[test]
+    fn v3_spans_multiple_chunks() {
+        let dir = fixture("chunked");
+        let payload: Vec<u8> = (0..CHUNK_SIZE + 4096).map(|i| (i % 251) as u8).collect();
+        fs::write(dir.join("home/big.bin"), &payload).expect("large fixture");
+        let archive = dir.with_extension("v3.bak");
+        create_backup(&dir.join("home"), &archive, b"secret").expect("backup");
+        let header = fs::metadata(&archive).expect("archive size").len() as usize;
+        assert!(header > MAGIC_V3.len() + SALT_LEN + NONCE_LEN + 12);
+        let restored = dir.join("restored");
+        restore_backup(&archive, &restored, b"secret").expect("restore");
+        assert_eq!(
+            fs::read(restored.join("big.bin")).expect("restored file"),
+            payload
         );
         let _ = fs::remove_dir_all(&dir);
         let _ = fs::remove_file(&archive);

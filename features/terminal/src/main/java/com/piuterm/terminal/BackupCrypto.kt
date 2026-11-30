@@ -22,9 +22,10 @@ internal object BackupCrypto {
     private const val MAGIC = "PIUTERM_ENC1"
     // V2 records the iteration count so archives made with the old 120k setting stay readable.
     private const val MAGIC_V2 = "PIUTERM_ENC2"
-    // Native engine magics (V1 = 100k rounds, V2 = 600k); detected here so the settings UI needs no format knowledge.
+    // Native engine magics (V1 = 100k rounds, V2/V3 = 600k); V3 streams in chunks. Detected here so the settings UI needs no format knowledge.
     private const val NATIVE_MAGIC_V1 = "XYZBAK1"
     private const val NATIVE_MAGIC_V2 = "XYZBAK2"
+    private const val NATIVE_MAGIC_V3 = "XYZBAK3"
     private const val SALT_BYTES = 16
     private const val IV_BYTES = 12
     private const val ITERATIONS = 120_000
@@ -38,7 +39,8 @@ internal object BackupCrypto {
                 it.contentEquals(MAGIC.toByteArray()) ||
                     it.contentEquals(MAGIC_V2.toByteArray()) ||
                     it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
-                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
+                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray()) ||
+                    it.contentEquals(NATIVE_MAGIC_V3.toByteArray())
             } == true
         }
     }
@@ -47,7 +49,9 @@ internal object BackupCrypto {
     fun isNativeEncrypted(file: File): Boolean = runCatching {
         file.inputStream().use { input ->
             readExact(input, NATIVE_MAGIC_V1.length)?.let {
-                it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) || it.contentEquals(NATIVE_MAGIC_V2.toByteArray())
+                it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
+                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray()) ||
+                    it.contentEquals(NATIVE_MAGIC_V3.toByteArray())
             } == true
         }
     }
