@@ -22,7 +22,8 @@ internal object BackupCrypto {
     private const val MAGIC = "PIUTERM_ENC1"
     // V2 records the iteration count so archives made with the old 120k setting stay readable.
     private const val MAGIC_V2 = "PIUTERM_ENC2"
-    // Native engine magics (V1 = 100k rounds, V2/V3 = 600k); V3 streams in chunks. Detected here so the settings UI needs no format knowledge.
+    // Native engine magics (V1 = 100k rounds, V2/V3 = 600k); V3 streams in chunks. Detected here so the settings UI
+    // needs no format knowledge.
     private const val NATIVE_MAGIC_V1 = "XYZBAK1"
     private const val NATIVE_MAGIC_V2 = "XYZBAK2"
     private const val NATIVE_MAGIC_V3 = "XYZBAK3"
