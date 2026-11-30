@@ -53,10 +53,12 @@ fn derive_key(passphrase: &[u8], salt: &[u8], rounds: u32) -> [u8; 32] {
     key
 }
 
-fn temp_path(label: &str) -> PathBuf {
+/// Stage next to the destination: app-private data is writable, while
+/// `std::env::temp_dir()` is not guaranteed to be on Android.
+fn temp_path(base: &Path, label: &str) -> PathBuf {
     let seq = TEMP_SEQ.fetch_add(1, Ordering::Relaxed);
-    std::env::temp_dir().join(format!(
-        "piuterm-backup-{}-{seq}-{label}",
+    base.join(format!(
+        ".piuterm-backup-{}-{seq}-{label}",
         std::process::id()
     ))
 }
@@ -99,7 +101,7 @@ pub fn create_backup(
 ) -> Result<(), BackupError> {
     let salt = random_bytes(SALT_LEN)?;
     let base = random_bytes(NONCE_LEN)?;
-    let plain = temp_path("plain");
+    let plain = temp_path(destination.parent().unwrap_or(Path::new(".")), "plain");
     compress_to_file(source, &plain)?;
     let result = (|| {
         let mut input = File::open(&plain).map_err(|_| BackupError::IoFailed)?;
@@ -204,7 +206,7 @@ fn restore_v3(mut file: File, destination: &Path, passphrase: &[u8]) -> Result<(
         .map_err(|_| BackupError::BadArchive)?;
     let cipher = Aes256Gcm::new_from_slice(&derive_key(passphrase, &salt, ROUNDS_V2))
         .map_err(|_| BackupError::BadArchive)?;
-    let plain = temp_path("restore");
+    let plain = temp_path(destination.parent().unwrap_or(Path::new(".")), "restore");
     let result = (|| {
         let mut output = BufWriter::new(File::create(&plain).map_err(|_| BackupError::IoFailed)?);
         let mut index = 0u32;
@@ -268,7 +270,7 @@ mod tests {
     use std::os::unix::fs::symlink;
 
     fn compress_to_vec(source: &Path) -> Result<Vec<u8>, BackupError> {
-        let path = temp_path("test-compress");
+        let path = temp_path(Path::new("/tmp"), "test-compress");
         compress_to_file(source, &path)?;
         let bytes = fs::read(&path).map_err(|_| BackupError::IoFailed);
         let _ = fs::remove_file(&path);
