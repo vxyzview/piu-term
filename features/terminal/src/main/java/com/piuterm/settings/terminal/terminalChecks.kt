@@ -33,8 +33,7 @@ inline fun terminalChecks(): SnapshotStateList<Check> {
             Check(
                 label = checkProot,
                 run = { printLog ->
-                    val nativeRuntime =
-                        File(application!!.applicationInfo.nativeLibraryDir, "libpiuterm.so")
+                    val nativeRuntime = File(application!!.applicationInfo.nativeLibraryDir, "libpiuterm.so")
 
                     printLog("Native runtime exists: ${nativeRuntime.exists()}")
                     printLog("Guest rootfs runtime: unavailable (Rust engine in progress)")
