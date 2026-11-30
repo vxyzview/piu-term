@@ -34,18 +34,17 @@ internal object BackupCrypto {
     private const val KEY_BITS = 256
     private const val TAG_BITS = 128
 
-    fun isEncrypted(file: File): Boolean = runCatching {
-        file.inputStream().use { input ->
-            readExact(input, MAGIC.length)?.let {
-                it.contentEquals(MAGIC.toByteArray()) ||
-                    it.contentEquals(MAGIC_V2.toByteArray()) ||
-                    it.contentEquals(NATIVE_MAGIC_V1.toByteArray()) ||
-                    it.contentEquals(NATIVE_MAGIC_V2.toByteArray()) ||
-                    it.contentEquals(NATIVE_MAGIC_V3.toByteArray())
-            } == true
-        }
-    }
-        .getOrDefault(false)
+    /** Native magics are 7 bytes, legacy ones 12: check each at its own length. */
+    fun isEncrypted(file: File): Boolean =
+        isNativeEncrypted(file) ||
+            runCatching {
+                file.inputStream().use { input ->
+                    readExact(input, MAGIC.length)?.let {
+                        it.contentEquals(MAGIC.toByteArray()) || it.contentEquals(MAGIC_V2.toByteArray())
+                    } == true
+                }
+            }
+                .getOrDefault(false)
 
     fun isNativeEncrypted(file: File): Boolean = runCatching {
         file.inputStream().use { input ->

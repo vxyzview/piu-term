@@ -28,6 +28,22 @@ class BackupCryptoTest {
     }
 
     @Test
+    fun native_backups_are_detected_as_encrypted() {
+        val dir =
+            File.createTempFile("backup-native-", "").apply {
+                delete()
+                mkdirs()
+            }
+        for (magic in listOf("XYZBAK1", "XYZBAK2", "XYZBAK3")) {
+            val file = File(dir, magic)
+            file.writeBytes(magic.toByteArray() + ByteArray(32))
+            assertTrue(BackupCrypto.isEncrypted(file))
+            assertTrue(BackupCrypto.isNativeEncrypted(file))
+        }
+        dir.deleteRecursively()
+    }
+
+    @Test
     fun legacy_120k_backup_is_still_readable() {
         val dir =
             File.createTempFile("backup-legacy-", "").apply {
