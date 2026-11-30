@@ -136,10 +136,28 @@ jobs:
             unzip -p "$apk" classes.dex > "$dex"
             "$DEXDUMP" -d "$dex" > "$dump"
             grep -F 'Lcom/piuterm/bridge/PiuTermNative;' "$dump" > /dev/null
-            awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' "$dump" | grep -F 'createSessionWithCommand' > /dev/null
+            bridge=$(awk '/Class descriptor.*PiuTermNative/,/source_file_idx/' "$dump")
+            for method in createSessionWithCommand writeInput readOutput closeSession \
+                          sessionSnapshot keyCode createBackup restoreBackup \
+                          installRootfs isRootfsInstalled verifyRootfs; do
+              echo "$bridge" | grep -F "'$method'" > /dev/null || {
+                echo "MISSING PiuTermNative method: $method"
+                exit 1
+              }
+            done
+            render=$(awk '/Class descriptor.*piuterm\/render\/RenderNative/,/source_file_idx/' "$dump")
+            for method in createRenderSurface destroyRenderSurface resizeRenderSurface \
+                          setRenderConfiguration getRenderBackend requestRender \
+                          getRenderStatistics setFontConfiguration setTerminalTheme \
+                          onRenderLifecycleChanged; do
+              echo "$render" | grep -F "'$method'" > /dev/null || {
+                echo "MISSING RenderNative method: $method"
+                exit 1
+              }
+            done
             rm -f "$dex" "$dump"
           done
-          echo "JNI bridge methods present in all release dex files"
+          echo "All reflective and render JNI methods present in release dex files"
 
       - name: Extract version
         id: version
