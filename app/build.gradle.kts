@@ -20,8 +20,8 @@ android {
         targetSdk = 37
 
         // versioning
-        versionCode = 6
-        versionName = "0.0.6"
+        versionCode = 7
+        versionName = "0.0.7"
         vectorDrawables { useSupportLibrary = true }
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -38,12 +38,12 @@ android {
     productFlavors {
         create("arm") {
             dimension = "abi"
-            versionCode = 6
+            versionCode = 7
             ndk { abiFilters += "armeabi-v7a" }
         }
         create("arm64") {
             dimension = "abi"
-            versionCode = 6
+            versionCode = 7
             ndk { abiFilters += "arm64-v8a" }
         }
         // Test-only emulator variant. Opt in with -PemulatorSmoke=true so the
