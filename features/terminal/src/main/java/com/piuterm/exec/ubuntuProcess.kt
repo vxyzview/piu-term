@@ -100,6 +100,16 @@ suspend fun ubuntuProcess(
     withContext(Dispatchers.IO) {
         if (!root.exists()) throw NoSuchFileException(root)
 
+        // The legacy PRoot ELF is gone: the engine now lives in Rust and guest
+        // execution is not wired up yet. Run one-shot commands on the host
+        // shell rather than handing the linker a missing binary.
+        val legacyProot = File(application!!.applicationInfo.nativeLibraryDir, "libproot.so")
+        if (!legacyProot.exists()) {
+            Log.w("PiuTerm", "Guest rootfs runtime unavailable; running command on Android host shell")
+            val quoted = command.joinToString(" ") { arg -> "'" + arg.replace("'", "'\\''") + "'" }
+            return@withContext ProcessBuilder("/system/bin/sh", "-c", quoted).start()
+        }
+
         val randomInt = Random.nextInt()
         val tmpDir = getTempDir().child("$randomInt-sandbox")
         // ponytail: exists()+mkdirs() is a TOCTOU; mkdirs() on its own returns

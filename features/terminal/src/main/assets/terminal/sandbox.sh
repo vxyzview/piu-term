@@ -94,6 +94,19 @@ if [ ! -e "$LOCAL/sandbox$SHELL_BIN" ] && [ ! -L "$LOCAL/sandbox$SHELL_BIN" ]; t
   SHELL_BIN=/bin/bash
 fi
 
+# PiuTerm moved Proot into the Rust core and no longer ships libproot.so.
+# Until guest-rootfs execution is available, fall back to the Android host
+# shell instead of leaving every session dead on "not found".
+if [ ! -x "$PROOT" ]; then
+  printf '%s\n' 'PiuTerm: guest rootfs runtime unavailable in this build; using Android host shell.' >&2
+  if [ -n "$EXT_HOME" ] && [ -d "$EXT_HOME" ]; then HOME=$EXT_HOME; fi
+  if [ $# -gt 0 ]; then
+    exec /system/bin/sh -c "$*"
+  else
+    exec /system/bin/sh -i
+  fi
+fi
+
 if [ "${SHELL_BIN##*/}" = bash ]; then
   if [ $# -gt 0 ]; then
     exec "$PROOT" "${ARGS[@]}" "$SHELL_BIN" --rcfile "$LOCAL/bin/init" -i -c "$*"

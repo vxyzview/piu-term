@@ -33,14 +33,12 @@ inline fun terminalChecks(): SnapshotStateList<Check> {
             Check(
                 label = checkProot,
                 run = { printLog ->
-                    val libproot = File(application!!.applicationInfo.nativeLibraryDir, "libproot.so")
-                    val prootloader = File(application!!.applicationInfo.nativeLibraryDir, "libloader.so")
-                    val prootloader32 = File(application!!.applicationInfo.nativeLibraryDir, "libloader32.so")
+                    val nativeRuntime =
+                        File(application!!.applicationInfo.nativeLibraryDir, "libpiuterm.so")
 
-                    printLog("PRoot exists: ${libproot.exists()}")
-                    printLog("PRoot readable: ${libproot.canRead()}")
-                    printLog("PRoot Loader exists: ${prootloader.exists()}")
-                    printLog("32bit PRoot Loader exists: ${prootloader32.exists()}")
+                    printLog("Native runtime exists: ${nativeRuntime.exists()}")
+                    printLog("Guest rootfs runtime: unavailable (Rust engine in progress)")
+                    printLog("Commands currently run on the Android host shell.")
 
                     // Use the same linker-based launch path as real sessions.
                     val result =
@@ -54,7 +52,7 @@ inline fun terminalChecks(): SnapshotStateList<Check> {
                         printLog("Exit code: ${result.exitCode}")
                         if (result.error.isNotBlank()) printLog("stderr: ${result.error}")
                     }
-                    libproot.exists() && result?.exitCode == 0 && result.timedOut.not()
+                    nativeRuntime.exists() && result?.exitCode == 0 && result.timedOut.not()
                 },
             ),
             Check(
